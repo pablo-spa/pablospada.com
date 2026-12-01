@@ -1,7 +1,8 @@
 // Generates index.html, es/index.html and de/index.html:  node src/build.mjs
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { email, profiles, ui, modules, steps, timeline, skills, languages, projects } from "./content.mjs";
+import { email, profiles, taller, ui, modules, steps, timeline, skills, languages, projects } from "./content.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const locales = [
@@ -9,6 +10,9 @@ const locales = [
   { code: "es", path: "/es/", og: "es_MX" },
   { code: "de", path: "/de/", og: "de_DE" },
 ];
+// A short fingerprint in the file URL, so visitors never get new HTML with an old stylesheet or script.
+const stamp = (f) => createHash("sha1").update(readFileSync(root + f)).digest("hex").slice(0, 8);
+const cssV = stamp("styles.css"), jsV = stamp("script.js");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Position of each module: [scattered x, y, tilt] and [connected x, y], in % of the stage.
@@ -21,6 +25,7 @@ function render(i) {
   const loc = locales[i];
   const t = (v) => esc(Array.isArray(v) ? v[i] : v);
   const list = (items, f) => items.map(f).join("");
+  const cvLink = (cls) => `<a class="button ${cls}" href="/assets/cv/Pablo_Spada_CV_${loc.code === "de" ? "de" : "en"}.pdf" download>${t(ui.cv)}</a>`;
 
   const block = (b) => {
     switch (b.type) {
@@ -36,14 +41,15 @@ function render(i) {
       default: return `<div class="m-${b.type}">${t(b.x)}</div>`;
     }
   };
-  const mock = (p) => `<div class="stage" aria-hidden="true"><div class="mock${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><div class="m-screen">${list(p.mock, block)}</div></div></div>`;
+  const shot = (p) => `<div class="stage"><div class="mock shot${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><img src="${p.shot}" width="${(p.shotSize || [1000, 625])[0]}" height="${(p.shotSize || [1000, 625])[1]}" loading="lazy" alt="${t(ui.shotAlt)} ${esc(p.name)}"></div></div>`;
+  const mock = (p) => p.shot ? shot(p) : `<div class="stage" aria-hidden="true"><div class="mock${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><div class="m-screen">${list(p.mock, block)}</div></div></div>`;
   const explain = (p) => `<h4>${t(ui.idea)}</h4><p>${t(p.idea)}</p><h4>${t(ui.does)}</h4><ul class="does">${list(p.does, (d) => `<li>${t(d)}</li>`)}</ul><h4>${t(ui.tech)}</h4><ul class="tech">${list(p.tech, (x) => `<li>${esc(x)}</li>`)}</ul>${p.url ? `<a class="button solid" href="${p.url}">${t(ui.visit)}</a>` : ""}`;
   const head = (p) => `<span class="status">${t(p.status)}</span><h3>${esc(p.name)}</h3><p class="kind">${t(p.kind)}</p>`;
 
   const featured = (p) => `
       <article class="feature" data-cat="${p.cat.join(" ")}" style="--accent:${p.accent}">
         ${mock(p)}
-        <div class="feature-body">${head(p)}${explain(p)}</div>
+        <div class="feature-body">${head(p)}${explain(p)}${p.deep ? `<a class="button line deep-link" href="#${p.deep}">${t(ui.deep)}</a>` : ""}</div>
       </article>`;
   const card = (p) => `
       <article class="card" data-cat="${p.cat.join(" ")}" style="--accent:${p.accent}">
@@ -77,9 +83,9 @@ function render(i) {
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=${cssV}">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="/script.js" defer></script>
+  <script src="/script.js?v=${jsV}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">${t(ui.skip)}</a>
@@ -97,7 +103,7 @@ function render(i) {
         <div class="hero-copy">
           <h1>${t(ui.heroTitle)}</h1>
           <div class="who"><img src="/assets/pablo-profile.jpg" width="443" height="620" alt="${t(ui.portrait)}"><p>${t(ui.heroText)}</p></div>
-          <div class="actions"><a class="button gold" href="#projects">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}">${t(ui.write)}</a></div>
+          <div class="actions"><a class="button gold" href="#projects">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}">${t(ui.write)}</a>${cvLink("ghost")}</div>
           <p class="available">${t(ui.available)}</p>
         </div>
 
@@ -131,6 +137,31 @@ function render(i) {
       </div>
     </section>
 
+
+    <section class="block deep" id="taller">
+      <div class="wrap">
+        <div class="heading"><h2>${t(taller.title)}</h2><p>${t(taller.intro)}</p></div>
+        <ul class="nums">${list(taller.nums, ([n, l]) => `<li><b>${n}</b><span>${t(l)}</span></li>`)}</ul>
+
+        <h3 class="sub">${t(taller.journeyTitle)}</h3>
+        <p class="sub-text">${t(taller.journeyText)}</p>
+        <div class="journey" style="--accent:#9a5b2e">
+          <div class="j-tabs" role="tablist" aria-orientation="vertical">${list(taller.steps, (s, n) => `<button type="button" role="tab" id="j-t${n}" aria-controls="j-p${n}" aria-selected="${n === 0}"><span class="j-n">${n + 1}</span>${t(s.name)}</button>`)}</div>
+          <div class="j-panels">${list(taller.steps, (s, n) => `
+            <div class="j-panel" role="tabpanel" id="j-p${n}" aria-labelledby="j-t${n}"${n ? " hidden" : ""}>
+              <div class="stage" aria-hidden="true"><div class="mock"><div class="m-bar"><i></i><i></i><i></i><b>${t(s.name)}</b></div><div class="m-screen">${list(s.mock, block)}</div></div></div>
+              <div class="j-body"><h4>${t(s.name)}</h4><p>${t(s.text)}</p><p class="who-uses"><b>${t(taller.whoLabel)}</b> ${t(s.who)}</p><ul class="tech">${list(s.mods, (m) => `<li>${t(m)}</li>`)}</ul></div>
+            </div>`)}</div>
+        </div>
+
+        <h3 class="sub more">${t(taller.areasTitle)}</h3>
+        <div class="areas">${list(taller.areas, (a) => `<section><h4>${t(a.name)}</h4>${list(a.items, ([n, x]) => `<div class="area-item"><b>${t(n)}</b><p>${t(x)}</p></div>`)}</section>`)}</div>
+
+        <h3 class="sub more">${t(taller.decisionsTitle)}</h3>
+        <ul class="decisions">${list(taller.decisions, ([n, x]) => `<li><b>${t(n)}</b><p>${t(x)}</p></li>`)}</ul>
+      </div>
+    </section>
+
     <section class="block how" id="how">
       <div class="wrap">
         <div class="heading"><h2>${t(ui.howTitle)}</h2><p>${t(ui.howText)}</p></div>
@@ -157,7 +188,7 @@ function render(i) {
         <h2>${t(ui.contactTitle)}</h2>
         <p>${t(ui.contactText)}</p>
         <a class="mail" href="mailto:${email}">${email}</a>
-        <div class="actions"><a class="button gold" href="mailto:${email}">${t(ui.write)}</a><button type="button" class="button ghost" data-copy="${email}" data-done="${t(ui.copied)}">${t(ui.copy)}</button>${list(profiles, ([name, url]) => `<a class="button ghost" href="${url}" rel="me">${name}</a>`)}</div>
+        <div class="actions"><a class="button gold" href="mailto:${email}">${t(ui.write)}</a><button type="button" class="button ghost" data-copy="${email}" data-done="${t(ui.copied)}">${t(ui.copy)}</button>${cvLink("ghost")}${list(profiles, ([name, url]) => `<a class="button ghost" href="${url}" rel="me">${name}</a>`)}</div>
       </div>
     </section>
   </main>

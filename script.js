@@ -72,3 +72,22 @@ copy.addEventListener("click", async () => {
   copy.classList.add("pulse");
   setTimeout(() => { copy.textContent = label; copy.classList.remove("pulse"); }, 1800);
 });
+
+// Taller in depth: choose a step of the job.
+const stepTabs = $$('.j-tabs [role="tab"]');
+stepTabs.forEach((tab) => tab.addEventListener("click", () => {
+  stepTabs.forEach((x) => {
+    const on = x === tab;
+    x.setAttribute("aria-selected", on);
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+}));
+$(".j-tabs")?.addEventListener("keydown", (e) => {
+  const i = stepTabs.indexOf(document.activeElement);
+  if (i < 0 || !["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
+  e.preventDefault();
+  const forward = e.key === "ArrowDown" || e.key === "ArrowRight";
+  const next = stepTabs[(i + (forward ? 1 : stepTabs.length - 1)) % stepTabs.length];
+  next.focus();
+  next.click();
+});
