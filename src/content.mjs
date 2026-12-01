@@ -1,5 +1,9 @@
 // All site text. Every [a, b, c] is [English, Español, Deutsch].
 export const email = "spadatellopablo@gmail.com";
+export const profiles = [
+  ["LinkedIn", "https://www.linkedin.com/in/pablospada/"],
+  ["GitHub", "https://github.com/pablo-spa"],
+];
 
 export const ui = {
   pageTitle: ["Pablo Spada — AI project manager in training, Hamburg", "Pablo Spada — Project manager de IA en formación, Hamburgo", "Pablo Spada — KI-Projektmanager in Weiterbildung, Hamburg"],

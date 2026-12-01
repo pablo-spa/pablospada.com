@@ -1,7 +1,7 @@
 // Generates index.html, es/index.html and de/index.html:  node src/build.mjs
 import { writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { email, ui, modules, steps, timeline, skills, languages, projects } from "./content.mjs";
+import { email, profiles, ui, modules, steps, timeline, skills, languages, projects } from "./content.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const locales = [
@@ -157,7 +157,7 @@ function render(i) {
         <h2>${t(ui.contactTitle)}</h2>
         <p>${t(ui.contactText)}</p>
         <a class="mail" href="mailto:${email}">${email}</a>
-        <div class="actions"><a class="button gold" href="mailto:${email}">${t(ui.write)}</a><button type="button" class="button ghost" data-copy="${email}" data-done="${t(ui.copied)}">${t(ui.copy)}</button></div>
+        <div class="actions"><a class="button gold" href="mailto:${email}">${t(ui.write)}</a><button type="button" class="button ghost" data-copy="${email}" data-done="${t(ui.copied)}">${t(ui.copy)}</button>${list(profiles, ([name, url]) => `<a class="button ghost" href="${url}" rel="me">${name}</a>`)}</div>
       </div>
     </section>
   </main>
