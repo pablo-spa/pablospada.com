@@ -1,10 +1,10 @@
-// Generates index.html, es/index.html and de/index.html:  node src/build.mjs
+// Generates every page in English, Spanish and German:  node src/build.mjs
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { email, profiles, taller, ui, modules, steps, timeline, skills, languages, projects } from "./content.mjs";
+import { email, whatsapp, profiles, taller, ui, modules, steps, timeline, skills, languages, projects } from "./content.mjs";
 import { cases, caseUi } from "./cases.mjs";
-import { journeyUi, chapters, data, dataTitle, media, search, processes } from "./journey.mjs";
+import { journeyUi, chapters, data, dataTitle, media, search, processes, leads, program, ai } from "./journey.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const locales = [
@@ -23,16 +23,41 @@ const places = [
   [[76, 55, -6], [50, 89]], [[20, 76, 8], [17, 70]], [[64, 85, -4], [17, 30]],
 ];
 
+// Clock, box and people: one per result on the home page.
+const icons = [
+  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
+  '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M18 15c2 1 3 3 3 5"/>',
+];
+// Form and gauge, for the steps of the enquiry flow that have no logo.
+const stepIcons = {
+  form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  score: '<path d="M4 17a8 8 0 1116 0M12 17l4-5"/>',
+};
+const topicIcons = {
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+  cycle: '<path d="M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/>',
+  database: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  network: '<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l10 4M7 17l10-4"/>',
+  agent: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/>',
+  flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+};
+// Every tool named along the journey, once each.
+const tools = [...new Map(media.flatMap((m) => m.logos || [])).entries()];
+
 const mains = projects.filter((p) => p.main).sort((a, b) => a.main - b.main);
 
-function render(i, project, story) {
+// view: "" (home), "projects", "journey" or "about". A project renders its own page.
+function render(i, view, project) {
   const loc = locales[i];
-  const sub = project ? `projects/${project.id}/` : story ? "journey/" : "";
+  const sub = project ? `projects/${project.id}/` : view ? `${view}/` : "";
   const path = loc.path + sub;
-  const home = project || story ? loc.path : "";
   const t = (v) => esc(Array.isArray(v) ? v[i] : v);
   const list = (items, f) => items.map(f).join("");
   const cvLink = (cls) => `<a class="button ${cls}" href="/assets/cv/Pablo_Spada_CV_${loc.code === "de" ? "de" : "en"}.pdf" download>${t(ui.cv)}</a>`;
+
+  const waLink = (cls) => whatsapp ? `<a class="button ${cls}" href="https://wa.me/${whatsapp}">WhatsApp</a>` : "";
 
   const mark = (p) => {
     const ext = ["svg", "png"].find((e) => existsSync(`${root}assets/logos/p-${p.id}.${e}`));
@@ -108,7 +133,7 @@ function render(i, project, story) {
     return `
     <section class="case-top" style="--accent:${p.accent}">
       <div class="wrap">
-        <a class="back" href="${loc.path}#projects">← ${t(caseUi.back)}</a>
+        <a class="back" href="${loc.path}projects/">← ${t(caseUi.back)}</a>
         <span class="status">${t(p.status)}</span>
         <h1>${mark(p)}${esc(p.name)}</h1>
         <p class="kind">${t(p.kind)}</p>
@@ -148,12 +173,21 @@ function render(i, project, story) {
               <p class="key"><span>${t(search.before)}</span><span class="new">${t(search.after)}</span></p>
               <p class="sample">${t(search.note)}</p>
             </figure>`;
-  const processTable = () => `<div class="process">
-              <h3>${t(processes.title)}</h3>
-              <ul class="stats">${list(processes.results, ([n, l]) => `<li><b>${t(n)}</b><span>${t(l)}</span></li>`)}</ul>
-              <table><thead><tr>${list(processes.head, (h) => `<th scope="col">${t(h)}</th>`)}</tr></thead>
-              <tbody>${list(processes.rows, ([name, then, now]) => `<tr><th scope="row">${t(name)}</th><td data-label="${t(processes.head[1])}">${t(then)}</td><td data-label="${t(processes.head[2])}">${t(now)}</td></tr>`)}</tbody></table>
-              <p class="sample">${t(processes.note)}</p>
+  const flow = (x) => `<div class="flow">
+              <h3>${t(x.title)}</h3>
+              <ol>${list(x.steps, ([id, name, text]) => { const art = stepIcons[id] || topicIcons[id]; return `<li>${art ? `<svg viewBox="0 0 24 24" aria-hidden="true">${art}</svg>` : `<img src="/assets/logos/${id}.svg" width="40" height="40" alt="">`}<b>${t(name)}</b><span>${t(text)}</span></li>`; })}</ol>
+              ${x.result ? `<p>${t(x.result)}</p>` : ""}
+            </div>`;
+  const aiBlock = () => `<ul class="ai-tools">${list(ai.tools, ([id, name, use]) => `<li><img src="/assets/logos/${id}.svg" width="40" height="40" alt=""><b>${name}</b><span>${t(use)}</span></li>`)}</ul>
+            ${flow(ai.flow)}
+            <div class="ai-skills">
+              <h3>${t(ai.skillsTitle)}</h3>
+              <div>${list(ai.skills, ([title, items]) => `<section><h4>${t(title)}</h4><ul>${list(items, ([name, use]) => `<li><code>${name}</code><span>${t(use)}</span></li>`)}</ul></section>`)}</div>
+            </div>`;
+  const programGrid = () => `<div class="program">
+              <h3>${t(program.title)}</h3>
+              <ul>${list(program.topics, ([id, name]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${topicIcons[id]}</svg>${t(name)}</li>`)}</ul>
+              <p><a href="${program.url}">neuefische.de</a></p>
             </div>`;
   const logos = (x) => x ? `<ul class="logos">${list(x, ([id, name]) => `<li><img src="/assets/logos/${id}.svg" width="28" height="28" alt="">${esc(name)}</li>`)}</ul>` : "";
   const pictures = (x) => x ? `<div class="path-shots${x[0][2] ? " phones" : x.length === 2 || x.length === 4 ? " two" : ""}">${list(x, ([src, caption, size = [1280, 800]]) => `<figure><a href="${src}"><img src="${src}" width="${size[0]}" height="${size[1]}" loading="lazy" alt="${t(caption)}"></a><figcaption>${t(caption)}</figcaption></figure>`)}</div>` : "";
@@ -163,6 +197,7 @@ function render(i, project, story) {
       <div class="wrap">
         <h1>${t(journeyUi.title)}</h1>
         <p class="kind">${t(journeyUi.intro)}</p>
+        <ol class="jump">${list(chapters, (c, n) => `<li><a href="#e${n + 1}">${n + 1}. ${t(c.short)}</a></li>`)}</ol>
       </div>
     </section>
     <section class="block">
@@ -172,19 +207,135 @@ function render(i, project, story) {
             <h2>${t(c.title)}</h2>
             <p>${t(c.text)}</p>
             ${data[n] ? `<div class="stored"><img src="/assets/logos/${data[n][0]}.svg" width="28" height="28" alt=""><div><b>${t(dataTitle)}: ${t(data[n][1])}</b><p>${t(data[n][2])}</p></div></div>` : ""}
-            ${logos(media[n].logos)}
+            ${n === leads.stage ? flow(leads) : ""}
+            ${n === ai.stage ? aiBlock() : ""}
+            ${n === program.stage ? programGrid() : ""}
+            ${n === ai.stage ? "" : logos(media[n].logos)}
             ${pictures(media[n].shots)}
             ${n === search.stage ? chartBlock() : ""}
-            ${n === processes.stage ? processTable() : ""}
-            <h3>${t(journeyUi.learned)}</h3>
+            <h3>${t(n === program.stage ? program.now : journeyUi.learned)}</h3>
             <ul class="tech">${list(c.learned, (x) => `<li>${t(x)}</li>`)}</ul>
             ${c.links ? `<div class="path-links"><span>${t(journeyUi.built)}</span><ul>${list(c.links, ref)}</ul></div>` : ""}
           </li>`)}</ol>
       </div>
     </section>`;
 
-  const title = project ? `${esc(project.name)} — Pablo Spada` : story ? `${t(journeyUi.title)} — Pablo Spada` : t(ui.pageTitle);
-  const description = t(project ? project.kind : story ? journeyUi.intro : ui.description);
+  const pageTop = (title, text, extra = "") => `
+    <section class="case-top" style="--accent:#16237a">
+      <div class="wrap">
+        <h1>${t(title)}</h1>
+        <p class="kind">${t(text)}</p>${extra}
+      </div>
+    </section>`;
+
+  const homeBody = () => `
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>${t(ui.heroTitle)}</h1>
+          <div class="who"><img src="/assets/pablo-profile.jpg" width="443" height="620" alt="${t(ui.portrait)}"><p>${t(ui.heroText)}</p></div>
+          <div class="actions"><a class="button gold" href="${loc.path}projects/">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}">${t(ui.write)}</a>${waLink("ghost")}${cvLink("ghost")}</div>
+          <p class="available">${t(ui.available)}</p>
+        </div>
+
+        <div class="demo" data-state="after">
+          <div class="demo-head">
+            <h2>${t(ui.demoTitle)}</h2>
+            <div class="switch" role="group">
+              <button type="button" data-set="before" aria-pressed="false">${t(ui.before)}</button>
+              <button type="button" data-set="after" aria-pressed="true">${t(ui.after)}</button>
+            </div>
+          </div>
+          <div class="board">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${places.map(([, [x, y]], n) => `<path style="--i:${n}" pathLength="1" d="M50 50 L${x} ${y}"/>`).join("")}</svg>
+            <div class="hub">${t(ui.oneSystem)}</div>
+            ${list(modules, (m, n) => {
+              const [[sx, sy, r], [x, y]] = places[n];
+              return `<button type="button" class="node" style="--sx:${sx};--sy:${sy};--r:${r}deg;--x:${x};--y:${y};--i:${n}" data-info="${t(m.info)}" aria-pressed="false"><span class="n-name">${t(m.name)}</span><span class="n-file">${esc(m.file)}</span></button>`;
+            })}
+          </div>
+          <p class="demo-text" aria-live="polite" data-before="${t(ui.beforeText)}" data-after="${t(ui.afterText)}">${t(ui.afterText)}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="wrap">
+        <h2>${t(ui.resultsTitle)}</h2>
+        <ul class="wins">${list(processes.results, ([n, l], k) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg><b>${t(n)}</b><span>${t(l)}</span></li>`)}</ul>
+        <p class="sample">${t(processes.note)}</p>
+        <h2 class="tools-title">${t(ui.toolsTitle)}</h2>
+        ${logos(tools)}
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <div class="wrap">
+        <div class="heading"><h2>${t(ui.projectsTitle)}</h2></div>
+        <div class="cards mains">${list(mains, (p) => `
+          <a class="card" href="${page(p)}" style="--accent:${p.accent}">${mock(p)}<div class="card-body">${head(p)}</div></a>`)}</div>
+        <a class="button solid" href="${loc.path}projects/">${t(ui.allProjects)} (${projects.length})</a>
+      </div>
+    </section>
+
+    <section class="block teaser" id="path">
+      <div class="wrap">
+        <div class="heading"><h2>${t(journeyUi.title)}</h2></div>
+        <ol class="stages">${list(chapters, (c, n) => `<li><a href="${loc.path}journey/#e${n + 1}">${thumb(media[n])}<span>${t(c.short)}</span></a></li>`)}</ol>
+        <a class="button solid" href="${loc.path}journey/">${t(journeyUi.read)}</a>
+      </div>
+    </section>
+
+    <section class="block how" id="how">
+      <div class="wrap">
+        <div class="heading"><h2>${t(ui.howTitle)}</h2></div>
+        <ol class="steps">${list(steps, (s) => `<li><h3>${t(s.title)}</h3></li>`)}</ol>
+        <div class="actions"><a class="button gold" href="${loc.path}about/">${t(ui.moreAbout)}</a>${cvLink("ghost")}</div>
+      </div>
+    </section>
+`;
+
+  const projectsBody = () => `${pageTop(ui.projectsTitle, ui.projectsText)}
+    <section class="block">
+      <div class="wrap">
+        <div class="filters" role="group">${ui.filters[i].map((f, n) => `<button type="button" data-filter="${n}" aria-pressed="${n === 0}">${esc(f)}</button>`).join("")}</div>
+        <div class="features">${list(mains, featured)}</div>
+        <div class="cards">${list(projects.filter((p) => !p.main), card)}</div>
+      </div>
+    </section>
+`;
+
+  const aboutBody = () => `${pageTop(ui.aboutTitle, ui.aboutText, `
+        <ul class="jump">${list([["how", ui.howTitle], ["background", ui.backgroundTitle], ["skills", ui.skillsTitle]], ([id, name]) => `<li><a href="#${id}">${t(name)}</a></li>`)}</ul>`)}
+    <section class="block how" id="how">
+      <div class="wrap">
+        <div class="heading"><h2>${t(ui.howTitle)}</h2><p>${t(ui.howText)}</p></div>
+        <ol class="steps">${list(steps, (s) => `<li><h3>${t(s.title)}</h3><p>${t(s.text)}</p><p class="example">${t(s.example)}</p></li>`)}</ol>
+      </div>
+    </section>
+
+    <section class="block" id="background">
+      <div class="wrap background">
+        <div><h2>${t(ui.backgroundTitle)}</h2>
+          <ol class="timeline">${list(timeline, (x) => `<li><time>${t(x.when)}</time><h3>${t(x.what)}</h3><p class="where">${esc(x.where)}</p><p>${t(x.text)}</p></li>`)}</ol>
+        </div>
+        <div class="side" id="skills"><h2>${t(ui.skillsTitle)}</h2>
+          ${list(skills, (g) => `<h3>${t(g.title)}</h3><ul class="tech">${list(g.items, (s) => `<li>${t(s)}</li>`)}</ul>`)}
+          <h3>${t(ui.languagesTitle)}</h3>
+          <ul class="levels">${list(languages, ([name, level, w]) => `<li><span>${t(name)}</span><span>${t(level)}</span><i style="--w:${w}%"></i></li>`)}</ul>
+          <p class="outside">${t(ui.outside)}</p>
+        </div>
+      </div>
+    </section>
+`;
+
+  const body = project ? caseBody(project) : { "": homeBody, projects: projectsBody, journey: storyBody, about: aboutBody }[view]();
+
+  const heads = { "": [t(ui.pageTitle), ui.description], projects: [`${t(ui.projectsTitle)} — Pablo Spada`, ui.projectsText], journey: [`${t(journeyUi.title)} — Pablo Spada`, journeyUi.intro], about: [`${t(ui.aboutTitle)} — Pablo Spada`, ui.aboutText] };
+  const title = project ? `${esc(project.name)} — Pablo Spada` : heads[view][0];
+  const description = t(project ? project.kind : heads[view][1]);
+  const section = project ? "projects" : view;
+  const tab = (id, name) => `<a href="${loc.path}${id}/"${section === id ? ' aria-current="page"' : ""}>${name}</a>`;
 
   return `<!doctype html>
 <html lang="${loc.code}">
@@ -215,88 +366,18 @@ function render(i, project, story) {
   <header class="top">
     <div class="wrap">
       <a class="brand" href="${loc.path}">Pablo Spada</a>
-      <nav><a href="${loc.path}journey/"${story ? ' aria-current="page"' : ""}>${t(journeyUi.nav)}</a>${["projects", "how", "background", "contact"].map((id, n) => `<a href="${home}#${id}">${t(ui.nav.map((x) => x[n]))}</a>`).join("")}</nav>
+      <nav>${tab("projects", t(ui.nav.map((x) => x[0])))}${tab("journey", t(journeyUi.nav))}${tab("about", t(ui.nav.map((x) => x[1])))}<a href="#contact">${t(ui.nav.map((x) => x[2]))}</a></nav>
       <div class="langs">${list(locales, (l) => `<a href="${l.path}${sub}" lang="${l.code}"${l.code === loc.code ? ' aria-current="page"' : ""}>${l.code.toUpperCase()}</a>`)}</div>
     </div>
   </header>
 
-  <main id="main">${project ? caseBody(project) : story ? storyBody() : `
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>${t(ui.heroTitle)}</h1>
-          <div class="who"><img src="/assets/pablo-profile.jpg" width="443" height="620" alt="${t(ui.portrait)}"><p>${t(ui.heroText)}</p></div>
-          <div class="actions"><a class="button gold" href="#projects">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}">${t(ui.write)}</a>${cvLink("ghost")}</div>
-          <p class="available">${t(ui.available)}</p>
-        </div>
-
-        <div class="demo" data-state="after">
-          <div class="demo-head">
-            <h2>${t(ui.demoTitle)}</h2>
-            <div class="switch" role="group">
-              <button type="button" data-set="before" aria-pressed="false">${t(ui.before)}</button>
-              <button type="button" data-set="after" aria-pressed="true">${t(ui.after)}</button>
-            </div>
-          </div>
-          <div class="board">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${places.map(([, [x, y]], n) => `<path style="--i:${n}" pathLength="1" d="M50 50 L${x} ${y}"/>`).join("")}</svg>
-            <div class="hub">${t(ui.oneSystem)}</div>
-            ${list(modules, (m, n) => {
-              const [[sx, sy, r], [x, y]] = places[n];
-              return `<button type="button" class="node" style="--sx:${sx};--sy:${sy};--r:${r}deg;--x:${x};--y:${y};--i:${n}" data-info="${t(m.info)}" aria-pressed="false"><span class="n-name">${t(m.name)}</span><span class="n-file">${esc(m.file)}</span></button>`;
-            })}
-          </div>
-          <p class="demo-text" aria-live="polite" data-before="${t(ui.beforeText)}" data-after="${t(ui.afterText)}">${t(ui.afterText)}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="block teaser" id="path">
-      <div class="wrap">
-        <div class="heading"><h2>${t(journeyUi.title)}</h2><p>${t(journeyUi.intro)}</p></div>
-        <ol class="stages">${list(chapters, (c, n) => `<li><a href="${loc.path}journey/#e${n + 1}">${thumb(media[n])}<span>${t(c.short)}</span></a></li>`)}</ol>
-        <a class="button solid" href="${loc.path}journey/">${t(journeyUi.read)}</a>
-      </div>
-    </section>
-
-    <section class="block" id="projects">
-      <div class="wrap">
-        <div class="heading"><h2>${t(ui.projectsTitle)}</h2><p>${t(ui.projectsText)}</p></div>
-        <div class="filters" role="group">${ui.filters[i].map((f, n) => `<button type="button" data-filter="${n}" aria-pressed="${n === 0}">${esc(f)}</button>`).join("")}</div>
-        <div class="features">${list(mains, featured)}</div>
-        <div class="cards">${list(projects.filter((p) => !p.main), card)}</div>
-      </div>
-    </section>
-
-
-    <section class="block how" id="how">
-      <div class="wrap">
-        <div class="heading"><h2>${t(ui.howTitle)}</h2><p>${t(ui.howText)}</p></div>
-        <ol class="steps">${list(steps, (s) => `<li><h3>${t(s.title)}</h3><p>${t(s.text)}</p><p class="example">${t(s.example)}</p></li>`)}</ol>
-      </div>
-    </section>
-
-    <section class="block" id="background">
-      <div class="wrap background">
-        <div><h2>${t(ui.backgroundTitle)}</h2>
-          <ol class="timeline">${list(timeline, (x) => `<li><time>${t(x.when)}</time><h3>${t(x.what)}</h3><p class="where">${esc(x.where)}</p><p>${t(x.text)}</p></li>`)}</ol>
-        </div>
-        <div class="side"><h2>${t(ui.skillsTitle)}</h2>
-          ${list(skills, (g) => `<h3>${t(g.title)}</h3><ul class="tech">${list(g.items, (s) => `<li>${t(s)}</li>`)}</ul>`)}
-          <h3>${t(ui.languagesTitle)}</h3>
-          <ul class="levels">${list(languages, ([name, level, w]) => `<li><span>${t(name)}</span><span>${t(level)}</span><i style="--w:${w}%"></i></li>`)}</ul>
-          <p class="outside">${t(ui.outside)}</p>
-        </div>
-      </div>
-    </section>
-
-`}
+  <main id="main">${body}
     <section class="contact" id="contact">
       <div class="wrap">
         <h2>${t(ui.contactTitle)}</h2>
         <p>${t(ui.contactText)}</p>
         <a class="mail" href="mailto:${email}">${email}</a>
-        <div class="actions"><a class="button gold" href="mailto:${email}">${t(ui.write)}</a><button type="button" class="button ghost" data-copy="${email}" data-done="${t(ui.copied)}">${t(ui.copy)}</button>${cvLink("ghost")}${list(profiles, ([name, url]) => `<a class="button ghost" href="${url}" rel="me">${name}</a>`)}</div>
+        <div class="actions"><a class="button gold" href="mailto:${email}">${t(ui.write)}</a>${waLink("ghost")}<button type="button" class="button ghost" data-copy="${email}" data-done="${t(ui.copied)}">${t(ui.copy)}</button>${cvLink("ghost")}${list(profiles, ([name, url]) => `<a class="button ghost" href="${url}" rel="me">${name}</a>`)}</div>
       </div>
     </section>
   </main>
@@ -312,8 +393,7 @@ locales.forEach((l, i) => {
     mkdirSync(dir, { recursive: true });
     writeFileSync(dir + "index.html", html);
   };
-  write("", render(i));
-  write("journey/", render(i, null, true));
-  for (const project of mains) write(`projects/${project.id}/`, render(i, project));
+  for (const view of ["", "projects", "journey", "about"]) write(view && `${view}/`, render(i, view));
+  for (const project of mains) write(`projects/${project.id}/`, render(i, "", project));
 });
-console.log("Built", locales.map((l) => l.path).join(" "), "+ journey +", mains.map((p) => p.id).join(", "));
+console.log("Built", locales.map((l) => l.path).join(" "), "+ projects, journey, about +", mains.map((p) => p.id).join(", "));

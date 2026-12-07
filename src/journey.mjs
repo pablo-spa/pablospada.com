@@ -19,16 +19,16 @@ export const chapters = [
   { title: L("The starting point: paper and loose files", "El punto de partida: papel y archivos sueltos", "Der Ausgangspunkt: Papier und lose Dateien"),
     short: L("Understanding how the workshop really worked", "Entender cómo trabajaba el taller", "Verstehen, wie die Werkstatt arbeitete"),
     text: L(
-      "When I arrived in April 2023, the Excel files lived apart from each other, nothing was in the cloud, data got lost and information was not shared. Material was requested on paper, attendance was confirmed on paper, and so were payments and purchases. Before building anything I had to learn the processes: who needs what, who approves it, and where it gets stuck. That is where my work in project management and process improvement began.",
-      "Cuando llegué, en abril de 2023, los archivos de Excel estaban separados, no había nada en la nube, se perdían datos y la información no se compartía. El material se pedía en hojas de papel, la asistencia se confirmaba en papel, y los pagos y las compras también. Antes de construir algo tuve que aprender los procesos: quién necesita qué, quién lo autoriza y dónde se atora. Ahí empezó mi trabajo en gestión de proyectos y mejora de procesos.",
-      "Als ich im April 2023 anfing, lagen die Excel-Dateien getrennt voneinander, nichts war in der Cloud, Daten gingen verloren und Informationen wurden nicht geteilt. Material wurde auf Papier angefragt, Anwesenheit auf Papier bestätigt, Zahlungen und Einkäufe ebenso. Bevor ich etwas bauen konnte, musste ich die Abläufe verstehen: Wer braucht was, wer gibt es frei und wo hakt es. Dort begann meine Arbeit in Projektmanagement und Prozessverbesserung."),
+      "When I arrived at Carpintería Huayapam, a furniture workshop in Oaxaca, in April 2023, the Excel files lived apart from each other, nothing was in the cloud, data got lost and information was not shared. Material was requested on paper, attendance was confirmed on paper, and so were payments and purchases. Before building anything I had to learn the processes: who needs what, who approves it, and where it gets stuck. That is where my work in project management and process improvement began.",
+      "Cuando llegué a Carpintería Huayapam, un taller de muebles en Oaxaca, en abril de 2023, los archivos de Excel estaban separados, no había nada en la nube, se perdían datos y la información no se compartía. El material se pedía en hojas de papel, la asistencia se confirmaba en papel, y los pagos y las compras también. Antes de construir algo tuve que aprender los procesos: quién necesita qué, quién lo autoriza y dónde se atora. Ahí empezó mi trabajo en gestión de proyectos y mejora de procesos.",
+      "Als ich im April 2023 bei Carpintería Huayapam, einer Möbelwerkstatt in Oaxaca, anfing, lagen die Excel-Dateien getrennt voneinander, nichts war in der Cloud, Daten gingen verloren und Informationen wurden nicht geteilt. Material wurde auf Papier angefragt, Anwesenheit auf Papier bestätigt, Zahlungen und Einkäufe ebenso. Bevor ich etwas bauen konnte, musste ich die Abläufe verstehen: Wer braucht was, wer gibt es frei und wo hakt es. Dort begann meine Arbeit in Projektmanagement und Prozessverbesserung."),
     learned: [L("Process mapping", "Mapear procesos", "Prozesse aufnehmen"), L("Listening to the people doing the work", "Escuchar a quienes hacen el trabajo", "Den Beteiligten zuhören"), L("Setting priorities", "Priorizar", "Prioritäten setzen"), L("Change management", "Gestión del cambio", "Change-Management")] },
   { title: L("Getting a company online", "Poner en orden lo básico", "Die Grundlagen ordnen"),
     short: L("Google Workspace at the workshop", "Google Workspace en el taller", "Google Workspace in der Werkstatt"),
     text: L(
-      "At Carpintería Huayapam, a furniture workshop in Oaxaca, I was in charge of the spreadsheets and the website. The first step was the most basic one: introducing Google Workspace, so the team had shared accounts, files and a common place to work.",
-      "En Carpintería Huayapam, un taller de muebles en Oaxaca, quedé a cargo de las hojas de cálculo y de la página web. El primer paso fue el más básico: implementar Google Workspace, para que el equipo tuviera cuentas, archivos y un lugar común de trabajo.",
-      "Bei Carpintería Huayapam, einer Möbelwerkstatt in Oaxaca, war ich für die Tabellen und die Website zuständig. Der erste Schritt war der einfachste: Google Workspace einführen, damit das Team gemeinsame Konten, Dateien und Abläufe hat."),
+      "With the processes clearer, the next thing was the most basic one: introducing Google Workspace, so the team had its own accounts, shared files and a common place to work. I also took charge of the spreadsheets and the website.",
+      "Con los procesos más claros, siguió lo más básico: implementar Google Workspace, para que el equipo tuviera sus propias cuentas, archivos compartidos y un lugar común de trabajo. También quedé a cargo de las hojas de cálculo y de la página web.",
+      "Als die Abläufe klarer waren, kam das Grundlegende: Google Workspace einführen, damit das Team eigene Konten, geteilte Dateien und einen gemeinsamen Arbeitsort hat. Außerdem übernahm ich die Tabellen und die Website."),
     learned: [L("Google Workspace", "Google Workspace", "Google Workspace"), L("Bringing a team along", "Acompañar a un equipo en el cambio", "Ein Team mitnehmen"), L("Website upkeep", "Mantener un sitio web", "Website-Pflege")] },
   { title: L("Spreadsheets that behave like a database", "Hojas que funcionan como base de datos", "Tabellen, die wie eine Datenbank arbeiten"),
     short: L("Data, scripts and charts in Sheets", "Datos, scripts y gráficas en Sheets", "Daten, Skripte und Diagramme in Sheets"),
@@ -71,7 +71,7 @@ export const chapters = [
       "After moving to Hamburg I built what I needed. Find a Job helps me improve my CVs and search with my own criteria. Cuali and Forma keep me from neglecting my health. Cuentas keeps track of money in my shared flat. And two come from interests: Atlas of Ages, because I like history, and Vialogo, for the friends and family who want to learn German to visit me. With Cuentas I also learned to ship an app that installs on a Mac.",
       "Al mudarme a Hamburgo construí lo que necesitaba. Find a Job me ayuda a mejorar mis CVs y a buscar trabajo con mis criterios. Cuali y Forma, para no descuidar mi salud. Cuentas, para llevar las finanzas en la WG. Y dos nacen de intereses: Atlas of Ages, porque me gusta la historia, y Vialogo, para los amigos y la familia que quieren aprender alemán para visitarme. Con Cuentas además aprendí a crear una app que se instala en Mac.",
       "Nach dem Umzug nach Hamburg habe ich gebaut, was ich selbst brauchte. Find a Job hilft mir, Lebensläufe zu verbessern und nach eigenen Kriterien zu suchen. Cuali und Forma, damit die Gesundheit nicht zu kurz kommt. Cuentas für die Finanzen in der WG. Und zwei aus Interesse: Atlas of Ages, weil ich Geschichte mag, und Vialogo für Freunde und Familie, die Deutsch lernen wollen, um mich zu besuchen. Mit Cuentas habe ich außerdem gelernt, eine App zu bauen, die sich auf dem Mac installieren lässt."),
-    learned: [L("LLM APIs", "APIs de LLM", "LLM-APIs"), L("Installable web apps", "Web apps instalables", "Installierbare Web-Apps"), L("Mac apps", "Apps para Mac", "Mac-Apps"), "PocketBase"], links: ["findajob", "cuali", "forma", "cuentas", "atlas", "vialogo"] },
+    learned: [L("LLM APIs", "APIs de LLM", "LLM-APIs"), L("Installable web apps", "Web apps instalables", "Installierbare Web-Apps"), L("Mac apps", "Apps para Mac", "Mac-Apps"), "PocketBase", L("Running my own server", "Operar mi servidor", "Eigener Serverbetrieb")], links: ["findajob", "cuali", "forma", "cuentas", "atlas", "vialogo"] },
   { title: L("Mixing in my engineering background", "Mezclarlo con mi formación", "Mit dem Ingenieurstudium verbinden"),
     short: L("Solar energy, AI and n8n", "Energía solar, IA y n8n", "Solarenergie, KI und n8n"),
     text: L(
@@ -92,7 +92,7 @@ export const chapters = [
       "Now I use all of this with friends who run small businesses in Mexico, building software specialised in their work. Scala comes from that: friends who own climbing or CrossFit gyms still run much of their administration in Excel or Google Sheets.",
       "Ahora uso todo esto con amigos que tienen negocios pequeños en México, para crearles software especializado en su trabajo. De ahí sale Scala: amigos que son dueños de gimnasios de escalada o de CrossFit siguen llevando buena parte de su administración en hojas de Excel o de Google.",
       "Heute setze ich all das für Freunde mit kleinen Betrieben in Mexiko ein und baue Software, die zu ihrer Arbeit passt. So entstand Scala: Freunde mit Kletterhallen oder CrossFit-Studios verwalten noch vieles in Excel oder Google Sheets."),
-    learned: [L("Product definition", "Definir un producto", "Produktdefinition"), L("Running my own server", "Operar mi servidor", "Eigener Serverbetrieb")], links: ["scala"] },
+    learned: [L("Product definition", "Definir un producto", "Produktdefinition")], links: ["scala"] },
   { title: L("How I ship today", "Cómo publico hoy", "So veröffentliche ich heute"),
     short: L("Git, deployments and parallel work", "Git, publicaciones y trabajo en paralelo", "Git, Deployments und paralleles Arbeiten"),
     text: L(
@@ -100,6 +100,13 @@ export const chapters = [
       "Todos mis proyectos viven en Git y GitHub. Trabajo en ramas, muchas veces con varias sesiones cambiando cosas distintas al mismo tiempo, y después reviso, uno y publico. Los sitios y apps salen por Vercel o Cloudflare, los correos por Resend y las apps pequeñas corren en mi servidor. Los servicios se hablan entre sí por APIs.",
       "Jedes Projekt liegt in Git und GitHub. Ich arbeite in Branches, oft mit mehreren Sitzungen, die gleichzeitig Verschiedenes ändern, dann prüfe, merge und veröffentliche ich. Websites und Apps gehen über Vercel oder Cloudflare raus, E-Mails über Resend, die kleinen Apps laufen auf meinem Server. Die Dienste sprechen über APIs miteinander."),
     learned: [L("Branches and merges", "Ramas y fusiones", "Branches und Merges"), L("Parallel work sessions", "Varias sesiones a la vez", "Parallele Arbeitssitzungen"), L("Deployments and domains", "Publicación y dominios", "Deployment und Domains"), "APIs"] },
+  { title: L("Working with several AI models", "Trabajar con varios modelos de IA", "Arbeiten mit mehreren KI-Modellen"),
+    short: L("AI models, agents and skills", "Modelos de IA, agentes y skills", "KI-Modelle, Agenten und Skills"),
+    text: L(
+      "I did not stay with one model. I built the first ERP with Antigravity, used ChatGPT a lot for some things, and then Claude Code a great deal. Today I normally work in VS Code with specialised models and agents, choosing the one that suits each task. I decide what gets built, review the result and decide when it goes live.",
+      "No me quedé con un solo modelo. El primer ERP lo hice con Antigravity, usé mucho ChatGPT para algunas cosas y después muchísimo Claude Code. Hoy normalmente trabajo en VS Code con modelos y agentes especializados, y escojo el que conviene a cada tarea. Yo decido qué se construye, reviso el resultado y decido cuándo se publica.",
+      "Ich bin nicht bei einem Modell geblieben. Das erste ERP habe ich mit Antigravity gebaut, ChatGPT viel für einzelne Dinge genutzt und dann sehr viel Claude Code. Heute arbeite ich meist in VS Code mit spezialisierten Modellen und Agenten und wähle das passende für jede Aufgabe. Ich entscheide, was gebaut wird, prüfe das Ergebnis und entscheide, wann es online geht."),
+    learned: [L("Choosing the model for the task", "Elegir el modelo según la tarea", "Das Modell zur Aufgabe wählen"), L("Agents and skills", "Agentes y skills", "Agenten und Skills"), L("Reviewing what AI produces", "Revisar lo que produce la IA", "KI-Ergebnisse prüfen")] },
   { title: L("And this page", "Y esta página", "Und diese Seite"),
     short: L("From a small blog to this portfolio", "De un blog pequeño a este portafolio", "Vom kleinen Blog zum Portfolio"),
     text: L(
@@ -107,6 +114,13 @@ export const chapters = [
       "Mi primera página fue un blog pequeño y rápido en mi propio dominio, cuando apenas aprendía cómo funciona un sitio web. Desde entonces la he rehecho varias veces, y hoy es este portafolio: tres idiomas, una página por cada proyecto principal y el camino que acabas de leer.",
       "Meine erste Seite war ein kleiner, schneller Blog auf eigener Domain, als ich gerade erst lernte, wie Websites funktionieren. Seitdem habe ich sie mehrmals neu gebaut. Heute ist sie dieses Portfolio: drei Sprachen, eine Seite je Hauptprojekt und der Weg, den du gerade gelesen hast."),
     learned: [L("Static sites", "Sitios estáticos", "Statische Websites"), L("Own domain", "Dominio propio", "Eigene Domain"), L("Iterating on a design", "Rediseñar y mejorar", "Design weiterentwickeln"), L("Several languages", "Varios idiomas", "Mehrsprachigkeit")] },
+  { title: L("Next step: AI Project Manager at neue fische", "El siguiente paso: AI Project Manager en neue fische", "Der nächste Schritt: AI Project Manager bei neue fische"),
+    short: L("AI Project Manager at neue fische", "AI Project Manager en neue fische", "AI Project Manager bei neue fische"),
+    text: L(
+      "Since November 2026 I have been in the full-time AI Project Manager program at neue fische in Hamburg, online, until May 2027. It gives a structure to what I had been learning on the job: how to plan and run AI projects, from the strategy to the data and the rules they have to follow.",
+      "Desde noviembre de 2026 estoy en la Weiterbildung de tiempo completo AI Project Manager de neue fische, en Hamburgo, en línea, hasta mayo de 2027. Le da estructura a lo que venía aprendiendo en la práctica: cómo planear y llevar proyectos de IA, desde la estrategia hasta los datos y las reglas que tienen que cumplir.",
+      "Seit November 2026 bin ich in der Vollzeit-Weiterbildung AI Project Manager bei neue fische in Hamburg, online, bis Mai 2027. Sie gibt dem, was ich in der Praxis gelernt habe, eine Struktur: KI-Projekte planen und führen, von der Strategie bis zu den Daten und Regeln."),
+    learned: [L("Command line", "Línea de comandos", "Kommandozeile"), L("Git, GitHub and SSH", "Git, GitHub y SSH", "Git, GitHub und SSH"), "Python", "Jupyter"] },
 ];
 
 // Where the data lives, told inside the stage where it changed. Keys are chapter positions, from 0.
@@ -129,26 +143,28 @@ export const media = [
     shots: [web("camino-hoja", L("One of the project sheets: same columns and tabs, rebuilt with invented data", "Una de las hojas de proyectos: mismas columnas y pestañas, recreada con datos inventados", "Eine der Projekttabellen: gleiche Spalten und Reiter, mit erfundenen Daten nachgebaut"))] },
   { logos: [logo("codecademy", "Codecademy"), logo("python", "Python")],
     shots: [web("countdown", L("Countdown, a practice project", "Countdown, un proyecto de práctica", "Countdown, ein Übungsprojekt"))] },
-  { logos: [logo("claude", "Claude Code"), logo("wix", "Wix"), logo("whatsapp", "WhatsApp API")],
+  { logos: [logo("antigravity", "Antigravity"), logo("claude", "Claude Code"), logo("wix", "Wix"), logo("whatsapp", "WhatsApp API")],
     shots: [web("camino-erp-v1", L("The first ERP, version 1 (sample data)", "El primer ERP, versión 1 (datos de ejemplo)", "Das erste ERP, Version 1 (Beispieldaten)")),
       web("camino-web-antes", L("Before: the workshop’s site on Wix (2025)", "Antes: la web del taller en Wix (2025)", "Vorher: die Website der Werkstatt mit Wix (2025)")),
       web("camino-web-despues", L("After: the site in code, as it looks today", "Después: la web en código, como se ve hoy", "Nachher: die programmierte Website, Stand heute"))] },
   { logos: [logo("googleanalytics", "Google Analytics"), logo("googleads", "Google Ads"), logo("meta", "Meta Business Suite"), logo("googlesearchconsole", "Search Console")] },
   { logos: [logo("stripe", "Stripe"), logo("resend", "Resend")],
     shots: [web("santiago", "Antonio Santiago"), web("milpa", "Milpa")] },
-  { logos: [logo("apple", "Mac")],
-    shots: [phone("cuentas", "Cuentas"), phone("forma", "Forma", [390, 844]), phone("vialogo", "Vialogo")] },
+  { logos: [logo("netcup", "netcup"), logo("pocketbase", "PocketBase"), logo("apple", "Mac")],
+    shots: [phone("cuentas", "Cuentas"), phone("forma", "Forma", [390, 844]), phone("vialogo", "Vialogo"), phone("cuali", "Cuali")] },
   { logos: [logo("n8n", "n8n")],
     shots: [web("asolea", L("Asolea’s start page", "La página de inicio de Asolea", "Die Startseite von Asolea")), web("asolea-calculadora", L("The calculator", "La calculadora", "Der Rechner"))] },
-  { shots: [web("taller", L("Taller today (sample data). Compare it with version 1 in stage 5", "Taller hoy (datos de ejemplo). Compáralo con la versión 1 de la etapa 5", "Taller heute (Beispieldaten). Zum Vergleich: Version 1 in Etappe 5"))] },
-  { logos: [logo("netcup", "netcup"), logo("pocketbase", "PocketBase")],
-    shots: [web("scala", "Scala")] },
+  { shots: [web("taller", L("Taller today (sample data). Compare it with version 1 in stage 5", "Taller hoy (datos de ejemplo). Compáralo con la versión 1 de la etapa 5", "Taller heute (Beispieldaten). Zum Vergleich: Version 1 in Etappe 5")),
+      web("camino-consulta", L("The project form on the workshop’s website", "El formulario de proyecto en la web del taller", "Das Projektformular auf der Website der Werkstatt"))] },
+  { shots: [web("scala", "Scala")] },
   { logos: [logo("git", "Git"), logo("github", "GitHub"), logo("vercel", "Vercel"), logo("cloudflare", "Cloudflare"), logo("resend", "Resend")] },
+  { logos: [logo("vscode", "VS Code"), logo("claude", "Claude Code"), logo("codex", "Codex"), logo("chatgpt", "ChatGPT"), logo("antigravity", "Antigravity")] },
   { cover: 3, logos: [logo("hugo", "Hugo"), logo("netlify", "Netlify"), logo("github", "GitHub Pages")],
     shots: [web("camino-yo-0", L("August 2025: a blog with a ready-made theme", "Agosto de 2025: un blog con un tema ya hecho", "August 2025: ein Blog mit fertigem Theme")),
       web("camino-yo-1", L("March 2026: a first design of my own", "Marzo de 2026: un primer diseño propio", "März 2026: ein erstes eigenes Design")),
       web("camino-yo-2", L("September 2026: refocused on small businesses", "Septiembre de 2026: enfocada a negocios pequeños", "September 2026: auf kleine Betriebe ausgerichtet")),
       web("camino-yo-3", L("Today: the portfolio you are looking at", "Hoy: el portafolio que estás viendo", "Heute: das Portfolio, das du gerade siehst"))] },
+  { logos: [logo("python", "Python"), logo("jupyter", "Jupyter"), logo("git", "Git"), logo("github", "GitHub")] },
 ];
 
 // Organic Google searches for the workshop's site (Search Console, web search). Weekly totals: [Monday, impressions].
@@ -171,20 +187,68 @@ export const search = {
 
 // The same processes, then and now. Shown in the first stage.
 export const processes = {
-  stage: 0,
-  title: L("The same processes, then and today", "Los mismos procesos, antes y hoy", "Dieselben Abläufe, früher und heute"),
   results: [
-    [L("4 h → 1 h", "4 h → 1 h", "4 Std. → 1 Std."), L("weekly payroll. Before, the 4 hours came on top of filling tables every day", "nómina semanal. Antes, esas 4 horas eran además de llenar tablas a diario", "Wochenabrechnung. Früher kamen die 4 Stunden zum täglichen Tabellenpflegen hinzu")],
-    [L("Days → minutes", "Días → minutos", "Tage → Minuten"), L("for a material request to be approved and bought", "para que un pedido de material pueda aprobarse y comprarse", "bis eine Materialanfrage freigegeben und gekauft sein kann")],
-    [L("6", "6", "6"), L("people use the system all the time", "personas usan el sistema constantemente", "Personen nutzen das System laufend")],
+    [L("4 h → 1 h", "4 h → 1 h", "4 Std. → 1 Std."), L("weekly payroll", "nómina semanal", "Wochenabrechnung")],
+    [L("Days → minutes", "Días → minutos", "Tage → Minuten"), L("to approve and buy material", "aprobar y comprar material", "Material freigeben und kaufen")],
+    [L("6", "6", "6"), L("people use it all the time", "personas lo usan constantemente", "Personen nutzen es laufend")],
   ],
-  head: [L("Process", "Proceso", "Ablauf"), L("Then", "Antes", "Früher"), L("Today, in Taller", "Hoy, en Taller", "Heute, in Taller")],
-  rows: [
-    [L("Company data", "Datos de la empresa", "Firmendaten"), L("Separate Excel files, nothing in the cloud, data got lost", "Excel separados, nada en la nube, datos perdidos", "Getrennte Excel-Dateien, keine Cloud, Datenverluste"), L("One system with a cloud database", "Un solo sistema con base de datos en la nube", "Ein System mit Datenbank in der Cloud")],
-    [L("Sharing information", "Compartir información", "Informationen teilen"), L("Not shared between people", "No se compartía entre las personas", "Wurde nicht geteilt"), L("Each role sees the work that is theirs", "Cada rol ve el trabajo que le toca", "Jede Rolle sieht ihre Arbeit")],
-    [L("Requesting material", "Pedir material", "Material anfragen"), L("A paper slip; approval or purchase could take days", "Una hoja de papel; aprobar o comprar podía tomar días", "Ein Zettel; Freigabe oder Kauf konnten Tage dauern"), L("A five-step flow: request, confirm, buy, authorise, receive. It can take minutes", "Un flujo de cinco pasos: pedir, confirmar, comprar, autorizar, recibir. Puede tomar minutos", "Fünf Schritte: anfragen, bestätigen, kaufen, freigeben, empfangen. Teils in Minuten")],
-    [L("Attendance and payroll", "Asistencia y nómina", "Anwesenheit und Lohn"), L("Attendance on paper, tables filled in every day and about 4 hours each Friday", "Asistencia en papel, tablas que llenar todos los días y unas 4 horas cada viernes", "Anwesenheit auf Papier, täglich Tabellen pflegen und etwa 4 Stunden jeden Freitag"), L("Recorded in the system. Payroll takes about 1 hour, and the slowest part is counting the cash", "Registrada en el sistema. La nómina toma alrededor de 1 hora y lo más tardado ya es contar el efectivo", "Im System erfasst. Die Abrechnung dauert etwa 1 Stunde, am längsten das Bargeldzählen")],
-    [L("Payments and purchases", "Pagos y compras", "Zahlungen und Einkäufe"), L("Confirmed on paper", "Confirmados en papel", "Auf Papier bestätigt"), L("Closed only when received, paid with proof and invoiced", "Se cierran solo cuando están recibidos, pagados con comprobante y facturados", "Abgeschlossen erst, wenn empfangen, belegt bezahlt und abgerechnet")],
+  note: L("Approximate times, estimated by me.", "Tiempos aproximados, estimados por mí.", "Ungefähre Zeiten, von mir geschätzt."),
+};
+
+// The enquiry form on the workshop's website: what happens after someone fills it in.
+export const leads = {
+  stage: 9,
+  title: L("Enquiries that sort themselves", "Consultas que se califican solas", "Anfragen, die sich selbst bewerten"),
+  steps: [
+    ["form", L("Form", "Formulario", "Formular"), L("Short questions about the project", "Preguntas cortas sobre el proyecto", "Kurze Fragen zum Projekt")],
+    ["score", L("Score", "Puntaje", "Punktzahl"), L("Each answer counts; what is not viable stops there", "Cada respuesta suma; lo que no es viable se detiene ahí", "Jede Antwort zählt; was nicht passt, endet hier")],
+    ["supabase", L("Record", "Registro", "Eintrag"), L("Saved in the workshop’s database", "Se guarda en la base del taller", "In der Datenbank der Werkstatt gespeichert")],
+    ["resend", L("Email", "Correo", "E-Mail"), L("The team gets the request, its files and its priority", "El equipo recibe lo que piden, sus archivos y la prioridad", "Das Team erhält Anfrage, Dateien und Priorität")],
   ],
-  note: L("Taller replaced the old way step by step, one module at a time. Times are my own approximate estimates.", "Taller fue sustituyendo la forma anterior poco a poco, módulo por módulo. Los tiempos son estimaciones mías, aproximadas.", "Taller hat die alte Arbeitsweise Schritt für Schritt abgelöst, Modul für Modul. Die Zeiten sind meine eigenen Schätzungen."),
+  result: L("The team saves a lot of time on projects that are not a good fit.", "El equipo se ahorra mucho tiempo en proyectos que no resultan atractivos.", "Das Team spart viel Zeit bei Projekten, die nicht passen."),
+};
+
+// The neue fische program: what it covers, as listed in the CV.
+export const program = {
+  stage: 14,
+  title: L("What the program covers", "Lo que cubre el programa", "Inhalte der Weiterbildung"),
+  now: L("Already practising", "Lo que ya estoy practicando", "Schon in Übung"),
+  topics: [
+    ["target", L("AI strategy", "Estrategia de IA", "KI-Strategie")],
+    ["cycle", L("Scrum and agile work", "Scrum y métodos ágiles", "Scrum und agiles Arbeiten")],
+    ["database", L("Python and databases", "Python y bases de datos", "Python und Datenbanken")],
+    ["network", L("Machine learning and NLP", "Machine learning y NLP", "Machine Learning und NLP")],
+    ["agent", L("RAG and AI agents", "RAG y agentes de IA", "RAG und KI-Agenten")],
+    ["shield", L("GDPR and AI compliance", "Protección de datos y normas de IA", "DSGVO und KI-Compliance")],
+    ["flag", L("Final project", "Proyecto final", "Abschlussprojekt")],
+  ],
+  url: "https://www.neuefische.de",
+};
+
+// How the AI work is organised: which tool for what, the routine, and the skills used most.
+export const ai = {
+  stage: 12,
+  tools: [
+    ["vscode", "VS Code", L("Where I work today", "Donde trabajo hoy", "Mein Arbeitsplatz heute")],
+    ["claude", "Claude Code", L("Most of my backend", "La mayoría de mi backend", "Der Großteil des Backends")],
+    ["codex", "Codex", L("Much of the frontend, and images", "Mucho del frontend y las imágenes", "Viel Frontend und Bilder")],
+    ["chatgpt", "ChatGPT", L("Many specific tasks", "Muchas tareas puntuales", "Viele einzelne Aufgaben")],
+    ["antigravity", "Antigravity", L("The first ERP", "El primer ERP", "Das erste ERP")],
+  ],
+  flow: {
+    title: L("How I work with AI", "Cómo trabajo con la IA", "So arbeite ich mit KI"),
+    steps: [
+      ["target", L("Plan", "Planear", "Planen"), L("I explain the problem and we agree on a plan before any code", "Explico el problema y acordamos un plan antes de programar", "Ich erkläre das Problem, wir planen vor dem Code")],
+      ["network", L("Separate", "Separar", "Trennen"), L("Each change gets its own branch, so several sessions run at once", "Cada cambio va en su rama, así avanzan varias sesiones a la vez", "Jede Änderung im eigenen Branch, mehrere Sitzungen parallel")],
+      ["agent", L("Build", "Construir", "Bauen"), L("The model or agent suited to the task, following written project rules", "El modelo o agente que conviene, siguiendo reglas escritas del proyecto", "Das passende Modell oder der Agent, nach festen Projektregeln")],
+      ["shield", L("Check", "Revisar", "Prüfen"), L("I try it, ask for changes and publish only when it is right", "Lo pruebo, pido cambios y publico solo cuando está bien", "Testen, nachbessern und erst dann veröffentlichen")],
+    ],
+  },
+  skillsTitle: L("Skills I use most", "Skills que más uso", "Meistgenutzte Skills"),
+  skills: [
+    [L("Routines", "Rutinas", "Routinen"), [["nueva", L("my own: start a change on its own branch", "propia: empezar un cambio en su rama", "eigene: Änderung im eigenen Branch starten")], ["deploy", L("publish", "publicar", "veröffentlichen")], ["supabase-migrate", L("change the database", "cambiar la base de datos", "Datenbank ändern")]]],
+    [L("Planning", "Planeación", "Planung"), [["brainstorming", L("shape the idea", "aterrizar la idea", "Idee schärfen")], ["writing-plans", L("write the plan", "escribir el plan", "Plan schreiben")], ["subagent-driven-development", L("split work among agents", "repartir entre agentes", "Arbeit auf Agenten verteilen")]]],
+    [L("Design", "Diseño", "Design"), [["frontend-design", L("interfaces", "interfaces", "Oberflächen")], ["emil-design-eng", L("details and motion", "detalles y animación", "Details und Bewegung")], ["ux-tables", L("data tables", "tablas de datos", "Datentabellen")]]],
+    [L("Others", "Otras", "Weitere"), [["generate-application", L("CVs and applications", "CVs y postulaciones", "Lebensläufe und Bewerbungen")], ["dataviz", L("charts", "gráficas", "Diagramme")], ["graphify", L("map a codebase", "mapear el código", "Codebasis kartieren")]]],
+  ],
 };

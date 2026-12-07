@@ -35,6 +35,9 @@ jobs:
           cp -R journey _site/journey
           cp -R es/journey _site/es/journey
           cp -R de/journey _site/de/journey
+          cp -R about _site/about
+          cp -R es/about _site/es/about
+          cp -R de/about _site/de/about
           if [ -d assets ]; then cp -R assets _site/assets; fi
       - uses: actions/upload-pages-artifact@v4
         with:

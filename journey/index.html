@@ -18,7 +18,7 @@
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=c6f57326">
+  <link rel="stylesheet" href="/styles.css?v=76371598">
   <script>document.documentElement.classList.add("js")</script>
   <script src="/script.js?v=afb10bf1" defer></script>
 </head>
@@ -27,7 +27,7 @@
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/">Pablo Spada</a>
-      <nav><a href="/journey/" aria-current="page">My path</a><a href="/#projects">Projects</a><a href="/#how">How I work</a><a href="/#background">Background</a><a href="/#contact">Contact</a></nav>
+      <nav><a href="/projects/">Projects</a><a href="/journey/" aria-current="page">My path</a><a href="/about/">About me</a><a href="#contact">Contact</a></nav>
       <div class="langs"><a href="/journey/" lang="en" aria-current="page">EN</a><a href="/es/journey/" lang="es">ES</a><a href="/de/journey/" lang="de">DE</a></div>
     </div>
   </header>
@@ -37,6 +37,7 @@
       <div class="wrap">
         <h1>From spreadsheets to my own software</h1>
         <p class="kind">I did not start as a programmer. I started in a workshop that ran on paper and loose files, learned how its processes really worked, and each problem asked me to learn the next thing.</p>
+        <ol class="jump"><li><a href="#e1">1. Understanding how the workshop really worked</a></li><li><a href="#e2">2. Google Workspace at the workshop</a></li><li><a href="#e3">3. Data, scripts and charts in Sheets</a></li><li><a href="#e4">4. Python, SQL and a first game</a></li><li><a href="#e5">5. First ERP, and goodbye Wix</a></li><li><a href="#e6">6. Search, analytics and ads</a></li><li><a href="#e7">7. Sites for friends, and Milpa</a></li><li><a href="#e8">8. Job search, health, money and curiosity</a></li><li><a href="#e9">9. Solar energy, AI and n8n</a></li><li><a href="#e10">10. A solid backend and shared standards</a></li><li><a href="#e11">11. Today: Scala, for gyms</a></li><li><a href="#e12">12. Git, deployments and parallel work</a></li><li><a href="#e13">13. AI models, agents and skills</a></li><li><a href="#e14">14. From a small blog to this portfolio</a></li><li><a href="#e15">15. AI Project Manager at neue fische</a></li></ol>
       </div>
     </section>
     <section class="block">
@@ -44,28 +45,26 @@
         <ol class="path">
           <li id="e1">
             <h2>The starting point: paper and loose files</h2>
-            <p>When I arrived in April 2023, the Excel files lived apart from each other, nothing was in the cloud, data got lost and information was not shared. Material was requested on paper, attendance was confirmed on paper, and so were payments and purchases. Before building anything I had to learn the processes: who needs what, who approves it, and where it gets stuck. That is where my work in project management and process improvement began.</p>
+            <p>When I arrived at Carpintería Huayapam, a furniture workshop in Oaxaca, in April 2023, the Excel files lived apart from each other, nothing was in the cloud, data got lost and information was not shared. Material was requested on paper, attendance was confirmed on paper, and so were payments and purchases. Before building anything I had to learn the processes: who needs what, who approves it, and where it gets stuck. That is where my work in project management and process improvement began.</p>
+            
+            
+            
             
             
             <div class="path-shots"><figure><a href="/assets/shots/camino-papel.jpg"><img src="/assets/shots/camino-papel.jpg" width="1280" height="800" loading="lazy" alt="Illustration of how things were recorded"></a><figcaption>Illustration of how things were recorded</figcaption></figure></div>
             
-            <div class="process">
-              <h3>The same processes, then and today</h3>
-              <ul class="stats"><li><b>4 h → 1 h</b><span>weekly payroll. Before, the 4 hours came on top of filling tables every day</span></li><li><b>Days → minutes</b><span>for a material request to be approved and bought</span></li><li><b>6</b><span>people use the system all the time</span></li></ul>
-              <table><thead><tr><th scope="col">Process</th><th scope="col">Then</th><th scope="col">Today, in Taller</th></tr></thead>
-              <tbody><tr><th scope="row">Company data</th><td data-label="Then">Separate Excel files, nothing in the cloud, data got lost</td><td data-label="Today, in Taller">One system with a cloud database</td></tr><tr><th scope="row">Sharing information</th><td data-label="Then">Not shared between people</td><td data-label="Today, in Taller">Each role sees the work that is theirs</td></tr><tr><th scope="row">Requesting material</th><td data-label="Then">A paper slip; approval or purchase could take days</td><td data-label="Today, in Taller">A five-step flow: request, confirm, buy, authorise, receive. It can take minutes</td></tr><tr><th scope="row">Attendance and payroll</th><td data-label="Then">Attendance on paper, tables filled in every day and about 4 hours each Friday</td><td data-label="Today, in Taller">Recorded in the system. Payroll takes about 1 hour, and the slowest part is counting the cash</td></tr><tr><th scope="row">Payments and purchases</th><td data-label="Then">Confirmed on paper</td><td data-label="Today, in Taller">Closed only when received, paid with proof and invoiced</td></tr></tbody></table>
-              <p class="sample">Taller replaced the old way step by step, one module at a time. Times are my own approximate estimates.</p>
-            </div>
             <h3>What I learned</h3>
             <ul class="tech"><li>Process mapping</li><li>Listening to the people doing the work</li><li>Setting priorities</li><li>Change management</li></ul>
             
           </li>
           <li id="e2">
             <h2>Getting a company online</h2>
-            <p>At Carpintería Huayapam, a furniture workshop in Oaxaca, I was in charge of the spreadsheets and the website. The first step was the most basic one: introducing Google Workspace, so the team had shared accounts, files and a common place to work.</p>
+            <p>With the processes clearer, the next thing was the most basic one: introducing Google Workspace, so the team had its own accounts, shared files and a common place to work. I also took charge of the spreadsheets and the website.</p>
+            
+            
+            
             
             <ul class="logos"><li><img src="/assets/logos/gmail.svg" width="28" height="28" alt="">Gmail</li><li><img src="/assets/logos/googledrive.svg" width="28" height="28" alt="">Drive</li><li><img src="/assets/logos/googlecalendar.svg" width="28" height="28" alt="">Calendar</li><li><img src="/assets/logos/googlesheets.svg" width="28" height="28" alt="">Sheets</li></ul>
-            
             
             
             <h3>What I learned</h3>
@@ -76,9 +75,11 @@
             <h2>Spreadsheets that behave like a database</h2>
             <p>Once the sheets were better, I got into the data: how to organise tables, share and import information between files, make data entry harder to get wrong, build lists and charts, and automate small chores with scripts. Without calling it that, I was learning what a database is.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/googlesheets.svg" width="28" height="28" alt="">Google Sheets</li></ul>
             <div class="path-shots"><figure><a href="/assets/shots/camino-hoja.jpg"><img src="/assets/shots/camino-hoja.jpg" width="1280" height="800" loading="lazy" alt="One of the project sheets: same columns and tabs, rebuilt with invented data"></a><figcaption>One of the project sheets: same columns and tabs, rebuilt with invented data</figcaption></figure></div>
-            
             
             <h3>What I learned</h3>
             <ul class="tech"><li>Data structure</li><li>Apps Script</li><li>Visualisation</li><li>Data entry design</li></ul>
@@ -88,9 +89,11 @@
             <h2>Learning to program</h2>
             <p>Scripts led to real programming. I took Python and SQL courses on Codecademy and practised with small projects of my own, such as Countdown, a word game in the browser.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/codecademy.svg" width="28" height="28" alt="">Codecademy</li><li><img src="/assets/logos/python.svg" width="28" height="28" alt="">Python</li></ul>
             <div class="path-shots"><figure><a href="/assets/shots/countdown.jpg"><img src="/assets/shots/countdown.jpg" width="1280" height="800" loading="lazy" alt="Countdown, a practice project"></a><figcaption>Countdown, a practice project</figcaption></figure></div>
-            
             
             <h3>What I learned</h3>
             <ul class="tech"><li>Python</li><li>SQL</li><li>JavaScript</li></ul>
@@ -100,9 +103,11 @@
             <h2>The first system, and a website of our own</h2>
             <p>Then I decided to build the first version of an ERP for the workshop. I also moved its website off Wix and had it fully coded, which I did myself with the help of Claude Code. In a later version of the ERP I also connected WhatsApp through Meta’s API.</p>
             <div class="stored"><img src="/assets/logos/firebase.svg" width="28" height="28" alt=""><div><b>Where the data lives: Firebase</b><p>The first ERP stored everything as JSON documents. It got me started, but it did not convince me for this kind of data.</p></div></div>
-            <ul class="logos"><li><img src="/assets/logos/claude.svg" width="28" height="28" alt="">Claude Code</li><li><img src="/assets/logos/wix.svg" width="28" height="28" alt="">Wix</li><li><img src="/assets/logos/whatsapp.svg" width="28" height="28" alt="">WhatsApp API</li></ul>
-            <div class="path-shots"><figure><a href="/assets/shots/camino-erp-v1.jpg"><img src="/assets/shots/camino-erp-v1.jpg" width="1280" height="800" loading="lazy" alt="The first ERP, version 1 (sample data)"></a><figcaption>The first ERP, version 1 (sample data)</figcaption></figure><figure><a href="/assets/shots/camino-web-antes.jpg"><img src="/assets/shots/camino-web-antes.jpg" width="1280" height="800" loading="lazy" alt="Before: the workshop’s site on Wix (2025)"></a><figcaption>Before: the workshop’s site on Wix (2025)</figcaption></figure><figure><a href="/assets/shots/camino-web-despues.jpg"><img src="/assets/shots/camino-web-despues.jpg" width="1280" height="800" loading="lazy" alt="After: the site in code, as it looks today"></a><figcaption>After: the site in code, as it looks today</figcaption></figure></div>
             
+            
+            
+            <ul class="logos"><li><img src="/assets/logos/antigravity.svg" width="28" height="28" alt="">Antigravity</li><li><img src="/assets/logos/claude.svg" width="28" height="28" alt="">Claude Code</li><li><img src="/assets/logos/wix.svg" width="28" height="28" alt="">Wix</li><li><img src="/assets/logos/whatsapp.svg" width="28" height="28" alt="">WhatsApp API</li></ul>
+            <div class="path-shots"><figure><a href="/assets/shots/camino-erp-v1.jpg"><img src="/assets/shots/camino-erp-v1.jpg" width="1280" height="800" loading="lazy" alt="The first ERP, version 1 (sample data)"></a><figcaption>The first ERP, version 1 (sample data)</figcaption></figure><figure><a href="/assets/shots/camino-web-antes.jpg"><img src="/assets/shots/camino-web-antes.jpg" width="1280" height="800" loading="lazy" alt="Before: the workshop’s site on Wix (2025)"></a><figcaption>Before: the workshop’s site on Wix (2025)</figcaption></figure><figure><a href="/assets/shots/camino-web-despues.jpg"><img src="/assets/shots/camino-web-despues.jpg" width="1280" height="800" loading="lazy" alt="After: the site in code, as it looks today"></a><figcaption>After: the site in code, as it looks today</figcaption></figure></div>
             
             <h3>What I learned</h3>
             <ul class="tech"><li>Web applications</li><li>Firebase</li><li>APIs and integrations</li><li>AI-assisted development</li></ul>
@@ -111,6 +116,9 @@
           <li id="e6">
             <h2>Getting found</h2>
             <p>A website only helps if people reach it. I worked with Google Analytics, Google Ads and Meta Business Suite, and prepared the new site for search: one page per service, redirects from the old Wix addresses and a journal with articles.</p>
+            
+            
+            
             
             <ul class="logos"><li><img src="/assets/logos/googleanalytics.svg" width="28" height="28" alt="">Google Analytics</li><li><img src="/assets/logos/googleads.svg" width="28" height="28" alt="">Google Ads</li><li><img src="/assets/logos/meta.svg" width="28" height="28" alt="">Meta Business Suite</li><li><img src="/assets/logos/googlesearchconsole.svg" width="28" height="28" alt="">Search Console</li></ul>
             
@@ -122,7 +130,6 @@
               <p class="key"><span>Wix site</span><span class="new">New site</span></p>
               <p class="sample">Unpaid searches, from Google Search Console, 27 July to 30 October 2026. The last week has five days. The averages compare the 11 weeks before the launch with the 12 days from 19 October: it is an early reading.</p>
             </figure>
-            
             <h3>What I learned</h3>
             <ul class="tech"><li>SEO</li><li>Web analytics</li><li>Online advertising</li></ul>
             <div class="path-links"><span>From this stage:</span><ul><li><a href="https://carpinteriahuayapam.com"><img class="p-logo" src="/assets/logos/p-huayapam.svg" width="28" height="28" alt="">Carpintería Huayapam</a></li></ul></div>
@@ -131,9 +138,11 @@
             <h2>Building for other people</h2>
             <p>I helped friends with small websites, such as Antonio Santiago and The Vision Club. With some of them I also started to think about Milpa, a place to bring many of these projects together. The Vision Club is a shop, so there I learned to take card payments with Stripe and send order emails with Resend.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/stripe.svg" width="28" height="28" alt="">Stripe</li><li><img src="/assets/logos/resend.svg" width="28" height="28" alt="">Resend</li></ul>
             <div class="path-shots two"><figure><a href="/assets/shots/santiago.jpg"><img src="/assets/shots/santiago.jpg" width="1280" height="800" loading="lazy" alt="Antonio Santiago"></a><figcaption>Antonio Santiago</figcaption></figure><figure><a href="/assets/shots/milpa.jpg"><img src="/assets/shots/milpa.jpg" width="1280" height="800" loading="lazy" alt="Milpa"></a><figcaption>Milpa</figcaption></figure></div>
-            
             
             <h3>What I learned</h3>
             <ul class="tech"><li>Client needs</li><li>Publishing sites</li><li>Working with friends</li><li>Payments</li><li>Transactional email</li></ul>
@@ -143,21 +152,25 @@
             <h2>Hamburg: tools for my own life</h2>
             <p>After moving to Hamburg I built what I needed. Find a Job helps me improve my CVs and search with my own criteria. Cuali and Forma keep me from neglecting my health. Cuentas keeps track of money in my shared flat. And two come from interests: Atlas of Ages, because I like history, and Vialogo, for the friends and family who want to learn German to visit me. With Cuentas I also learned to ship an app that installs on a Mac.</p>
             <div class="stored"><img src="/assets/logos/pocketbase.svg" width="28" height="28" alt=""><div><b>Where the data lives: PocketBase on my own server</b><p>For small and personal projects I did not want to pay for a dedicated Supabase project each. On a very small private server at netcup I run PocketBase instances.</p></div></div>
-            <ul class="logos"><li><img src="/assets/logos/apple.svg" width="28" height="28" alt="">Mac</li></ul>
-            <div class="path-shots phones"><figure><a href="/assets/shots/cuentas.jpg"><img src="/assets/shots/cuentas.jpg" width="780" height="1688" loading="lazy" alt="Cuentas"></a><figcaption>Cuentas</figcaption></figure><figure><a href="/assets/shots/forma.jpg"><img src="/assets/shots/forma.jpg" width="390" height="844" loading="lazy" alt="Forma"></a><figcaption>Forma</figcaption></figure><figure><a href="/assets/shots/vialogo.jpg"><img src="/assets/shots/vialogo.jpg" width="780" height="1688" loading="lazy" alt="Vialogo"></a><figcaption>Vialogo</figcaption></figure></div>
             
+            
+            
+            <ul class="logos"><li><img src="/assets/logos/netcup.svg" width="28" height="28" alt="">netcup</li><li><img src="/assets/logos/pocketbase.svg" width="28" height="28" alt="">PocketBase</li><li><img src="/assets/logos/apple.svg" width="28" height="28" alt="">Mac</li></ul>
+            <div class="path-shots phones"><figure><a href="/assets/shots/cuentas.jpg"><img src="/assets/shots/cuentas.jpg" width="780" height="1688" loading="lazy" alt="Cuentas"></a><figcaption>Cuentas</figcaption></figure><figure><a href="/assets/shots/forma.jpg"><img src="/assets/shots/forma.jpg" width="390" height="844" loading="lazy" alt="Forma"></a><figcaption>Forma</figcaption></figure><figure><a href="/assets/shots/vialogo.jpg"><img src="/assets/shots/vialogo.jpg" width="780" height="1688" loading="lazy" alt="Vialogo"></a><figcaption>Vialogo</figcaption></figure><figure><a href="/assets/shots/cuali.jpg"><img src="/assets/shots/cuali.jpg" width="780" height="1688" loading="lazy" alt="Cuali"></a><figcaption>Cuali</figcaption></figure></div>
             
             <h3>What I learned</h3>
-            <ul class="tech"><li>LLM APIs</li><li>Installable web apps</li><li>Mac apps</li><li>PocketBase</li></ul>
+            <ul class="tech"><li>LLM APIs</li><li>Installable web apps</li><li>Mac apps</li><li>PocketBase</li><li>Running my own server</li></ul>
             <div class="path-links"><span>From this stage:</span><ul><li>Find a Job</li><li><a href="https://cuali.milpa.cloud"><img class="p-logo" src="/assets/logos/p-cuali.png" width="28" height="28" alt="">Cuali</a></li><li><a href="https://forma.milpa.cloud"><img class="p-logo" src="/assets/logos/p-forma.svg" width="28" height="28" alt="">Forma</a></li><li><a href="/projects/cuentas/"><img class="p-logo" src="/assets/logos/p-cuentas.png" width="28" height="28" alt="">Cuentas</a></li><li><img class="p-logo" src="/assets/logos/p-atlas.svg" width="28" height="28" alt="">Atlas of Ages</li><li><img class="p-logo" src="/assets/logos/p-vialogo.svg" width="28" height="28" alt="">Vialogo</li></ul></div>
           </li>
           <li id="e9">
             <h2>Mixing in my engineering background</h2>
             <p>My background is in energy and solar always interested me, so I built Asolea to combine both. There I used n8n to analyse very different inputs, from PDF files to photos. It is also where I put real care into design: making a technical subject calm and easy to follow. UI and UX are something I can do reasonably well today.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/n8n.svg" width="28" height="28" alt="">n8n</li></ul>
             <div class="path-shots two"><figure><a href="/assets/shots/asolea.jpg"><img src="/assets/shots/asolea.jpg" width="1280" height="800" loading="lazy" alt="Asolea’s start page"></a><figcaption>Asolea’s start page</figcaption></figure><figure><a href="/assets/shots/asolea-calculadora.jpg"><img src="/assets/shots/asolea-calculadora.jpg" width="1280" height="800" loading="lazy" alt="The calculator"></a><figcaption>The calculator</figcaption></figure></div>
-            
             
             <h3>What I learned</h3>
             <ul class="tech"><li>n8n</li><li>Reading documents with AI</li><li>Cloudflare</li><li>UI and UX design</li></ul>
@@ -167,9 +180,15 @@
             <h2>Taller grows up</h2>
             <p>From Hamburg I kept working part-time and remotely for Huayapam, and Taller kept improving. Today it is far more organised than the first version: a much sturdier structure, a firmer backend and consistent standards across the whole system.</p>
             <div class="stored"><img src="/assets/logos/supabase.svg" width="28" height="28" alt=""><div><b>Where the data lives: Supabase</b><p>Taller moved to Postgres, with related tables: a much better fit for a company’s system.</p></div></div>
+            <div class="flow">
+              <h3>Enquiries that sort themselves</h3>
+              <ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>Form</b><span>Short questions about the project</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0M12 17l4-5"/></svg><b>Score</b><span>Each answer counts; what is not viable stops there</span></li><li><img src="/assets/logos/supabase.svg" width="40" height="40" alt=""><b>Record</b><span>Saved in the workshop’s database</span></li><li><img src="/assets/logos/resend.svg" width="40" height="40" alt=""><b>Email</b><span>The team gets the request, its files and its priority</span></li></ol>
+              <p>The team saves a lot of time on projects that are not a good fit.</p>
+            </div>
             
-            <div class="path-shots"><figure><a href="/assets/shots/taller.jpg"><img src="/assets/shots/taller.jpg" width="1280" height="800" loading="lazy" alt="Taller today (sample data). Compare it with version 1 in stage 5"></a><figcaption>Taller today (sample data). Compare it with version 1 in stage 5</figcaption></figure></div>
             
+            
+            <div class="path-shots two"><figure><a href="/assets/shots/taller.jpg"><img src="/assets/shots/taller.jpg" width="1280" height="800" loading="lazy" alt="Taller today (sample data). Compare it with version 1 in stage 5"></a><figcaption>Taller today (sample data). Compare it with version 1 in stage 5</figcaption></figure><figure><a href="/assets/shots/camino-consulta.jpg"><img src="/assets/shots/camino-consulta.jpg" width="1280" height="800" loading="lazy" alt="The project form on the workshop’s website"></a><figcaption>The project form on the workshop’s website</figcaption></figure></div>
             
             <h3>What I learned</h3>
             <ul class="tech"><li>Postgres / Supabase</li><li>Backend and permissions</li><li>Project management</li></ul>
@@ -179,20 +198,24 @@
             <h2>Software for friends’ businesses</h2>
             <p>Now I use all of this with friends who run small businesses in Mexico, building software specialised in their work. Scala comes from that: friends who own climbing or CrossFit gyms still run much of their administration in Excel or Google Sheets.</p>
             
-            <ul class="logos"><li><img src="/assets/logos/netcup.svg" width="28" height="28" alt="">netcup</li><li><img src="/assets/logos/pocketbase.svg" width="28" height="28" alt="">PocketBase</li></ul>
+            
+            
+            
+            
             <div class="path-shots"><figure><a href="/assets/shots/scala.jpg"><img src="/assets/shots/scala.jpg" width="1280" height="800" loading="lazy" alt="Scala"></a><figcaption>Scala</figcaption></figure></div>
             
-            
             <h3>What I learned</h3>
-            <ul class="tech"><li>Product definition</li><li>Running my own server</li></ul>
+            <ul class="tech"><li>Product definition</li></ul>
             <div class="path-links"><span>From this stage:</span><ul><li><a href="/projects/scala/"><img class="p-logo" src="/assets/logos/p-scala.svg" width="28" height="28" alt="">Scala</a></li></ul></div>
           </li>
           <li id="e12">
             <h2>How I ship today</h2>
             <p>Every project lives in Git and GitHub. I work in branches, often with several sessions changing different things at the same time, then review, merge and publish. Sites and apps go out through Vercel or Cloudflare, emails through Resend, and the small apps run on my own server. The services talk to each other through APIs.</p>
             
-            <ul class="logos"><li><img src="/assets/logos/git.svg" width="28" height="28" alt="">Git</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub</li><li><img src="/assets/logos/vercel.svg" width="28" height="28" alt="">Vercel</li><li><img src="/assets/logos/cloudflare.svg" width="28" height="28" alt="">Cloudflare</li><li><img src="/assets/logos/resend.svg" width="28" height="28" alt="">Resend</li></ul>
             
+            
+            
+            <ul class="logos"><li><img src="/assets/logos/git.svg" width="28" height="28" alt="">Git</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub</li><li><img src="/assets/logos/vercel.svg" width="28" height="28" alt="">Vercel</li><li><img src="/assets/logos/cloudflare.svg" width="28" height="28" alt="">Cloudflare</li><li><img src="/assets/logos/resend.svg" width="28" height="28" alt="">Resend</li></ul>
             
             
             <h3>What I learned</h3>
@@ -200,15 +223,58 @@
             
           </li>
           <li id="e13">
+            <h2>Working with several AI models</h2>
+            <p>I did not stay with one model. I built the first ERP with Antigravity, used ChatGPT a lot for some things, and then Claude Code a great deal. Today I normally work in VS Code with specialised models and agents, choosing the one that suits each task. I decide what gets built, review the result and decide when it goes live.</p>
+            
+            
+            <ul class="ai-tools"><li><img src="/assets/logos/vscode.svg" width="40" height="40" alt=""><b>VS Code</b><span>Where I work today</span></li><li><img src="/assets/logos/claude.svg" width="40" height="40" alt=""><b>Claude Code</b><span>Most of my backend</span></li><li><img src="/assets/logos/codex.svg" width="40" height="40" alt=""><b>Codex</b><span>Much of the frontend, and images</span></li><li><img src="/assets/logos/chatgpt.svg" width="40" height="40" alt=""><b>ChatGPT</b><span>Many specific tasks</span></li><li><img src="/assets/logos/antigravity.svg" width="40" height="40" alt=""><b>Antigravity</b><span>The first ERP</span></li></ul>
+            <div class="flow">
+              <h3>How I work with AI</h3>
+              <ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><b>Plan</b><span>I explain the problem and we agree on a plan before any code</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l10 4M7 17l10-4"/></svg><b>Separate</b><span>Each change gets its own branch, so several sessions run at once</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg><b>Build</b><span>The model or agent suited to the task, following written project rules</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><b>Check</b><span>I try it, ask for changes and publish only when it is right</span></li></ol>
+              
+            </div>
+            <div class="ai-skills">
+              <h3>Skills I use most</h3>
+              <div><section><h4>Routines</h4><ul><li><code>nueva</code><span>my own: start a change on its own branch</span></li><li><code>deploy</code><span>publish</span></li><li><code>supabase-migrate</code><span>change the database</span></li></ul></section><section><h4>Planning</h4><ul><li><code>brainstorming</code><span>shape the idea</span></li><li><code>writing-plans</code><span>write the plan</span></li><li><code>subagent-driven-development</code><span>split work among agents</span></li></ul></section><section><h4>Design</h4><ul><li><code>frontend-design</code><span>interfaces</span></li><li><code>emil-design-eng</code><span>details and motion</span></li><li><code>ux-tables</code><span>data tables</span></li></ul></section><section><h4>Others</h4><ul><li><code>generate-application</code><span>CVs and applications</span></li><li><code>dataviz</code><span>charts</span></li><li><code>graphify</code><span>map a codebase</span></li></ul></section></div>
+            </div>
+            
+            
+            
+            
+            <h3>What I learned</h3>
+            <ul class="tech"><li>Choosing the model for the task</li><li>Agents and skills</li><li>Reviewing what AI produces</li></ul>
+            
+          </li>
+          <li id="e14">
             <h2>And this page</h2>
             <p>My first page was a small, fast blog on my own domain, made when I was just learning how websites work. It has been rebuilt several times since, and today it is this portfolio: three languages, a page for each main project and the path you have just read.</p>
+            
+            
+            
             
             <ul class="logos"><li><img src="/assets/logos/hugo.svg" width="28" height="28" alt="">Hugo</li><li><img src="/assets/logos/netlify.svg" width="28" height="28" alt="">Netlify</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub Pages</li></ul>
             <div class="path-shots two"><figure><a href="/assets/shots/camino-yo-0.jpg"><img src="/assets/shots/camino-yo-0.jpg" width="1280" height="800" loading="lazy" alt="August 2025: a blog with a ready-made theme"></a><figcaption>August 2025: a blog with a ready-made theme</figcaption></figure><figure><a href="/assets/shots/camino-yo-1.jpg"><img src="/assets/shots/camino-yo-1.jpg" width="1280" height="800" loading="lazy" alt="March 2026: a first design of my own"></a><figcaption>March 2026: a first design of my own</figcaption></figure><figure><a href="/assets/shots/camino-yo-2.jpg"><img src="/assets/shots/camino-yo-2.jpg" width="1280" height="800" loading="lazy" alt="September 2026: refocused on small businesses"></a><figcaption>September 2026: refocused on small businesses</figcaption></figure><figure><a href="/assets/shots/camino-yo-3.jpg"><img src="/assets/shots/camino-yo-3.jpg" width="1280" height="800" loading="lazy" alt="Today: the portfolio you are looking at"></a><figcaption>Today: the portfolio you are looking at</figcaption></figure></div>
             
-            
             <h3>What I learned</h3>
             <ul class="tech"><li>Static sites</li><li>Own domain</li><li>Iterating on a design</li><li>Several languages</li></ul>
+            
+          </li>
+          <li id="e15">
+            <h2>Next step: AI Project Manager at neue fische</h2>
+            <p>Since November 2026 I have been in the full-time AI Project Manager program at neue fische in Hamburg, online, until May 2027. It gives a structure to what I had been learning on the job: how to plan and run AI projects, from the strategy to the data and the rules they have to follow.</p>
+            
+            
+            
+            <div class="program">
+              <h3>What the program covers</h3>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>AI strategy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/></svg>Scrum and agile work</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Python and databases</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l10 4M7 17l10-4"/></svg>Machine learning and NLP</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg>RAG and AI agents</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>GDPR and AI compliance</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>Final project</li></ul>
+              <p><a href="https://www.neuefische.de">neuefische.de</a></p>
+            </div>
+            <ul class="logos"><li><img src="/assets/logos/python.svg" width="28" height="28" alt="">Python</li><li><img src="/assets/logos/jupyter.svg" width="28" height="28" alt="">Jupyter</li><li><img src="/assets/logos/git.svg" width="28" height="28" alt="">Git</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub</li></ul>
+            
+            
+            <h3>Already practising</h3>
+            <ul class="tech"><li>Command line</li><li>Git, GitHub and SSH</li><li>Python</li><li>Jupyter</li></ul>
             
           </li></ol>
       </div>

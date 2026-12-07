@@ -18,7 +18,7 @@
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=c6f57326">
+  <link rel="stylesheet" href="/styles.css?v=76371598">
   <script>document.documentElement.classList.add("js")</script>
   <script src="/script.js?v=afb10bf1" defer></script>
 </head>
@@ -27,7 +27,7 @@
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/de/">Pablo Spada</a>
-      <nav><a href="/de/journey/" aria-current="page">Mein Weg</a><a href="/de/#projects">Projekte</a><a href="/de/#how">Arbeitsweise</a><a href="/de/#background">Werdegang</a><a href="/de/#contact">Kontakt</a></nav>
+      <nav><a href="/de/projects/">Projekte</a><a href="/de/journey/" aria-current="page">Mein Weg</a><a href="/de/about/">Über mich</a><a href="#contact">Kontakt</a></nav>
       <div class="langs"><a href="/journey/" lang="en">EN</a><a href="/es/journey/" lang="es">ES</a><a href="/de/journey/" lang="de" aria-current="page">DE</a></div>
     </div>
   </header>
@@ -37,6 +37,7 @@
       <div class="wrap">
         <h1>Von Tabellen zu eigener Software</h1>
         <p class="kind">Angefangen habe ich nicht mit Programmieren, sondern in einer Werkstatt, die mit Papier und verstreuten Dateien arbeitete. Ich habe ihre Abläufe verstanden, und jedes Problem verlangte den nächsten Lernschritt.</p>
+        <ol class="jump"><li><a href="#e1">1. Verstehen, wie die Werkstatt arbeitete</a></li><li><a href="#e2">2. Google Workspace in der Werkstatt</a></li><li><a href="#e3">3. Daten, Skripte und Diagramme in Sheets</a></li><li><a href="#e4">4. Python, SQL und ein erstes Spiel</a></li><li><a href="#e5">5. Erstes ERP, Abschied von Wix</a></li><li><a href="#e6">6. Suche, Analyse und Anzeigen</a></li><li><a href="#e7">7. Websites für Freunde und Milpa</a></li><li><a href="#e8">8. Jobsuche, Gesundheit, Geld und Neugier</a></li><li><a href="#e9">9. Solarenergie, KI und n8n</a></li><li><a href="#e10">10. Stabiles Backend und Standards</a></li><li><a href="#e11">11. Heute: Scala für Studios</a></li><li><a href="#e12">12. Git, Deployments und paralleles Arbeiten</a></li><li><a href="#e13">13. KI-Modelle, Agenten und Skills</a></li><li><a href="#e14">14. Vom kleinen Blog zum Portfolio</a></li><li><a href="#e15">15. AI Project Manager bei neue fische</a></li></ol>
       </div>
     </section>
     <section class="block">
@@ -44,28 +45,26 @@
         <ol class="path">
           <li id="e1">
             <h2>Der Ausgangspunkt: Papier und lose Dateien</h2>
-            <p>Als ich im April 2023 anfing, lagen die Excel-Dateien getrennt voneinander, nichts war in der Cloud, Daten gingen verloren und Informationen wurden nicht geteilt. Material wurde auf Papier angefragt, Anwesenheit auf Papier bestätigt, Zahlungen und Einkäufe ebenso. Bevor ich etwas bauen konnte, musste ich die Abläufe verstehen: Wer braucht was, wer gibt es frei und wo hakt es. Dort begann meine Arbeit in Projektmanagement und Prozessverbesserung.</p>
+            <p>Als ich im April 2023 bei Carpintería Huayapam, einer Möbelwerkstatt in Oaxaca, anfing, lagen die Excel-Dateien getrennt voneinander, nichts war in der Cloud, Daten gingen verloren und Informationen wurden nicht geteilt. Material wurde auf Papier angefragt, Anwesenheit auf Papier bestätigt, Zahlungen und Einkäufe ebenso. Bevor ich etwas bauen konnte, musste ich die Abläufe verstehen: Wer braucht was, wer gibt es frei und wo hakt es. Dort begann meine Arbeit in Projektmanagement und Prozessverbesserung.</p>
+            
+            
+            
             
             
             <div class="path-shots"><figure><a href="/assets/shots/camino-papel.jpg"><img src="/assets/shots/camino-papel.jpg" width="1280" height="800" loading="lazy" alt="Illustration: so wurde früher erfasst"></a><figcaption>Illustration: so wurde früher erfasst</figcaption></figure></div>
             
-            <div class="process">
-              <h3>Dieselben Abläufe, früher und heute</h3>
-              <ul class="stats"><li><b>4 Std. → 1 Std.</b><span>Wochenabrechnung. Früher kamen die 4 Stunden zum täglichen Tabellenpflegen hinzu</span></li><li><b>Tage → Minuten</b><span>bis eine Materialanfrage freigegeben und gekauft sein kann</span></li><li><b>6</b><span>Personen nutzen das System laufend</span></li></ul>
-              <table><thead><tr><th scope="col">Ablauf</th><th scope="col">Früher</th><th scope="col">Heute, in Taller</th></tr></thead>
-              <tbody><tr><th scope="row">Firmendaten</th><td data-label="Früher">Getrennte Excel-Dateien, keine Cloud, Datenverluste</td><td data-label="Heute, in Taller">Ein System mit Datenbank in der Cloud</td></tr><tr><th scope="row">Informationen teilen</th><td data-label="Früher">Wurde nicht geteilt</td><td data-label="Heute, in Taller">Jede Rolle sieht ihre Arbeit</td></tr><tr><th scope="row">Material anfragen</th><td data-label="Früher">Ein Zettel; Freigabe oder Kauf konnten Tage dauern</td><td data-label="Heute, in Taller">Fünf Schritte: anfragen, bestätigen, kaufen, freigeben, empfangen. Teils in Minuten</td></tr><tr><th scope="row">Anwesenheit und Lohn</th><td data-label="Früher">Anwesenheit auf Papier, täglich Tabellen pflegen und etwa 4 Stunden jeden Freitag</td><td data-label="Heute, in Taller">Im System erfasst. Die Abrechnung dauert etwa 1 Stunde, am längsten das Bargeldzählen</td></tr><tr><th scope="row">Zahlungen und Einkäufe</th><td data-label="Früher">Auf Papier bestätigt</td><td data-label="Heute, in Taller">Abgeschlossen erst, wenn empfangen, belegt bezahlt und abgerechnet</td></tr></tbody></table>
-              <p class="sample">Taller hat die alte Arbeitsweise Schritt für Schritt abgelöst, Modul für Modul. Die Zeiten sind meine eigenen Schätzungen.</p>
-            </div>
             <h3>Gelernt</h3>
             <ul class="tech"><li>Prozesse aufnehmen</li><li>Den Beteiligten zuhören</li><li>Prioritäten setzen</li><li>Change-Management</li></ul>
             
           </li>
           <li id="e2">
             <h2>Die Grundlagen ordnen</h2>
-            <p>Bei Carpintería Huayapam, einer Möbelwerkstatt in Oaxaca, war ich für die Tabellen und die Website zuständig. Der erste Schritt war der einfachste: Google Workspace einführen, damit das Team gemeinsame Konten, Dateien und Abläufe hat.</p>
+            <p>Als die Abläufe klarer waren, kam das Grundlegende: Google Workspace einführen, damit das Team eigene Konten, geteilte Dateien und einen gemeinsamen Arbeitsort hat. Außerdem übernahm ich die Tabellen und die Website.</p>
+            
+            
+            
             
             <ul class="logos"><li><img src="/assets/logos/gmail.svg" width="28" height="28" alt="">Gmail</li><li><img src="/assets/logos/googledrive.svg" width="28" height="28" alt="">Drive</li><li><img src="/assets/logos/googlecalendar.svg" width="28" height="28" alt="">Calendar</li><li><img src="/assets/logos/googlesheets.svg" width="28" height="28" alt="">Sheets</li></ul>
-            
             
             
             <h3>Gelernt</h3>
@@ -76,9 +75,11 @@
             <h2>Tabellen, die wie eine Datenbank arbeiten</h2>
             <p>Mit besseren Tabellen ging es tiefer in die Daten: Tabellen strukturieren, Informationen zwischen Dateien teilen und importieren, Eingabefehler erschweren, Listen und Diagramme bauen und kleine Aufgaben mit Skripten automatisieren. Ohne es so zu nennen, lernte ich, was eine Datenbank ist.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/googlesheets.svg" width="28" height="28" alt="">Google Sheets</li></ul>
             <div class="path-shots"><figure><a href="/assets/shots/camino-hoja.jpg"><img src="/assets/shots/camino-hoja.jpg" width="1280" height="800" loading="lazy" alt="Eine der Projekttabellen: gleiche Spalten und Reiter, mit erfundenen Daten nachgebaut"></a><figcaption>Eine der Projekttabellen: gleiche Spalten und Reiter, mit erfundenen Daten nachgebaut</figcaption></figure></div>
-            
             
             <h3>Gelernt</h3>
             <ul class="tech"><li>Datenstruktur</li><li>Apps Script</li><li>Visualisierung</li><li>Eingabemasken</li></ul>
@@ -88,9 +89,11 @@
             <h2>Programmieren lernen</h2>
             <p>Aus Skripten wurde richtiges Programmieren. Ich habe Python- und SQL-Kurse bei Codecademy gemacht und mit kleinen eigenen Projekten geübt, etwa Countdown, einem Wortspiel im Browser.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/codecademy.svg" width="28" height="28" alt="">Codecademy</li><li><img src="/assets/logos/python.svg" width="28" height="28" alt="">Python</li></ul>
             <div class="path-shots"><figure><a href="/assets/shots/countdown.jpg"><img src="/assets/shots/countdown.jpg" width="1280" height="800" loading="lazy" alt="Countdown, ein Übungsprojekt"></a><figcaption>Countdown, ein Übungsprojekt</figcaption></figure></div>
-            
             
             <h3>Gelernt</h3>
             <ul class="tech"><li>Python</li><li>SQL</li><li>JavaScript</li></ul>
@@ -100,9 +103,11 @@
             <h2>Das erste System und eine eigene Website</h2>
             <p>Dann habe ich die erste Version eines ERP für die Werkstatt gebaut. Die Website habe ich von Wix geholt und komplett selbst programmiert, mit Hilfe von Claude Code. In einer späteren ERP-Version habe ich auch WhatsApp über die API von Meta angebunden.</p>
             <div class="stored"><img src="/assets/logos/firebase.svg" width="28" height="28" alt=""><div><b>Wo die Daten liegen: Firebase</b><p>Das erste ERP speicherte alles als JSON-Dokumente. Gut zum Starten, für diese Daten hat es mich nicht überzeugt.</p></div></div>
-            <ul class="logos"><li><img src="/assets/logos/claude.svg" width="28" height="28" alt="">Claude Code</li><li><img src="/assets/logos/wix.svg" width="28" height="28" alt="">Wix</li><li><img src="/assets/logos/whatsapp.svg" width="28" height="28" alt="">WhatsApp API</li></ul>
-            <div class="path-shots"><figure><a href="/assets/shots/camino-erp-v1.jpg"><img src="/assets/shots/camino-erp-v1.jpg" width="1280" height="800" loading="lazy" alt="Das erste ERP, Version 1 (Beispieldaten)"></a><figcaption>Das erste ERP, Version 1 (Beispieldaten)</figcaption></figure><figure><a href="/assets/shots/camino-web-antes.jpg"><img src="/assets/shots/camino-web-antes.jpg" width="1280" height="800" loading="lazy" alt="Vorher: die Website der Werkstatt mit Wix (2025)"></a><figcaption>Vorher: die Website der Werkstatt mit Wix (2025)</figcaption></figure><figure><a href="/assets/shots/camino-web-despues.jpg"><img src="/assets/shots/camino-web-despues.jpg" width="1280" height="800" loading="lazy" alt="Nachher: die programmierte Website, Stand heute"></a><figcaption>Nachher: die programmierte Website, Stand heute</figcaption></figure></div>
             
+            
+            
+            <ul class="logos"><li><img src="/assets/logos/antigravity.svg" width="28" height="28" alt="">Antigravity</li><li><img src="/assets/logos/claude.svg" width="28" height="28" alt="">Claude Code</li><li><img src="/assets/logos/wix.svg" width="28" height="28" alt="">Wix</li><li><img src="/assets/logos/whatsapp.svg" width="28" height="28" alt="">WhatsApp API</li></ul>
+            <div class="path-shots"><figure><a href="/assets/shots/camino-erp-v1.jpg"><img src="/assets/shots/camino-erp-v1.jpg" width="1280" height="800" loading="lazy" alt="Das erste ERP, Version 1 (Beispieldaten)"></a><figcaption>Das erste ERP, Version 1 (Beispieldaten)</figcaption></figure><figure><a href="/assets/shots/camino-web-antes.jpg"><img src="/assets/shots/camino-web-antes.jpg" width="1280" height="800" loading="lazy" alt="Vorher: die Website der Werkstatt mit Wix (2025)"></a><figcaption>Vorher: die Website der Werkstatt mit Wix (2025)</figcaption></figure><figure><a href="/assets/shots/camino-web-despues.jpg"><img src="/assets/shots/camino-web-despues.jpg" width="1280" height="800" loading="lazy" alt="Nachher: die programmierte Website, Stand heute"></a><figcaption>Nachher: die programmierte Website, Stand heute</figcaption></figure></div>
             
             <h3>Gelernt</h3>
             <ul class="tech"><li>Webanwendungen</li><li>Firebase</li><li>APIs und Integrationen</li><li>KI-gestützte Entwicklung</li></ul>
@@ -111,6 +116,9 @@
           <li id="e6">
             <h2>Gefunden werden</h2>
             <p>Eine Website hilft nur, wenn man sie findet. Ich habe mit Google Analytics, Google Ads und der Meta Business Suite gearbeitet und die neue Seite für die Suche vorbereitet: eine Seite je Leistung, Weiterleitungen von den alten Wix-Adressen und ein Journal mit Artikeln.</p>
+            
+            
+            
             
             <ul class="logos"><li><img src="/assets/logos/googleanalytics.svg" width="28" height="28" alt="">Google Analytics</li><li><img src="/assets/logos/googleads.svg" width="28" height="28" alt="">Google Ads</li><li><img src="/assets/logos/meta.svg" width="28" height="28" alt="">Meta Business Suite</li><li><img src="/assets/logos/googlesearchconsole.svg" width="28" height="28" alt="">Search Console</li></ul>
             
@@ -122,7 +130,6 @@
               <p class="key"><span>Wix-Seite</span><span class="new">Neue Seite</span></p>
               <p class="sample">Unbezahlte Suche laut Google Search Console, 27. Juli bis 30. Oktober 2026. Die letzte Woche hat fünf Tage. Die Mittelwerte vergleichen 11 Wochen vorher mit den 12 Tagen ab 19. Oktober: ein erster Zwischenstand.</p>
             </figure>
-            
             <h3>Gelernt</h3>
             <ul class="tech"><li>SEO</li><li>Webanalyse</li><li>Online-Werbung</li></ul>
             <div class="path-links"><span>Aus dieser Phase:</span><ul><li><a href="https://carpinteriahuayapam.com"><img class="p-logo" src="/assets/logos/p-huayapam.svg" width="28" height="28" alt="">Carpintería Huayapam</a></li></ul></div>
@@ -131,9 +138,11 @@
             <h2>Für andere bauen</h2>
             <p>Ich habe Freunden mit kleinen Websites geholfen, etwa Antonio Santiago und The Vision Club. Mit einigen begann auch die Idee zu Milpa, einem Dach für viele dieser Projekte. The Vision Club ist ein Shop: Dort habe ich Kartenzahlung mit Stripe und Bestellmails mit Resend gelernt.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/stripe.svg" width="28" height="28" alt="">Stripe</li><li><img src="/assets/logos/resend.svg" width="28" height="28" alt="">Resend</li></ul>
             <div class="path-shots two"><figure><a href="/assets/shots/santiago.jpg"><img src="/assets/shots/santiago.jpg" width="1280" height="800" loading="lazy" alt="Antonio Santiago"></a><figcaption>Antonio Santiago</figcaption></figure><figure><a href="/assets/shots/milpa.jpg"><img src="/assets/shots/milpa.jpg" width="1280" height="800" loading="lazy" alt="Milpa"></a><figcaption>Milpa</figcaption></figure></div>
-            
             
             <h3>Gelernt</h3>
             <ul class="tech"><li>Kundenbedarf</li><li>Websites veröffentlichen</li><li>Im Team arbeiten</li><li>Online-Zahlungen</li><li>Automatische E-Mails</li></ul>
@@ -143,21 +152,25 @@
             <h2>Hamburg: Werkzeuge für den Alltag</h2>
             <p>Nach dem Umzug nach Hamburg habe ich gebaut, was ich selbst brauchte. Find a Job hilft mir, Lebensläufe zu verbessern und nach eigenen Kriterien zu suchen. Cuali und Forma, damit die Gesundheit nicht zu kurz kommt. Cuentas für die Finanzen in der WG. Und zwei aus Interesse: Atlas of Ages, weil ich Geschichte mag, und Vialogo für Freunde und Familie, die Deutsch lernen wollen, um mich zu besuchen. Mit Cuentas habe ich außerdem gelernt, eine App zu bauen, die sich auf dem Mac installieren lässt.</p>
             <div class="stored"><img src="/assets/logos/pocketbase.svg" width="28" height="28" alt=""><div><b>Wo die Daten liegen: PocketBase auf eigenem Server</b><p>Für kleine und eigene Projekte wollte ich nicht jeweils ein eigenes Supabase bezahlen. Auf einem sehr kleinen privaten Server bei netcup betreibe ich PocketBase-Instanzen.</p></div></div>
-            <ul class="logos"><li><img src="/assets/logos/apple.svg" width="28" height="28" alt="">Mac</li></ul>
-            <div class="path-shots phones"><figure><a href="/assets/shots/cuentas.jpg"><img src="/assets/shots/cuentas.jpg" width="780" height="1688" loading="lazy" alt="Cuentas"></a><figcaption>Cuentas</figcaption></figure><figure><a href="/assets/shots/forma.jpg"><img src="/assets/shots/forma.jpg" width="390" height="844" loading="lazy" alt="Forma"></a><figcaption>Forma</figcaption></figure><figure><a href="/assets/shots/vialogo.jpg"><img src="/assets/shots/vialogo.jpg" width="780" height="1688" loading="lazy" alt="Vialogo"></a><figcaption>Vialogo</figcaption></figure></div>
             
+            
+            
+            <ul class="logos"><li><img src="/assets/logos/netcup.svg" width="28" height="28" alt="">netcup</li><li><img src="/assets/logos/pocketbase.svg" width="28" height="28" alt="">PocketBase</li><li><img src="/assets/logos/apple.svg" width="28" height="28" alt="">Mac</li></ul>
+            <div class="path-shots phones"><figure><a href="/assets/shots/cuentas.jpg"><img src="/assets/shots/cuentas.jpg" width="780" height="1688" loading="lazy" alt="Cuentas"></a><figcaption>Cuentas</figcaption></figure><figure><a href="/assets/shots/forma.jpg"><img src="/assets/shots/forma.jpg" width="390" height="844" loading="lazy" alt="Forma"></a><figcaption>Forma</figcaption></figure><figure><a href="/assets/shots/vialogo.jpg"><img src="/assets/shots/vialogo.jpg" width="780" height="1688" loading="lazy" alt="Vialogo"></a><figcaption>Vialogo</figcaption></figure><figure><a href="/assets/shots/cuali.jpg"><img src="/assets/shots/cuali.jpg" width="780" height="1688" loading="lazy" alt="Cuali"></a><figcaption>Cuali</figcaption></figure></div>
             
             <h3>Gelernt</h3>
-            <ul class="tech"><li>LLM-APIs</li><li>Installierbare Web-Apps</li><li>Mac-Apps</li><li>PocketBase</li></ul>
+            <ul class="tech"><li>LLM-APIs</li><li>Installierbare Web-Apps</li><li>Mac-Apps</li><li>PocketBase</li><li>Eigener Serverbetrieb</li></ul>
             <div class="path-links"><span>Aus dieser Phase:</span><ul><li>Find a Job</li><li><a href="https://cuali.milpa.cloud"><img class="p-logo" src="/assets/logos/p-cuali.png" width="28" height="28" alt="">Cuali</a></li><li><a href="https://forma.milpa.cloud"><img class="p-logo" src="/assets/logos/p-forma.svg" width="28" height="28" alt="">Forma</a></li><li><a href="/de/projects/cuentas/"><img class="p-logo" src="/assets/logos/p-cuentas.png" width="28" height="28" alt="">Cuentas</a></li><li><img class="p-logo" src="/assets/logos/p-atlas.svg" width="28" height="28" alt="">Atlas of Ages</li><li><img class="p-logo" src="/assets/logos/p-vialogo.svg" width="28" height="28" alt="">Vialogo</li></ul></div>
           </li>
           <li id="e9">
             <h2>Mit dem Ingenieurstudium verbinden</h2>
             <p>Mein Hintergrund ist Energietechnik, und Solar hat mich immer interessiert. Mit Asolea verbinde ich beides. Dort nutze ich n8n, um sehr unterschiedliche Eingaben auszuwerten, von PDFs bis zu Fotos. Hier habe ich auch viel Wert auf das Design gelegt: ein technisches Thema klar und leicht verständlich zu machen. UI und UX kann ich heute recht ordentlich.</p>
             
+            
+            
+            
             <ul class="logos"><li><img src="/assets/logos/n8n.svg" width="28" height="28" alt="">n8n</li></ul>
             <div class="path-shots two"><figure><a href="/assets/shots/asolea.jpg"><img src="/assets/shots/asolea.jpg" width="1280" height="800" loading="lazy" alt="Die Startseite von Asolea"></a><figcaption>Die Startseite von Asolea</figcaption></figure><figure><a href="/assets/shots/asolea-calculadora.jpg"><img src="/assets/shots/asolea-calculadora.jpg" width="1280" height="800" loading="lazy" alt="Der Rechner"></a><figcaption>Der Rechner</figcaption></figure></div>
-            
             
             <h3>Gelernt</h3>
             <ul class="tech"><li>n8n</li><li>Dokumente mit KI lesen</li><li>Cloudflare</li><li>UI- und UX-Design</li></ul>
@@ -167,9 +180,15 @@
             <h2>Taller wird erwachsen</h2>
             <p>Von Hamburg aus habe ich in Teilzeit remote für Huayapam weitergearbeitet, und Taller wurde besser. Heute ist es weit geordneter als die erste Version: deutlich stabilere Struktur, festeres Backend und durchgängige Standards.</p>
             <div class="stored"><img src="/assets/logos/supabase.svg" width="28" height="28" alt=""><div><b>Wo die Daten liegen: Supabase</b><p>Taller wechselte zu Postgres mit verknüpften Tabellen: viel passender für das System eines Betriebs.</p></div></div>
+            <div class="flow">
+              <h3>Anfragen, die sich selbst bewerten</h3>
+              <ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>Formular</b><span>Kurze Fragen zum Projekt</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0M12 17l4-5"/></svg><b>Punktzahl</b><span>Jede Antwort zählt; was nicht passt, endet hier</span></li><li><img src="/assets/logos/supabase.svg" width="40" height="40" alt=""><b>Eintrag</b><span>In der Datenbank der Werkstatt gespeichert</span></li><li><img src="/assets/logos/resend.svg" width="40" height="40" alt=""><b>E-Mail</b><span>Das Team erhält Anfrage, Dateien und Priorität</span></li></ol>
+              <p>Das Team spart viel Zeit bei Projekten, die nicht passen.</p>
+            </div>
             
-            <div class="path-shots"><figure><a href="/assets/shots/taller.jpg"><img src="/assets/shots/taller.jpg" width="1280" height="800" loading="lazy" alt="Taller heute (Beispieldaten). Zum Vergleich: Version 1 in Etappe 5"></a><figcaption>Taller heute (Beispieldaten). Zum Vergleich: Version 1 in Etappe 5</figcaption></figure></div>
             
+            
+            <div class="path-shots two"><figure><a href="/assets/shots/taller.jpg"><img src="/assets/shots/taller.jpg" width="1280" height="800" loading="lazy" alt="Taller heute (Beispieldaten). Zum Vergleich: Version 1 in Etappe 5"></a><figcaption>Taller heute (Beispieldaten). Zum Vergleich: Version 1 in Etappe 5</figcaption></figure><figure><a href="/assets/shots/camino-consulta.jpg"><img src="/assets/shots/camino-consulta.jpg" width="1280" height="800" loading="lazy" alt="Das Projektformular auf der Website der Werkstatt"></a><figcaption>Das Projektformular auf der Website der Werkstatt</figcaption></figure></div>
             
             <h3>Gelernt</h3>
             <ul class="tech"><li>Postgres / Supabase</li><li>Backend und Rechte</li><li>Projektmanagement</li></ul>
@@ -179,20 +198,24 @@
             <h2>Software für Betriebe von Freunden</h2>
             <p>Heute setze ich all das für Freunde mit kleinen Betrieben in Mexiko ein und baue Software, die zu ihrer Arbeit passt. So entstand Scala: Freunde mit Kletterhallen oder CrossFit-Studios verwalten noch vieles in Excel oder Google Sheets.</p>
             
-            <ul class="logos"><li><img src="/assets/logos/netcup.svg" width="28" height="28" alt="">netcup</li><li><img src="/assets/logos/pocketbase.svg" width="28" height="28" alt="">PocketBase</li></ul>
+            
+            
+            
+            
             <div class="path-shots"><figure><a href="/assets/shots/scala.jpg"><img src="/assets/shots/scala.jpg" width="1280" height="800" loading="lazy" alt="Scala"></a><figcaption>Scala</figcaption></figure></div>
             
-            
             <h3>Gelernt</h3>
-            <ul class="tech"><li>Produktdefinition</li><li>Eigener Serverbetrieb</li></ul>
+            <ul class="tech"><li>Produktdefinition</li></ul>
             <div class="path-links"><span>Aus dieser Phase:</span><ul><li><a href="/de/projects/scala/"><img class="p-logo" src="/assets/logos/p-scala.svg" width="28" height="28" alt="">Scala</a></li></ul></div>
           </li>
           <li id="e12">
             <h2>So veröffentliche ich heute</h2>
             <p>Jedes Projekt liegt in Git und GitHub. Ich arbeite in Branches, oft mit mehreren Sitzungen, die gleichzeitig Verschiedenes ändern, dann prüfe, merge und veröffentliche ich. Websites und Apps gehen über Vercel oder Cloudflare raus, E-Mails über Resend, die kleinen Apps laufen auf meinem Server. Die Dienste sprechen über APIs miteinander.</p>
             
-            <ul class="logos"><li><img src="/assets/logos/git.svg" width="28" height="28" alt="">Git</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub</li><li><img src="/assets/logos/vercel.svg" width="28" height="28" alt="">Vercel</li><li><img src="/assets/logos/cloudflare.svg" width="28" height="28" alt="">Cloudflare</li><li><img src="/assets/logos/resend.svg" width="28" height="28" alt="">Resend</li></ul>
             
+            
+            
+            <ul class="logos"><li><img src="/assets/logos/git.svg" width="28" height="28" alt="">Git</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub</li><li><img src="/assets/logos/vercel.svg" width="28" height="28" alt="">Vercel</li><li><img src="/assets/logos/cloudflare.svg" width="28" height="28" alt="">Cloudflare</li><li><img src="/assets/logos/resend.svg" width="28" height="28" alt="">Resend</li></ul>
             
             
             <h3>Gelernt</h3>
@@ -200,15 +223,58 @@
             
           </li>
           <li id="e13">
+            <h2>Arbeiten mit mehreren KI-Modellen</h2>
+            <p>Ich bin nicht bei einem Modell geblieben. Das erste ERP habe ich mit Antigravity gebaut, ChatGPT viel für einzelne Dinge genutzt und dann sehr viel Claude Code. Heute arbeite ich meist in VS Code mit spezialisierten Modellen und Agenten und wähle das passende für jede Aufgabe. Ich entscheide, was gebaut wird, prüfe das Ergebnis und entscheide, wann es online geht.</p>
+            
+            
+            <ul class="ai-tools"><li><img src="/assets/logos/vscode.svg" width="40" height="40" alt=""><b>VS Code</b><span>Mein Arbeitsplatz heute</span></li><li><img src="/assets/logos/claude.svg" width="40" height="40" alt=""><b>Claude Code</b><span>Der Großteil des Backends</span></li><li><img src="/assets/logos/codex.svg" width="40" height="40" alt=""><b>Codex</b><span>Viel Frontend und Bilder</span></li><li><img src="/assets/logos/chatgpt.svg" width="40" height="40" alt=""><b>ChatGPT</b><span>Viele einzelne Aufgaben</span></li><li><img src="/assets/logos/antigravity.svg" width="40" height="40" alt=""><b>Antigravity</b><span>Das erste ERP</span></li></ul>
+            <div class="flow">
+              <h3>So arbeite ich mit KI</h3>
+              <ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><b>Planen</b><span>Ich erkläre das Problem, wir planen vor dem Code</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l10 4M7 17l10-4"/></svg><b>Trennen</b><span>Jede Änderung im eigenen Branch, mehrere Sitzungen parallel</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg><b>Bauen</b><span>Das passende Modell oder der Agent, nach festen Projektregeln</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><b>Prüfen</b><span>Testen, nachbessern und erst dann veröffentlichen</span></li></ol>
+              
+            </div>
+            <div class="ai-skills">
+              <h3>Meistgenutzte Skills</h3>
+              <div><section><h4>Routinen</h4><ul><li><code>nueva</code><span>eigene: Änderung im eigenen Branch starten</span></li><li><code>deploy</code><span>veröffentlichen</span></li><li><code>supabase-migrate</code><span>Datenbank ändern</span></li></ul></section><section><h4>Planung</h4><ul><li><code>brainstorming</code><span>Idee schärfen</span></li><li><code>writing-plans</code><span>Plan schreiben</span></li><li><code>subagent-driven-development</code><span>Arbeit auf Agenten verteilen</span></li></ul></section><section><h4>Design</h4><ul><li><code>frontend-design</code><span>Oberflächen</span></li><li><code>emil-design-eng</code><span>Details und Bewegung</span></li><li><code>ux-tables</code><span>Datentabellen</span></li></ul></section><section><h4>Weitere</h4><ul><li><code>generate-application</code><span>Lebensläufe und Bewerbungen</span></li><li><code>dataviz</code><span>Diagramme</span></li><li><code>graphify</code><span>Codebasis kartieren</span></li></ul></section></div>
+            </div>
+            
+            
+            
+            
+            <h3>Gelernt</h3>
+            <ul class="tech"><li>Das Modell zur Aufgabe wählen</li><li>Agenten und Skills</li><li>KI-Ergebnisse prüfen</li></ul>
+            
+          </li>
+          <li id="e14">
             <h2>Und diese Seite</h2>
             <p>Meine erste Seite war ein kleiner, schneller Blog auf eigener Domain, als ich gerade erst lernte, wie Websites funktionieren. Seitdem habe ich sie mehrmals neu gebaut. Heute ist sie dieses Portfolio: drei Sprachen, eine Seite je Hauptprojekt und der Weg, den du gerade gelesen hast.</p>
+            
+            
+            
             
             <ul class="logos"><li><img src="/assets/logos/hugo.svg" width="28" height="28" alt="">Hugo</li><li><img src="/assets/logos/netlify.svg" width="28" height="28" alt="">Netlify</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub Pages</li></ul>
             <div class="path-shots two"><figure><a href="/assets/shots/camino-yo-0.jpg"><img src="/assets/shots/camino-yo-0.jpg" width="1280" height="800" loading="lazy" alt="August 2025: ein Blog mit fertigem Theme"></a><figcaption>August 2025: ein Blog mit fertigem Theme</figcaption></figure><figure><a href="/assets/shots/camino-yo-1.jpg"><img src="/assets/shots/camino-yo-1.jpg" width="1280" height="800" loading="lazy" alt="März 2026: ein erstes eigenes Design"></a><figcaption>März 2026: ein erstes eigenes Design</figcaption></figure><figure><a href="/assets/shots/camino-yo-2.jpg"><img src="/assets/shots/camino-yo-2.jpg" width="1280" height="800" loading="lazy" alt="September 2026: auf kleine Betriebe ausgerichtet"></a><figcaption>September 2026: auf kleine Betriebe ausgerichtet</figcaption></figure><figure><a href="/assets/shots/camino-yo-3.jpg"><img src="/assets/shots/camino-yo-3.jpg" width="1280" height="800" loading="lazy" alt="Heute: das Portfolio, das du gerade siehst"></a><figcaption>Heute: das Portfolio, das du gerade siehst</figcaption></figure></div>
             
-            
             <h3>Gelernt</h3>
             <ul class="tech"><li>Statische Websites</li><li>Eigene Domain</li><li>Design weiterentwickeln</li><li>Mehrsprachigkeit</li></ul>
+            
+          </li>
+          <li id="e15">
+            <h2>Der nächste Schritt: AI Project Manager bei neue fische</h2>
+            <p>Seit November 2026 bin ich in der Vollzeit-Weiterbildung AI Project Manager bei neue fische in Hamburg, online, bis Mai 2027. Sie gibt dem, was ich in der Praxis gelernt habe, eine Struktur: KI-Projekte planen und führen, von der Strategie bis zu den Daten und Regeln.</p>
+            
+            
+            
+            <div class="program">
+              <h3>Inhalte der Weiterbildung</h3>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>KI-Strategie</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/></svg>Scrum und agiles Arbeiten</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Python und Datenbanken</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l10 4M7 17l10-4"/></svg>Machine Learning und NLP</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg>RAG und KI-Agenten</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>DSGVO und KI-Compliance</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>Abschlussprojekt</li></ul>
+              <p><a href="https://www.neuefische.de">neuefische.de</a></p>
+            </div>
+            <ul class="logos"><li><img src="/assets/logos/python.svg" width="28" height="28" alt="">Python</li><li><img src="/assets/logos/jupyter.svg" width="28" height="28" alt="">Jupyter</li><li><img src="/assets/logos/git.svg" width="28" height="28" alt="">Git</li><li><img src="/assets/logos/github.svg" width="28" height="28" alt="">GitHub</li></ul>
+            
+            
+            <h3>Schon in Übung</h3>
+            <ul class="tech"><li>Kommandozeile</li><li>Git, GitHub und SSH</li><li>Python</li><li>Jupyter</li></ul>
             
           </li></ol>
       </div>

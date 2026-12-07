@@ -60,4 +60,52 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/journey/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/journey/" />
   </url>
+  <url>
+    <loc>https://pablospada.com/projects/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/projects/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/projects/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/projects/" />
+  </url>
+  <url>
+    <loc>https://pablospada.com/es/projects/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/projects/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/projects/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/projects/" />
+  </url>
+  <url>
+    <loc>https://pablospada.com/de/projects/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/projects/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/projects/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/projects/" />
+  </url>
+  <url>
+    <loc>https://pablospada.com/about/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/about/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/about/" />
+  </url>
+  <url>
+    <loc>https://pablospada.com/es/about/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/about/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/about/" />
+  </url>
+  <url>
+    <loc>https://pablospada.com/de/about/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/about/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/about/" />
+  </url>
 </urlset>
