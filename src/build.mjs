@@ -396,6 +396,8 @@ function render(i, view, project) {
   <link rel="stylesheet" href="/styles.css?v=${cssV}">
   <script>document.documentElement.classList.add("js")</script>
   <script src="/script.js?v=${jsV}" defer></script>
+  <!-- Cloudflare Web Analytics: no cookies. The token is public. -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "28d2203abb7d4ebfbf76279670257a41"}'></script>
 </head>
 <body>
   <a class="skip" href="#main">${t(ui.skip)}</a>
