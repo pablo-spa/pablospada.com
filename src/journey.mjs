@@ -252,3 +252,9 @@ export const ai = {
     [L("Others", "Otras", "Weitere"), [["generate-application", L("CVs and applications", "CVs y postulaciones", "Lebensläufe und Bewerbungen")], ["dataviz", L("charts", "gráficas", "Diagramme")], ["graphify", L("map a codebase", "mapear el código", "Codebasis kartieren")]]],
   ],
 };
+
+// Stages that compare two pictures with a draggable handle: [before, after].
+export const compares = {
+  4: [["/assets/shots/camino-web-antes.jpg", media[4].shots[1][1]], ["/assets/shots/camino-web-despues.jpg", media[4].shots[2][1]]],
+  9: [["/assets/shots/camino-erp-v1.jpg", media[4].shots[0][1]], ["/assets/shots/taller.jpg", media[9].shots[0][1]]],
+};

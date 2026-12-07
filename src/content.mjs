@@ -2,7 +2,7 @@
 export const email = "spadatellopablo@gmail.com";
 // WhatsApp number in international format, digits only (e.g. "4915112345678"). It is public once published.
 // While it is empty, no WhatsApp button is shown.
-export const whatsapp = "";
+export const whatsapp = "4915175043482";
 export const profiles = [
   ["LinkedIn", "https://www.linkedin.com/in/pablospada/"],
   ["GitHub", "https://github.com/pablo-spa"],
@@ -26,11 +26,7 @@ export const ui = {
   write: ["Write to me", "Escríbeme", "Schreib mir"],
   available: ["Looking for junior AI or IT project roles from May 2027, in Hamburg or remote", "Busco un puesto junior en proyectos de IA o TI desde mayo de 2027, en Hamburgo o remoto", "Ab Mai 2027 offen für den Einstieg in KI- oder IT-Projektmanagement, Hamburg oder remote"],
 
-  demoTitle: ["A real example: a furniture workshop in Oaxaca", "Un ejemplo real: un taller de muebles en Oaxaca", "Ein echtes Beispiel: eine Möbelwerkstatt in Oaxaca"],
   before: ["Before", "Antes", "Vorher"], after: ["After", "Después", "Nachher"],
-  beforeText: ["Much of the work ran on separate spreadsheets. Each area kept its own version.", "Buena parte del trabajo vivía en hojas de cálculo separadas. Cada área tenía su propia versión.", "Vieles lief in einzelnen Excel-Dateien. Jeder Bereich pflegte seine eigene Version."],
-  afterText: ["Step by step, the data came together in one system. Tap a module to see its part.", "Paso a paso, los datos se unieron en un solo sistema. Toca un módulo para ver su papel.", "Schritt für Schritt kamen die Daten in einem System zusammen. Tippe auf ein Modul."],
-  oneSystem: ["One system", "Un sistema", "Ein System"],
 
   projectsTitle: ["Projects", "Proyectos", "Projekte"],
   projectsText: ["Each one starts with an everyday problem. I build them with AI-assisted development. Four of them have their own page. Screenshots come from the real apps with sample data; where there is none yet, the image is an illustration.", "Cada uno nace de un problema cotidiano. Los construyo con desarrollo asistido por IA. Cuatro tienen su propia página. Las capturas son de las apps reales con datos de ejemplo; donde todavía no hay, es una ilustración.", "Jedes beginnt mit einem Alltagsproblem. Ich entwickle sie KI-gestützt. Vier haben eine eigene Seite. Die Screenshots stammen aus den echten Apps mit Beispieldaten; wo noch keiner vorliegt, ist es eine Illustration."],
@@ -52,15 +48,6 @@ export const ui = {
   shotAlt: ["Screenshot of", "Captura de", "Screenshot von"],
   portrait: ["Portrait of Pablo Spada", "Retrato de Pablo Spada", "Porträt von Pablo Spada"],
 };
-
-export const modules = [
-  { name: ["Quotes", "Cotizaciones", "Angebote"], file: "quotes.xlsx", info: ["Prices and hours estimated from the same data the workshop records.", "Precios y horas estimados con los mismos datos que registra el taller.", "Preise und Stunden aus denselben Daten, die die Werkstatt erfasst."] },
-  { name: ["Projects", "Proyectos", "Aufträge"], file: "jobs_v3.xlsx", info: ["Each order with its status, materials and people.", "Cada encargo con su estado, materiales y personas.", "Jeder Auftrag mit Status, Material und Beteiligten."] },
-  { name: ["Purchasing", "Compras", "Einkauf"], file: "orders.xlsx", info: ["From request to quote, approval and order.", "De la solicitud a la cotización, la autorización y el pedido.", "Von der Anfrage über Angebot und Freigabe zur Bestellung."] },
-  { name: ["Inventory", "Inventario", "Lager"], file: "stock (copy).xlsx", info: ["What is in stock and which job it belongs to.", "Qué hay en existencia y para qué proyecto es.", "Was vorrätig ist und zu welchem Auftrag es gehört."] },
-  { name: ["Production", "Producción", "Fertigung"], file: "hours.xlsx", info: ["Real working hours, compared with the quoted ones.", "Horas reales de trabajo, comparadas con las cotizadas.", "Tatsächliche Stunden im Vergleich zum Angebot."] },
-  { name: ["Finance", "Finanzas", "Finanzen"], file: "cash_final.xlsx", info: ["Entries that are far easier to reconcile.", "Movimientos mucho más fáciles de conciliar.", "Buchungen, die sich viel leichter abstimmen lassen."] },
-];
 
 export const steps = [
   { title: ["Understand", "Entender", "Verstehen"], text: ["Watch how the work really happens and ask the people doing it.", "Observar cómo ocurre el trabajo y preguntar a quienes lo hacen.", "Beobachten, wie wirklich gearbeitet wird, und die Beteiligten fragen."], example: ["I chose an office next to the carpenters to see the work in context.", "Elegí una oficina junto a los carpinteros para ver el trabajo de cerca.", "Ich habe mein Büro neben die Schreiner gelegt, um die Arbeit im Alltag zu sehen."] },

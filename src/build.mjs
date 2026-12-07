@@ -2,9 +2,10 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { email, whatsapp, profiles, taller, ui, modules, steps, timeline, skills, languages, projects } from "./content.mjs";
+import { email, whatsapp, profiles, taller, ui, steps, timeline, skills, languages, projects } from "./content.mjs";
 import { cases, caseUi } from "./cases.mjs";
-import { journeyUi, chapters, data, dataTitle, media, search, processes, leads, program, ai } from "./journey.mjs";
+import { demoUi, scenarios, pieceIcons } from "./demo.mjs";
+import { journeyUi, chapters, data, dataTitle, media, search, processes, leads, program, ai, compares } from "./journey.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const locales = [
@@ -17,10 +18,11 @@ const stamp = (f) => createHash("sha1").update(readFileSync(root + f)).digest("h
 const cssV = stamp("styles.css"), jsV = stamp("script.js");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Position of each module: [scattered x, y, tilt] and [connected x, y], in % of the stage.
-const places = [
-  [[22, 14, -9], [50, 11]], [[74, 22, 7], [83, 30]], [[30, 43, 5], [83, 70]],
-  [[76, 55, -6], [50, 89]], [[20, 76, 8], [17, 70]], [[64, 85, -4], [17, 30]],
+// Drawn under each result: the time that shrinks, the days that collapse, the six people.
+const proof = [
+  '<div class="proof lines" aria-hidden="true"><i style="--w:100%"></i><i style="--w:25%"></i></div>',
+  '<div class="proof lines" aria-hidden="true"><i style="--w:100%"></i><i style="--w:6%"></i></div>',
+  `<div class="proof dots" aria-hidden="true">${Array.from({ length: 6 }, (_, n) => `<i style="--i:${n}"></i>`).join("")}</div>`,
 ];
 
 // Clock, box and people: one per result on the home page.
@@ -104,7 +106,7 @@ function render(i, view, project) {
   const caseBody = (p) => {
     const c = cases[p.id];
     const text = (title, x) => `<div class="case-text"><h2>${t(title)}</h2><p>${t(x)}</p></div>`;
-    const figure = ([src, caption]) => `<figure><a href="${src}"><img src="${src}" width="${(p.shotSize || [1280, 800])[0]}" height="${(p.shotSize || [1280, 800])[1]}" loading="lazy" alt="${t(caption)}"></a><figcaption>${t(caption)}</figcaption></figure>`;
+    const figure = ([src, caption]) => `<figure>${p.url ? `<a class="go" href="${p.url}">` : ""}<img src="${src}" width="${(p.shotSize || [1280, 800])[0]}" height="${(p.shotSize || [1280, 800])[1]}" loading="lazy" alt="${t(caption)}">${p.url ? "</a>" : ""}<figcaption>${t(caption)}${p.url ? " ↗" : ""}</figcaption></figure>`;
     const items = (title, x) => `<h2>${t(title)}</h2><ul class="decisions">${list(x, ([n, d]) => `<li><b>${t(n)}</b><p>${t(d)}</p></li>`)}</ul>`;
     const deep = p.id !== "taller" ? "" : `    <section class="block deep" id="taller">
       <div class="wrap">
@@ -116,7 +118,7 @@ function render(i, view, project) {
           <div class="j-tabs" role="tablist" aria-orientation="vertical">${list(taller.steps, (s, n) => `<button type="button" role="tab" id="j-t${n}" aria-controls="j-p${n}" aria-selected="${n === 0}"><span class="j-n">${n + 1}</span>${t(s.name)}</button>`)}</div>
           <div class="j-panels">${list(taller.steps, (s, n) => `
             <div class="j-panel" role="tabpanel" id="j-p${n}" aria-labelledby="j-t${n}"${n ? " hidden" : ""}>
-              ${s.shot ? `<a class="j-shot" href="${s.shot}"><img src="${s.shot}" width="1280" height="800" loading="lazy" alt="${t(ui.shotAlt)} ${t(s.name)}"></a>` : ""}
+              ${s.shot ? `<div class="j-shot"><img src="${s.shot}" width="1280" height="800" loading="lazy" alt="${t(ui.shotAlt)} ${t(s.name)}"></div>` : ""}
               <div class="j-body"><h4>${t(s.name)}</h4><p>${t(s.text)}</p><p class="who-uses"><b>${t(taller.whoLabel)}</b> ${t(s.who)}</p><ul class="tech">${list(s.mods, (m) => `<li>${t(m)}</li>`)}</ul></div>
             </div>`)}</div>
         </div>
@@ -189,8 +191,26 @@ function render(i, view, project) {
               <ul>${list(program.topics, ([id, name]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${topicIcons[id]}</svg>${t(name)}</li>`)}</ul>
               <p><a href="${program.url}">neuefische.de</a></p>
             </div>`;
+  const compare = ([before, after]) => `<figure class="compare" style="--cut:50%">
+              <div class="compare-box">
+                <img src="${after[0]}" width="1280" height="800" loading="lazy" alt="${t(after[1])}">
+                <img class="top-img" src="${before[0]}" width="1280" height="800" loading="lazy" alt="${t(before[1])}">
+                <span class="tag left">${t(ui.before)}</span><span class="tag right">${t(ui.after)}</span>
+                <span class="handle" aria-hidden="true"></span>
+                <input type="range" min="0" max="100" value="50" aria-label="${t(ui.before)} / ${t(ui.after)}">
+              </div>
+              <figcaption><span>${t(before[1])}</span><span>${target(after[0]) ? `<a href="${target(after[0])}">${t(after[1])} ↗</a>` : t(after[1])}</span></figcaption>
+            </figure>`;
+  // Where a picture leads: the app or site it shows. Pictures with nowhere to go are not links.
+  const target = (src) => {
+    const name = src.split("/").pop().replace(".jpg", "");
+    const id = { "asolea-calculadora": "asolea", "camino-web-despues": "huayapam", "camino-consulta": "huayapam" }[name] || name;
+    const p = projects.find((x) => x.id === id);
+    return p ? p.url || (p.main ? page(p) : "") : "";
+  };
+  const linked = (href, html) => href ? `<a class="go" href="${href}">${html}</a>` : html;
   const logos = (x) => x ? `<ul class="logos">${list(x, ([id, name]) => `<li><img src="/assets/logos/${id}.svg" width="28" height="28" alt="">${esc(name)}</li>`)}</ul>` : "";
-  const pictures = (x) => x ? `<div class="path-shots${x[0][2] ? " phones" : x.length === 2 || x.length === 4 ? " two" : ""}">${list(x, ([src, caption, size = [1280, 800]]) => `<figure><a href="${src}"><img src="${src}" width="${size[0]}" height="${size[1]}" loading="lazy" alt="${t(caption)}"></a><figcaption>${t(caption)}</figcaption></figure>`)}</div>` : "";
+  const pictures = (x) => x?.length ? `<div class="path-shots${x[0][2] ? " phones" : x.length === 2 || x.length === 4 ? " two" : ""}">${list(x, ([src, caption, size = [1280, 800]]) => `<figure>${linked(target(src), `<img src="${src}" width="${size[0]}" height="${size[1]}" loading="lazy" alt="${t(caption)}">`)}<figcaption>${t(caption)}${target(src) ? " ↗" : ""}</figcaption></figure>`)}</div>` : "";
   const thumb = (m) => m.shots ? `<div class="thumb${m.shots[0][2] ? " tall" : ""}">${list(m.shots[0][2] ? m.shots : [m.shots[m.cover || 0]], ([src]) => `<img src="${src}" loading="lazy" alt="">`)}</div>` : `<div class="thumb marks">${list(m.logos, ([id]) => `<img src="/assets/logos/${id}.svg" width="40" height="40" alt="">`)}</div>`;
   const storyBody = () => `
     <section class="case-top" style="--accent:#16237a">
@@ -211,7 +231,8 @@ function render(i, view, project) {
             ${n === ai.stage ? aiBlock() : ""}
             ${n === program.stage ? programGrid() : ""}
             ${n === ai.stage ? "" : logos(media[n].logos)}
-            ${pictures(media[n].shots)}
+            ${compares[n] ? compare(compares[n]) : ""}
+            ${pictures(media[n].shots?.filter(([src]) => !compares[n]?.some((c) => c[0] === src)))}
             ${n === search.stage ? chartBlock() : ""}
             <h3>${t(n === program.stage ? program.now : journeyUi.learned)}</h3>
             <ul class="tech">${list(c.learned, (x) => `<li>${t(x)}</li>`)}</ul>
@@ -228,6 +249,38 @@ function render(i, view, project) {
       </div>
     </section>`;
 
+  // The first scenario is written in the page, already "after", so it reads well without JavaScript.
+  const demo = () => {
+    const data = {
+      play: demoUi.play[i], pause: demoUi.pause[i],
+      scenarios: scenarios.map((s) => ({ layout: s.layout, vertical: !!s.vertical, caption: s.caption[i], hub: s.hub ? s.hub[i] : "", before: s.before[i], after: s.after[i], badge: s.badge[i], logos: s.logos,
+        pieces: s.pieces.map(([icon, loose, name, info]) => [pieceIcons[icon], Array.isArray(loose) ? loose[i] : loose, Array.isArray(name) ? name[i] : name, info[i]]) })),
+    };
+    const first = data.scenarios[0];
+    return `<div class="demo" data-state="after" data-layout="hub">
+          <div class="demo-head">
+            <h2>${t(demoUi.title)}</h2>
+            <div class="switch" role="group">
+              <button type="button" data-set="before" aria-pressed="false">${t(ui.before)}</button>
+              <button type="button" data-set="after" aria-pressed="true">${t(ui.after)}</button>
+            </div>
+          </div>
+          <div class="demo-tabs" role="group">${list(scenarios, (s, n) => `<button type="button" data-scene="${n}" aria-pressed="${n === 0}"><span>${t(s.tab)}</span><i></i></button>`)}</div>
+          <p class="demo-caption">${esc(first.caption)}</p>
+          <div class="board">
+            <div class="win"><span></span><span></span><span></span></div>
+            <svg class="wires" aria-hidden="true"></svg>
+            <div class="pulses" aria-hidden="true"></div>
+            <div class="hub">${esc(first.hub)}</div>
+            ${list(first.pieces, ([icon, loose, name, info], n) => `<button type="button" class="node" style="--i:${n}" data-info="${esc(info)}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span class="n-name">${esc(name)}</span><span class="n-file">${esc(loose)}</span></button>`)}
+          </div>
+          <p class="demo-badge">${esc(first.badge)}</p>
+          <p class="demo-text" aria-live="polite">${esc(first.after)}</p>
+          <div class="demo-foot"><ul class="demo-logos">${list(first.logos, (id) => `<li><img src="/assets/logos/${id}.svg" width="22" height="22" alt="${id}"></li>`)}</ul><button type="button" class="demo-play">${t(demoUi.pause)}</button></div>
+          <script type="application/json" class="demo-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
+        </div>`;
+  };
+
   const homeBody = () => `
     <section class="hero">
       <div class="wrap hero-grid">
@@ -238,31 +291,14 @@ function render(i, view, project) {
           <p class="available">${t(ui.available)}</p>
         </div>
 
-        <div class="demo" data-state="after">
-          <div class="demo-head">
-            <h2>${t(ui.demoTitle)}</h2>
-            <div class="switch" role="group">
-              <button type="button" data-set="before" aria-pressed="false">${t(ui.before)}</button>
-              <button type="button" data-set="after" aria-pressed="true">${t(ui.after)}</button>
-            </div>
-          </div>
-          <div class="board">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${places.map(([, [x, y]], n) => `<path style="--i:${n}" pathLength="1" d="M50 50 L${x} ${y}"/>`).join("")}</svg>
-            <div class="hub">${t(ui.oneSystem)}</div>
-            ${list(modules, (m, n) => {
-              const [[sx, sy, r], [x, y]] = places[n];
-              return `<button type="button" class="node" style="--sx:${sx};--sy:${sy};--r:${r}deg;--x:${x};--y:${y};--i:${n}" data-info="${t(m.info)}" aria-pressed="false"><span class="n-name">${t(m.name)}</span><span class="n-file">${esc(m.file)}</span></button>`;
-            })}
-          </div>
-          <p class="demo-text" aria-live="polite" data-before="${t(ui.beforeText)}" data-after="${t(ui.afterText)}">${t(ui.afterText)}</p>
-        </div>
+        ${demo()}
       </div>
     </section>
 
     <section class="results">
       <div class="wrap">
         <h2>${t(ui.resultsTitle)}</h2>
-        <ul class="wins">${list(processes.results, ([n, l], k) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg><b>${t(n)}</b><span>${t(l)}</span></li>`)}</ul>
+        <ul class="wins">${list(processes.results, ([n, l], k) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg><b>${t(n)}</b><span>${t(l)}</span>${proof[k]}</li>`)}</ul>
         <p class="sample">${t(processes.note)}</p>
         <h2 class="tools-title">${t(ui.toolsTitle)}</h2>
         ${logos(tools)}

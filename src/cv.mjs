@@ -1,5 +1,5 @@
 // CV content and builder:  node src/cv.mjs  →  assets/cv/Pablo_Spada_CV_{en,de}.pdf
-// No home address, phone number or date of birth: this file is published.
+// This file is published: no home address or date of birth. The phone number is the one on the site's WhatsApp button.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -9,21 +9,23 @@ import { join } from "node:path";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const email = "spadatellopablo@gmail.com";
+const phone = "+49 151 75043482";
 
 const cv = {
   en: {
     lang: "en", file: "Pablo_Spada_CV_en.pdf",
     role: "AI Project Manager in training · IT and data projects",
-    contact: ["Hamburg, Germany", email, "pablospada.com", "linkedin.com/in/pablospada", "github.com/pablo-spa"],
+    contact: ["Hamburg, Germany", phone, email, "pablospada.com", "linkedin.com/in/pablospada", "github.com/pablo-spa"],
     available: "Available from May 2027 · Hamburg or remote",
     h: { profile: "Profile", exp: "Experience", projects: "Selected projects", edu: "Education", skills: "Skills", lang: "Languages" },
     profile: "Project manager with an engineering background. For three years I worked in a small furniture manufacturer, where I brought processes and data step by step into one shared system and used AI for data cleaning and customer enquiries. Since November 2026 I am in the full-time AI Project Manager program at neue fische. I enjoy the part between people and technology: understanding how a team really works, agreeing on what to build first, and checking whether it helps.",
     exp: [
       { title: "Project manager", org: "Carpintería Huayapam · furniture manufacturer, Oaxaca, Mexico", when: "04/2023 – 11/2026 (remote from Hamburg since 03/2026)", bullets: [
         "Helped build the company’s internal system through three versions, from structured spreadsheets to a web prototype and then a database application used daily across purchasing, production, accounting and warehouse. AI-assisted development.",
+        "Results (approximate): weekly payroll from 4 hours to 1, material requests from days to minutes; 6 people use the system constantly.",
         "Worked with users before and after each change: observed workflows, wrote tutorials, collected feedback. Defined and digitised the purchasing flow from request to quote, approval and order. Dropped an AI quoting helper because checking its suggestions took as long as filling in the form.",
         "Cleaned and migrated years of inconsistent spreadsheet records into a SQL database with AI-assisted Python scripts; the connected data made pricing and time errors in quotes visible.",
-        "Integrated a Gemini-based assistant into the WhatsApp module for first customer enquiries.",
+        "Automated the first handling of customer enquiries: a website form that scores each project and emails the team its priority, and a Gemini-based assistant in the WhatsApp module.",
         "Planned the company’s rooftop solar system: feasibility, demand, supplier comparison and grid-connection coordination. Coordinated with customers, suppliers, architects and contractors.",
       ] },
       { title: "Design and development engineer (bachelor’s thesis)", org: "Polytalon GmbH · Konstanz, Germany", when: "02/2020 – 08/2020", bullets: [
@@ -46,7 +48,7 @@ const cv = {
     ],
     skills: [
       ["Projects", "Requirements, backlog and priorities, stakeholder coordination, process improvement, user training"],
-      ["Data and AI", "LLM APIs (Claude, Gemini), prompt design, AI-assisted development, data cleaning and migration, Python and SQL (working knowledge), PostgreSQL / Supabase"],
+      ["Data and AI", "LLM APIs (Claude, Gemini), prompt design, AI-assisted development (Claude Code, Codex), process automation with n8n, data cleaning and migration, Python and SQL (working knowledge), PostgreSQL / Supabase"],
       ["Tools", "Git and GitHub, Excel (advanced), Google Workspace, Tableau, CAD and PLM"],
     ],
     langs: "Spanish (native) · German (C2) · English (C2) · French (B2) · Italian (B1)",
@@ -54,16 +56,17 @@ const cv = {
   de: {
     lang: "de", file: "Pablo_Spada_CV_de.pdf",
     role: "KI-Projektmanager in Weiterbildung · IT- und Datenprojekte",
-    contact: ["Hamburg", email, "pablospada.com", "linkedin.com/in/pablospada", "github.com/pablo-spa"],
+    contact: ["Hamburg", phone, email, "pablospada.com", "linkedin.com/in/pablospada", "github.com/pablo-spa"],
     available: "Verfügbar ab Mai 2027 · Hamburg oder remote",
     h: { profile: "Profil", exp: "Berufserfahrung", projects: "Ausgewählte Projekte", edu: "Ausbildung", skills: "Kenntnisse", lang: "Sprachen" },
     profile: "Projektmanager mit Ingenieurstudium. Drei Jahre in einem kleinen Möbelhersteller: Abläufe und Daten Schritt für Schritt in ein gemeinsames System überführt und KI für Datenbereinigung und Kundenanfragen eingesetzt. Seit November 2026 in der Vollzeit-Weiterbildung AI Project Manager bei neue fische. Am liebsten arbeite ich zwischen Menschen und Technik: verstehen, wie ein Team wirklich arbeitet, gemeinsam festlegen, was zuerst gebaut wird, und prüfen, ob es hilft.",
     exp: [
       { title: "Projektmanager", org: "Carpintería Huayapam · Möbelhersteller, Oaxaca, Mexiko", when: "04/2023 – 11/2026 (remote aus Hamburg seit 03/2026)", bullets: [
         "Das interne System des Unternehmens in drei Versionen mitentwickelt, von strukturierten Tabellen über einen Web-Prototyp bis zur Datenbankanwendung, die täglich in Einkauf, Fertigung, Buchhaltung und Lager genutzt wird. KI-gestützte Entwicklung.",
+        "Ergebnisse (geschätzt): Wochenabrechnung von 4 Stunden auf 1, Materialanfragen von Tagen auf Minuten; 6 Personen nutzen das System laufend.",
         "Mit den Nutzern vor und nach jeder Änderung gearbeitet: Abläufe beobachtet, Anleitungen geschrieben, Feedback eingeholt. Den Einkaufsprozess von Anfrage über Angebot und Freigabe bis zur Bestellung definiert und digitalisiert. Eine KI-Angebotshilfe wieder gestrichen, weil das Prüfen der Vorschläge so lange dauerte wie das Formular.",
         "Jahrelang uneinheitliche Tabellendaten mit KI-gestützten Python-Skripten bereinigt und in eine SQL-Datenbank migriert; die verknüpften Daten machten Preis- und Zeitfehler in Angeboten sichtbar.",
-        "Gemini-basierten Assistenten für erste Kundenanfragen in das WhatsApp-Modul integriert.",
+        "Erste Bearbeitung von Kundenanfragen automatisiert: ein Webformular, das jedes Projekt bewertet und dem Team die Priorität mailt, und ein Gemini-Assistent im WhatsApp-Modul.",
         "Die Solaranlage des Unternehmens geplant: Wirtschaftlichkeit, Bedarf, Lieferantenvergleich und Netzanschluss-Abstimmung. Abstimmung mit Kunden, Lieferanten, Architekten und Auftragnehmern.",
       ] },
       { title: "Entwicklungsingenieur (im Rahmen der Bachelorarbeit)", org: "Polytalon GmbH · Konstanz", when: "02/2020 – 08/2020", bullets: [
@@ -86,7 +89,7 @@ const cv = {
     ],
     skills: [
       ["Projekte", "Anforderungen, Backlog und Priorisierung, Stakeholder-Abstimmung, Prozessverbesserung, Nutzerschulung"],
-      ["Daten und KI", "LLM-APIs (Claude, Gemini), Prompt-Design, KI-gestützte Entwicklung, Datenbereinigung und -migration, Python und SQL (Arbeitskenntnisse), PostgreSQL / Supabase"],
+      ["Daten und KI", "LLM-APIs (Claude, Gemini), Prompt-Design, KI-gestützte Entwicklung (Claude Code, Codex), Prozessautomatisierung mit n8n, Datenbereinigung und -migration, Python und SQL (Arbeitskenntnisse), PostgreSQL / Supabase"],
       ["Werkzeuge", "Git und GitHub, Excel (fortgeschritten), Google Workspace, Tableau, CAD und PLM"],
     ],
     langs: "Spanisch (Muttersprache) · Deutsch (C2) · Englisch (C2) · Französisch (B2) · Italienisch (B1)",
@@ -101,16 +104,16 @@ const page = (c) => `<!doctype html>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; width: 210mm; height: 296mm; overflow: hidden; font: 400 8.6pt/1.36 "Instrument Sans", sans-serif; color: #121738; }
-header { background: #16237a; color: #fff; padding: 9mm 14mm 5.5mm; }
+body { margin: 0; width: 210mm; height: 296mm; overflow: hidden; font: 400 8.45pt/1.33 "Instrument Sans", sans-serif; color: #121738; }
+header { background: #16237a; color: #fff; padding: 7mm 14mm 4.5mm; }
 h1 { margin: 0; font: 800 27pt/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
 .role { margin-top: 2mm; font-size: 11pt; color: #ffc23d; font-weight: 600; }
-.contact { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 8.3pt; color: #dbe0ff; }
+.contact { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 0 3.6mm; font-size: 8.2pt; color: #dbe0ff; }
 .avail { margin-top: 1.5mm; font-size: 8.3pt; color: #fff; }
-main { padding: 4.2mm 14mm 0; display: grid; gap: 3mm; }
+main { padding: 3.6mm 14mm 0; display: grid; gap: 2.6mm; }
 h2 { margin: 0 0 1.4mm; font: 700 10.5pt "Bricolage Grotesque", sans-serif; color: #16237a; border-bottom: 1.2px solid #16237a; padding-bottom: .6mm; }
 p { margin: 0; }
-.job { margin-bottom: 2mm; break-inside: avoid; }
+.job { margin-bottom: 1.6mm; break-inside: avoid; }
 .top { display: flex; justify-content: space-between; gap: 6mm; }
 .top b { font-weight: 600; }
 .when { color: #545c80; font-size: 8.2pt; white-space: nowrap; }
