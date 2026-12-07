@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16237a">
+  <title>Scala — Pablo Spada</title>
+  <meta name="description" content="La operación diaria de un gimnasio, en un solo lugar">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Scala — Pablo Spada">
+  <meta property="og:description" content="La operación diaria de un gimnasio, en un solo lugar">
+  <meta property="og:url" content="https://pablospada.com/es/projects/scala/">
+  <meta property="og:image" content="https://pablospada.com/assets/shots/scala.jpg">
+  <link rel="canonical" href="https://pablospada.com/es/projects/scala/">
+  <link rel="alternate" hreflang="en" href="https://pablospada.com/projects/scala/"><link rel="alternate" hreflang="es" href="https://pablospada.com/es/projects/scala/"><link rel="alternate" hreflang="de" href="https://pablospada.com/de/projects/scala/">
+  <link rel="alternate" hreflang="x-default" href="https://pablospada.com/projects/scala/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=c6f57326">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/script.js?v=afb10bf1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/es/">Pablo Spada</a>
+      <nav><a href="/es/journey/">Mi camino</a><a href="/es/#projects">Proyectos</a><a href="/es/#how">Cómo trabajo</a><a href="/es/#background">Trayectoria</a><a href="/es/#contact">Contacto</a></nav>
+      <div class="langs"><a href="/projects/scala/" lang="en">EN</a><a href="/es/projects/scala/" lang="es" aria-current="page">ES</a><a href="/de/projects/scala/" lang="de">DE</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-top" style="--accent:#b3121b">
+      <div class="wrap">
+        <a class="back" href="/es/#projects">← Todos los proyectos</a>
+        <span class="status">Prototipo en línea</span>
+        <h1><img class="p-logo" src="/assets/logos/p-scala.svg" width="28" height="28" alt="">Scala</h1>
+        <p class="kind">La operación diaria de un gimnasio, en un solo lugar</p>
+        <ul class="tech"><li>Next.js</li><li>React</li><li>TypeScript</li><li>PocketBase</li></ul>
+        <a class="button solid" href="https://scala.milpa.cloud">Abrir el sitio</a>
+      </div>
+    </section>
+    <section class="block case" style="--accent:#b3121b">
+      <div class="wrap">
+        <div class="case-text"><h2>Por qué lo hice</h2><p>Amigos míos que son dueños de gimnasios de escalada o de CrossFit siguen llevando buena parte de su administración en hojas de Excel o de Google. Quise darles un software que reúna en la nube miembros, horarios, pagos, caja y personal: primero lo que necesita cualquier gimnasio y después lo propio de cada disciplina.</p></div>
+        <div class="shots"><figure><a href="/assets/shots/scala.jpg"><img src="/assets/shots/scala.jpg" width="1280" height="800" loading="lazy" alt="Las clases de la semana, con la ocupación de cada una"></a><figcaption>Las clases de la semana, con la ocupación de cada una</figcaption></figure><figure><a href="/assets/shots/scala-inicio.jpg"><img src="/assets/shots/scala-inicio.jpg" width="1280" height="800" loading="lazy" alt="El inicio: lo que hay que atender hoy"></a><figcaption>El inicio: lo que hay que atender hoy</figcaption></figure><figure><a href="/assets/shots/scala-miembros.jpg"><img src="/assets/shots/scala-miembros.jpg" width="1280" height="800" loading="lazy" alt="Miembros, con su estado y responsiva"></a><figcaption>Miembros, con su estado y responsiva</figcaption></figure></div>
+        <p class="sample">Pantallas reales de la app, con datos de ejemplo inventados.</p>
+        <h2>Qué puedes hacer en la app</h2><ul class="decisions"><li><b>Organizar la semana</b><p>Calendario por día, semana o mes. Las clases se repiten, muestran instructor y sede, y qué tan llenas están.</p></li><li><b>Reservar y formarse en la lista</b><p>Los miembros reservan sus clases. El sistema revisa membresía y cupos, y sube al siguiente de la lista cuando alguien cancela.</p></li><li><b>Atender la recepción</b><p>Buscas a la persona y ves al momento si puede entrar: membresía, adeudo y responsiva firmada. Pases de día y aforo en vivo.</p></li><li><b>Cobrar y cerrar el día</b><p>Vender productos y pases, llevar el saldo de cada miembro, registrar gastos y hacer el corte de caja.</p></li><li><b>Pagar al equipo</b><p>Horas trabajadas, pago por clase o por asistente, sueldos fijos y una sola nómina.</p></li></ul>
+        <div class="case-text"><h2>Mi papel</h2><p>Es un producto propio. Decido qué hace, diseño los flujos, dirijo el desarrollo asistido por IA, lo pruebo con datos de ejemplo y lo publico.</p></div>
+        <h2>Decisiones que tomé</h2><ul class="decisions"><li><b>No amarrarlo a una disciplina</b><p>Un núcleo común para cualquier gimnasio. Lo propio de la escalada se agrega cuando gimnasios reales confirmen que lo necesitan.</p></li><li><b>Primero efectivo y transferencia</b><p>Dejé para después, a propósito, los cobros en línea, la facturación y el WhatsApp automático.</p></li><li><b>Probar lejos de los datos reales</b><p>Cada cambio se prueba contra una base de prueba antes de llegar a la pública. Respaldos diarios.</p></li></ul>
+        <div class="case-text"><h2>En qué estado está</h2><p>Hay una primera versión en línea; todavía no la usa ningún gimnasio. Recepción, punto de venta, responsivas, nómina y sedes funcionan en pruebas y falta publicarlas. Lo siguiente: un piloto con un gimnasio de escalada.</p></div>
+      </div>
+    </section>
+    
+    <section class="block case-more">
+      <div class="wrap"><h2>Otros proyectos principales</h2><div class="row"><a class="button line" href="/es/projects/taller/">Taller Huayapam</a><a class="button line" href="/es/projects/asolea/">Asolea</a><a class="button line" href="/es/projects/cuentas/">Cuentas</a></div></div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Platiquemos</h2>
+        <p>Si tu equipo está llevando IA o software nuevo a su trabajo diario, me gustaría conocerlo.</p>
+        <a class="mail" href="mailto:spadatellopablo@gmail.com">spadatellopablo@gmail.com</a>
+        <div class="actions"><a class="button gold" href="mailto:spadatellopablo@gmail.com">Escríbeme</a><button type="button" class="button ghost" data-copy="spadatellopablo@gmail.com" data-done="Copiado">Copiar correo</button><a class="button ghost" href="/assets/cv/Pablo_Spada_CV_en.pdf" download>Descargar CV (PDF, en inglés)</a><a class="button ghost" href="https://www.linkedin.com/in/pablospada/" rel="me">LinkedIn</a><a class="button ghost" href="https://github.com/pablo-spa" rel="me">GitHub</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Pablo Spada</span><span>Hamburg · Oaxaca</span></div></footer>
+</body>
+</html>

@@ -24,4 +24,40 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/" />
   </url>
+  <url><loc>https://pablospada.com/projects/taller/</loc></url>
+  <url><loc>https://pablospada.com/projects/scala/</loc></url>
+  <url><loc>https://pablospada.com/projects/asolea/</loc></url>
+  <url><loc>https://pablospada.com/projects/cuentas/</loc></url>
+  <url><loc>https://pablospada.com/es/projects/taller/</loc></url>
+  <url><loc>https://pablospada.com/es/projects/scala/</loc></url>
+  <url><loc>https://pablospada.com/es/projects/asolea/</loc></url>
+  <url><loc>https://pablospada.com/es/projects/cuentas/</loc></url>
+  <url><loc>https://pablospada.com/de/projects/taller/</loc></url>
+  <url><loc>https://pablospada.com/de/projects/scala/</loc></url>
+  <url><loc>https://pablospada.com/de/projects/asolea/</loc></url>
+  <url><loc>https://pablospada.com/de/projects/cuentas/</loc></url>
+  <url>
+    <loc>https://pablospada.com/journey/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/journey/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/journey/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/journey/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/journey/" />
+  </url>
+  <url>
+    <loc>https://pablospada.com/es/journey/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/journey/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/journey/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/journey/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/journey/" />
+  </url>
+  <url>
+    <loc>https://pablospada.com/de/journey/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pablospada.com/journey/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pablospada.com/es/journey/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://pablospada.com/de/journey/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pablospada.com/journey/" />
+  </url>
 </urlset>

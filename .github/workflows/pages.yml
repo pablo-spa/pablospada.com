@@ -29,6 +29,12 @@ jobs:
           cp index.html styles.css script.js robots.txt sitemap.xml _site/
           cp es/index.html _site/es/
           cp de/index.html _site/de/
+          cp -R projects _site/projects
+          cp -R es/projects _site/es/projects
+          cp -R de/projects _site/de/projects
+          cp -R journey _site/journey
+          cp -R es/journey _site/es/journey
+          cp -R de/journey _site/de/journey
           if [ -d assets ]; then cp -R assets _site/assets; fi
       - uses: actions/upload-pages-artifact@v4
         with:

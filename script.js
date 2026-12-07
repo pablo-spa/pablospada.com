@@ -2,27 +2,29 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Before / after demo: starts scattered, then connects itself once.
+// Before / after demo: starts scattered, then connects itself once. Only on the home page.
 const demo = $(".demo");
-const caption = $(".demo-text", demo);
-const nodes = $$(".node", demo);
-let touched = false;
-function setState(state) {
-  demo.dataset.state = state;
-  $$("[data-set]", demo).forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === state));
-  nodes.forEach((n) => n.setAttribute("aria-pressed", "false"));
-  caption.textContent = caption.dataset[state];
-}
-$$("[data-set]", demo).forEach((b) => b.addEventListener("click", () => { touched = true; setState(b.dataset.set); }));
-nodes.forEach((n) => n.addEventListener("click", () => {
-  touched = true;
-  setState("after");
-  n.setAttribute("aria-pressed", "true");
-  caption.textContent = n.dataset.info;
-}));
-if (!calm) {
-  setState("before");
-  setTimeout(() => { if (!touched) setState("after"); }, 1800);
+if (demo) {
+  const caption = $(".demo-text", demo);
+  const nodes = $$(".node", demo);
+  let touched = false;
+  function setState(state) {
+    demo.dataset.state = state;
+    $$("[data-set]", demo).forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === state));
+    nodes.forEach((n) => n.setAttribute("aria-pressed", "false"));
+    caption.textContent = caption.dataset[state];
+  }
+  $$("[data-set]", demo).forEach((b) => b.addEventListener("click", () => { touched = true; setState(b.dataset.set); }));
+  nodes.forEach((n) => n.addEventListener("click", () => {
+    touched = true;
+    setState("after");
+    n.setAttribute("aria-pressed", "true");
+    caption.textContent = n.dataset.info;
+  }));
+  if (!calm) {
+    setState("before");
+    setTimeout(() => { if (!touched) setState("after"); }, 1800);
+  }
 }
 
 // Project filters
@@ -65,7 +67,7 @@ const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
 $$(".stage, .steps, .levels").forEach((el) => seen.observe(el));
 
 const copy = $("[data-copy]");
-copy.addEventListener("click", async () => {
+copy?.addEventListener("click", async () => {
   const label = copy.textContent;
   try { await navigator.clipboard.writeText(copy.dataset.copy); } catch { return; }
   copy.textContent = copy.dataset.done;
