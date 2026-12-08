@@ -409,21 +409,14 @@ h1 .p-logo { width: .85em; height: .85em; vertical-align: -.08em; }
 .jump a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--ink); font-size: 14px; text-decoration: none; }
 .jump a:hover { border-color: var(--cobalt); }
 section[id], .side[id], .path li[id] { scroll-margin-top: 90px; }
-.results { padding: 56px 0 0; }
-.results .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-block: 20px 12px; }
+.tools { padding: 56px 0 0; }
 .cards.mains { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 .cards.mains a { color: inherit; text-decoration: none; }
 .how .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 @media (max-width: 640px) { .cards.mains { grid-template-columns: minmax(0, 1fr); } }
 
-/* Home: result icons and tool logos */
-.wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 12px; padding: 0; list-style: none; }
-.wins li { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 24px 16px; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: 20px; }
-.wins svg { width: 44px; height: 44px; fill: none; stroke: var(--cobalt); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.wins b { font: 700 clamp(24px, 3.4vw, 38px)/1.1 var(--display); color: var(--cobalt); }
-.wins span { font-size: 14px; color: var(--muted); max-width: 30ch; }
-.results .tools-title { margin: 48px 0 16px; font-size: 26px; }
-@media (max-width: 640px) { .wins { grid-template-columns: minmax(0, 1fr); } }
+/* Home: tool logos */
+.tools .tools-title { margin: 0 0 16px; font-size: 26px; }
 
 /* Enquiry flow: four steps joined by arrows */
 .flow { margin-top: 22px; }
@@ -470,15 +463,6 @@ section[id], .side[id], .path li[id] { scroll-margin-top: 90px; }
 .reveal { transition: opacity .45s var(--ease) var(--d, 0ms), transform .45s var(--ease) var(--d, 0ms); }
 .js .reveal.in { opacity: 1; transform: none; }
 /* Results drawn: the "before" bar, then the much shorter "after" one. */
-.proof { margin-top: 12px; width: min(180px, 100%); }
-.proof.lines { display: grid; gap: 5px; }
-.proof.lines i { display: block; height: 9px; width: var(--w); border-radius: 9px; background: var(--gold); transform-origin: left; transition: transform .6s var(--ease); }
-.proof.lines i:first-child { background: var(--line); }
-.proof.lines i:last-child { min-width: 9px; transition-delay: .6s; }
-.js .wins li:not(.in) .proof.lines i { transform: scaleX(0); }
-.proof.dots { display: flex; justify-content: center; gap: 7px; }
-.proof.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); transition: opacity .25s, transform .35s var(--ease); transition-delay: calc(.3s + var(--i) * 90ms); }
-.js .wins li:not(.in) .proof.dots i { opacity: 0; transform: scale(.5); }
 /* Journey: the line draws itself and each number lights up. */
 .path > li::after { transform-origin: top; transition: transform .8s var(--move); }
 .js .path > li:not(.seen)::after { transform: scaleY(0); }

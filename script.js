@@ -174,7 +174,7 @@ $(".j-tabs")?.addEventListener("keydown", (e) => {
 });
 
 // Things come in as they reach the screen, a few at a time.
-const reveals = $$(".wins li, .cards > *, .features > *, .stages li, .flow li, .program li, .ai-tools li, .ai-skills section, .logos li, .timeline li, .path-shots figure, .shots figure, .decisions li, .nums li, .areas section, .search, .compare, .heading");
+const reveals = $$(".cards > *, .features > *, .stages li, .flow li, .program li, .ai-tools li, .ai-skills section, .logos li, .timeline li, .path-shots figure, .shots figure, .decisions li, .nums li, .areas section, .search, .compare, .heading");
 const show = new IntersectionObserver((entries) => {
   entries.filter((e) => e.isIntersecting).forEach((e, i) => {
     const el = e.target;
@@ -182,7 +182,7 @@ const show = new IntersectionObserver((entries) => {
     el.classList.add("in");
     show.unobserve(el);
     // Once it is in, hand the element back to its own hover and animation styles.
-    if (!el.matches(".search, .wins li")) setTimeout(() => el.classList.remove("reveal"), 1100);
+    if (!el.matches(".search")) setTimeout(() => el.classList.remove("reveal"), 1100);
   });
 }, { threshold: 0.12 });
 reveals.forEach((el) => { el.classList.add("reveal"); show.observe(el); });

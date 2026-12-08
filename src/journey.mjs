@@ -185,16 +185,6 @@ export const search = {
     "Unbezahlte Suche laut Google Search Console, 27. Juli bis 30. Oktober 2026. Die letzte Woche hat fünf Tage. Die Mittelwerte vergleichen 11 Wochen vorher mit den 12 Tagen ab 19. Oktober: ein erster Zwischenstand."),
 };
 
-// The same processes, then and now. Shown in the first stage.
-export const processes = {
-  results: [
-    [L("4 h → 1 h", "4 h → 1 h", "4 Std. → 1 Std."), L("weekly payroll", "nómina semanal", "Wochenabrechnung")],
-    [L("Days → minutes", "Días → minutos", "Tage → Minuten"), L("to approve and buy material", "aprobar y comprar material", "Material freigeben und kaufen")],
-    [L("6", "6", "6"), L("people use it all the time", "personas lo usan constantemente", "Personen nutzen es laufend")],
-  ],
-  note: L("Approximate times, estimated by me.", "Tiempos aproximados, estimados por mí.", "Ungefähre Zeiten, von mir geschätzt."),
-};
-
 // The enquiry form on the workshop's website: what happens after someone fills it in.
 export const leads = {
   stage: 9,

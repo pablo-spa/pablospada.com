@@ -15,7 +15,6 @@ export const ui = {
   nav: [["Projects", "About me", "Contact"], ["Proyectos", "Sobre mí", "Contacto"], ["Projekte", "Über mich", "Kontakt"]],
   aboutTitle: ["How I work and where I come from", "Cómo trabajo y de dónde vengo", "Wie ich arbeite und woher ich komme"],
   aboutText: ["The method, the experience and what I bring to a team.", "El método, la experiencia y lo que aporto a un equipo.", "Methode, Erfahrung und was ich ins Team mitbringe."],
-  resultsTitle: ["What changed at the workshop", "Lo que cambió en el taller", "Was sich in der Werkstatt geändert hat"],
   toolsTitle: ["Tools I have worked with", "Herramientas con las que he trabajado", "Womit ich gearbeitet habe"],
   allProjects: ["See all projects", "Ver todos los proyectos", "Alle Projekte ansehen"],
   moreAbout: ["More about me", "Más sobre mí", "Mehr über mich"],

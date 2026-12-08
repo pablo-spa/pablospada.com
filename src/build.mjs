@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { email, whatsapp, profiles, taller, ui, steps, timeline, skills, languages, projects } from "./content.mjs";
 import { cases, caseUi } from "./cases.mjs";
 import { demoUi, scenarios, pieceIcons } from "./demo.mjs";
-import { journeyUi, chapters, data, dataTitle, media, search, processes, leads, program, ai, compares } from "./journey.mjs";
+import { journeyUi, chapters, data, dataTitle, media, search, leads, program, ai, compares } from "./journey.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const locales = [
@@ -18,19 +18,6 @@ const stamp = (f) => createHash("sha1").update(readFileSync(root + f)).digest("h
 const cssV = stamp("styles.css"), jsV = stamp("script.js");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Drawn under each result: the time that shrinks, the days that collapse, the six people.
-const proof = [
-  '<div class="proof lines" aria-hidden="true"><i style="--w:100%"></i><i style="--w:25%"></i></div>',
-  '<div class="proof lines" aria-hidden="true"><i style="--w:100%"></i><i style="--w:6%"></i></div>',
-  `<div class="proof dots" aria-hidden="true">${Array.from({ length: 6 }, (_, n) => `<i style="--i:${n}"></i>`).join("")}</div>`,
-];
-
-// Clock, box and people: one per result on the home page.
-const icons = [
-  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
-  '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M18 15c2 1 3 3 3 5"/>',
-];
 // Form and gauge, for the steps of the enquiry flow that have no logo.
 const stepIcons = {
   form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
@@ -57,7 +44,7 @@ function render(i, view, project) {
   const path = loc.path + sub;
   const t = (v) => esc(Array.isArray(v) ? v[i] : v);
   const list = (items, f) => items.map(f).join("");
-  const cvLink = (cls) => `<a class="button ${cls}" href="/assets/cv/Pablo_Spada_CV_${loc.code === "de" ? "de" : "en"}.pdf" download>${t(ui.cv)}</a>`;
+  const cvLink = (cls) => `<a class="button ${cls}" href="/assets/cv/Pablo_Spada_CV_${loc.code === "de" ? "de" : "en"}.pdf" downloadde" ? "de" : "en"}">${t(ui.cv)}</a>`;
 
   const waLink = (cls) => whatsapp ? `<a class="button ${cls}" href="https://wa.me/${whatsapp}">WhatsApp</a>` : "";
 
@@ -295,11 +282,8 @@ function render(i, view, project) {
       </div>
     </section>
 
-    <section class="results">
+    <section class="tools">
       <div class="wrap">
-        <h2>${t(ui.resultsTitle)}</h2>
-        <ul class="wins">${list(processes.results, ([n, l], k) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg><b>${t(n)}</b><span>${t(l)}</span>${proof[k]}</li>`)}</ul>
-        <p class="sample">${t(processes.note)}</p>
         <h2 class="tools-title">${t(ui.toolsTitle)}</h2>
         ${logos(tools)}
       </div>
