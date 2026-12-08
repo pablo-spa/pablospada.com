@@ -143,7 +143,7 @@ const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
   e.target.classList.add("in");
   seen.unobserve(e.target);
 }), { threshold: 0.35 });
-$$(".stage, .steps, .levels").forEach((el) => seen.observe(el));
+$$(".stage, .levels").forEach((el) => seen.observe(el));
 
 const copy = $("[data-copy]");
 copy?.addEventListener("click", async () => {
@@ -174,7 +174,7 @@ $(".j-tabs")?.addEventListener("keydown", (e) => {
 });
 
 // Things come in as they reach the screen, a few at a time.
-const reveals = $$(".cards > *, .features > *, .stages li, .flow li, .program li, .ai-tools li, .ai-skills section, .logos li, .timeline li, .path-shots figure, .shots figure, .decisions li, .nums li, .areas section, .search, .compare, .heading");
+const reveals = $$(".method > li, .cards > *, .features > *, .stages li, .flow li, .program li, .ai-tools li, .ai-skills section, .logos li, .timeline li, .path-shots figure, .shots figure, .decisions li, .nums li, .areas section, .search, .compare, .heading");
 const show = new IntersectionObserver((entries) => {
   entries.filter((e) => e.isIntersecting).forEach((e, i) => {
     const el = e.target;

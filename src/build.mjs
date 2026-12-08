@@ -268,6 +268,22 @@ function render(i, view, project) {
         </div>`;
   };
 
+  const method = () => `<ol class="method">${list(steps, (s, n) => `
+          <li>
+            <div class="m-text">
+              <h3><span class="m-n">${n + 1}</span>${t(s.title)}</h3>
+              <p class="m-lead">${t(s.text)}</p>
+              <ul class="m-does">${list(s.does, (d) => `<li>${t(d)}</li>`)}</ul>
+              <p class="m-out"><b>${t(ui.outcome)}</b> ${t(s.out)}</p>
+            </div>
+            <figure>
+              <img src="/assets/shots/${s.shot}.jpg" width="1280" height="800" loading="lazy" alt="${t(s.caption)}">
+              <figcaption>${t(s.caption)}</figcaption>
+              <p class="m-example"><b>${t(ui.example)}</b> ${t(s.example)}</p>
+            </figure>
+          </li>`)}</ol>
+        <p class="m-again"><span aria-hidden="true">↻</span> ${t(ui.again)}</p>`;
+
   const homeBody = () => `
     <section class="hero">
       <div class="wrap hero-grid">
@@ -308,8 +324,8 @@ function render(i, view, project) {
 
     <section class="block how" id="how">
       <div class="wrap">
-        <div class="heading"><h2>${t(ui.howTitle)}</h2></div>
-        <ol class="steps">${list(steps, (s) => `<li><h3>${t(s.title)}</h3></li>`)}</ol>
+        <div class="heading"><h2>${t(ui.howTitle)}</h2><p>${t(ui.howText)}</p></div>
+        ${method()}
         <div class="actions"><a class="button gold" href="${loc.path}about/">${t(ui.moreAbout)}</a>${cvLink("ghost")}</div>
       </div>
     </section>
@@ -330,7 +346,7 @@ function render(i, view, project) {
     <section class="block how" id="how">
       <div class="wrap">
         <div class="heading"><h2>${t(ui.howTitle)}</h2><p>${t(ui.howText)}</p></div>
-        <ol class="steps">${list(steps, (s) => `<li><h3>${t(s.title)}</h3><p>${t(s.text)}</p><p class="example">${t(s.example)}</p></li>`)}</ol>
+        ${method()}
       </div>
     </section>
 

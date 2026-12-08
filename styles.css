@@ -191,16 +191,22 @@ body:has(dialog[open]) { overflow: hidden; }
 /* how I work */
 .how { background: var(--cobalt-deep); color: #fff; }
 .how .heading p { color: #c3cbfa; }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: step; }
-.steps li { counter-increment: step; position: relative; padding-top: 66px; }
-.steps li::before { content: counter(step); position: absolute; top: 0; left: 0; z-index: 1; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: var(--ink); font: 700 18px var(--display); }
-.steps li::after { content: ""; position: absolute; top: 20px; left: 42px; right: -28px; height: 2px; background: #ffffff55; transform-origin: left; transition: transform .6s var(--move); }
-.steps li:last-child::after { display: none; }
-.js .steps:not(.in) li::after { transform: scaleX(0); }
-.steps li:nth-child(2)::after { transition-delay: .2s; } .steps li:nth-child(3)::after { transition-delay: .4s; }
-.steps h3 { margin-bottom: 8px; }
-.steps p { color: #dbe0ff; font-size: 15px; }
-.steps .example { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #ffffff14; color: #fff; }
+.method > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 56px; align-items: center; padding: 48px 0; border-top: 1px solid #ffffff26; }
+.method > li:first-child { border-top: 0; padding-top: 8px; }
+.method h3 { display: flex; align-items: center; gap: 14px; font-size: clamp(26px, 3vw, 34px); }
+.m-n { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 18px; }
+.m-lead { margin-top: 16px; font-size: 19px; color: #dbe0ff; }
+.m-does { margin-top: 20px; }
+.m-does li { position: relative; padding: 6px 0 6px 28px; }
+.m-does li::before { content: "→"; position: absolute; left: 0; color: var(--gold); }
+.m-out { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: #ffffff14; }
+.m-out b, .m-example b { display: block; font-size: 14px; color: var(--gold); }
+.method figure { margin: 0; }
+.method figure img { width: 100%; height: auto; border-radius: 14px; }
+.method figcaption { margin-top: 8px; font-size: 13px; color: #c3cbfa; }
+.m-example { margin-top: 18px; font-size: 18px; }
+.m-again { margin-top: 8px; font: 650 20px var(--display); color: #c3cbfa; }
+.m-again span { color: var(--gold); }
 
 /* background */
 .background { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
@@ -230,8 +236,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding
 @media (max-width: 1000px) {
   .hero-grid, .feature, .background, .sheet { grid-template-columns: minmax(0, 1fr); }
   .feature:nth-child(even) .stage { order: 0; }
-  .cards, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .steps li::after { display: none; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method > li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .top .wrap { flex-wrap: wrap; height: auto; padding: 12px 0 8px; gap: 8px; }
@@ -240,7 +246,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding
   html { scroll-padding-top: 100px; }
   .hero { padding: 40px 0 56px; }
   .block, .contact { padding: 64px 0; }
-  .cards, .steps { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
   .stage { min-height: 0; padding: 24px 18px; }
   .feature-body, .sheet-body, .side { padding: 24px; }
   .demo { padding: 16px; }
