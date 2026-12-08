@@ -13,3 +13,9 @@ Personal website and portfolio of Pablo Spada, in English, Spanish and German.
 - Every push to `main` publishes the site with GitHub Pages (`.github/workflows/pages.yml`).
 
 Preview locally with `python3 -m http.server` and open <http://localhost:8000>.
+
+## Analytics
+
+- Visits: Cloudflare Web Analytics (no cookies).
+- Clicks on CV, WhatsApp and email: the Worker in `worker/` with a D1 database. Elements marked `data-count` are counted.
+  Numbers: https://pablospada-clics.huayapam-web.workers.dev (password protected). Deploy with `npx wrangler deploy` inside `worker/`.

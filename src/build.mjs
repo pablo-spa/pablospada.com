@@ -44,9 +44,9 @@ function render(i, view, project) {
   const path = loc.path + sub;
   const t = (v) => esc(Array.isArray(v) ? v[i] : v);
   const list = (items, f) => items.map(f).join("");
-  const cvLink = (cls) => `<a class="button ${cls}" href="/assets/cv/Pablo_Spada_CV_${loc.code === "de" ? "de" : "en"}.pdf" downloadde" ? "de" : "en"}">${t(ui.cv)}</a>`;
+  const cvLink = (cls) => `<a class="button ${cls}" href="/assets/cv/Pablo_Spada_CV_${loc.code === "de" ? "de" : "en"}.pdf" download data-count="cv-${loc.code === "de" ? "de" : "en"}">${t(ui.cv)}</a>`;
 
-  const waLink = (cls) => whatsapp ? `<a class="button ${cls}" href="https://wa.me/${whatsapp}">WhatsApp</a>` : "";
+  const waLink = (cls) => whatsapp ? `<a class="button ${cls}" href="https://wa.me/${whatsapp}" data-count="whatsapp">WhatsApp</a>` : "";
 
   const mark = (p) => {
     const ext = ["svg", "png"].find((e) => existsSync(`${root}assets/logos/p-${p.id}.${e}`));
@@ -274,7 +274,7 @@ function render(i, view, project) {
         <div class="hero-copy">
           <h1>${t(ui.heroTitle)}</h1>
           <div class="who"><img src="/assets/pablo-profile.jpg" width="443" height="620" alt="${t(ui.portrait)}"><p>${t(ui.heroText)}</p></div>
-          <div class="actions"><a class="button gold" href="${loc.path}projects/">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}">${t(ui.write)}</a>${waLink("ghost")}${cvLink("ghost")}</div>
+          <div class="actions"><a class="button gold" href="${loc.path}projects/">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}" data-count="email">${t(ui.write)}</a>${waLink("ghost")}${cvLink("ghost")}</div>
           <p class="available">${t(ui.available)}</p>
         </div>
 
@@ -398,8 +398,8 @@ function render(i, view, project) {
       <div class="wrap">
         <h2>${t(ui.contactTitle)}</h2>
         <p>${t(ui.contactText)}</p>
-        <a class="mail" href="mailto:${email}">${email}</a>
-        <div class="actions"><a class="button gold" href="mailto:${email}">${t(ui.write)}</a>${waLink("ghost")}<button type="button" class="button ghost" data-copy="${email}" data-done="${t(ui.copied)}">${t(ui.copy)}</button>${cvLink("ghost")}${list(profiles, ([name, url]) => `<a class="button ghost" href="${url}" rel="me">${name}</a>`)}</div>
+        <a class="mail" href="mailto:${email}" data-count="email">${email}</a>
+        <div class="actions"><a class="button gold" href="mailto:${email}" data-count="email">${t(ui.write)}</a>${waLink("ghost")}<button type="button" class="button ghost" data-copy="${email}" data-count="email-copy" data-done="${t(ui.copied)}">${t(ui.copy)}</button>${cvLink("ghost")}${list(profiles, ([name, url]) => `<a class="button ghost" href="${url}" rel="me">${name}</a>`)}</div>
       </div>
     </section>
   </main>

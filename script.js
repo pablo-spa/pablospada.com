@@ -220,3 +220,11 @@ $$(".compare").forEach((box) => {
     requestAnimationFrame(sweep);
   }, { threshold: 0.6 }).observe(box);
 });
+
+// Count clicks on the CV, WhatsApp and email buttons (see worker/). No cookies, only on the live site.
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("[data-count]");
+  if (!el || location.hostname !== "pablospada.com") return;
+  navigator.sendBeacon("https://pablospada-clics.huayapam-web.workers.dev/c",
+    JSON.stringify({ e: el.dataset.count, p: location.pathname, r: document.referrer }));
+});

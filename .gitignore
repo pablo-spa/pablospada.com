@@ -4,3 +4,5 @@
 *.pem
 *.key
 .playwright-mcp/
+.wrangler/
+.dev.vars

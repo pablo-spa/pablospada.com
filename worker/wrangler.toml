@@ -1,0 +1,9 @@
+# Deploy from this folder: npx wrangler deploy
+name = "pablospada-clics"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pablospada-clics"
+database_id = "5b119a43-f623-41cb-b1c5-835aba781620"
