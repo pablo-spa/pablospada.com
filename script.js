@@ -2,52 +2,92 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Before / after demo: five kinds of work told with the same six pieces. Only on the home page.
+// Before / after demo: six kinds of work told with the same six pieces. Only on the home page.
 const demo = $(".demo");
 if (demo) {
   const { scenarios, play, pause } = JSON.parse($(".demo-data", demo).textContent);
   const board = $(".board", demo), wires = $(".wires", demo), pulses = $(".pulses", demo), hub = $(".hub", demo);
   const nodes = $$(".node", demo), playButton = $(".demo-play", demo);
   // Where each piece sits, in % of the board: [loose x, y, tilt] and the arranged [x, y] per layout.
-  const loose = [[22, 14, -9], [74, 20, 7], [30, 43, 5], [76, 55, -6], [20, 78, 8], [66, 85, -4]];
+  const scattered = [[10, 13, -10], [72, 12, 8], [25, 39, 6], [88, 55, -8], [8, 82, 9], [66, 87, -5]];
   const layouts = {
     hub: { at: [[50, 10], [83, 29], [83, 71], [50, 90], [17, 71], [17, 29]], links: [0, 1, 2, 3, 4, 5].map((n) => ["hub", n]) },
+    insights: { at: [[12, 27], [12, 50], [12, 73], [37, 27], [37, 50], [37, 73]], links: [0, 1, 2, 3, 4, 5].map((n) => [n, "hub"]) },
     flow: { at: [[18, 20], [50, 20], [82, 20], [82, 76], [50, 76], [18, 76]], links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]] },
+    automation: { at: [[17, 25], [50, 25], [83, 25], [83, 75], [50, 75], [17, 75]], links: [[0, 1], [1, 2], [2, 3, "branch", 0], [3, 4], [2, 5, "branch", 1], [5, 1, "loop"]] },
+    web: { at: [[12, 27], [12, 50], [12, 73], [37, 27], [37, 50], [37, 73]], links: [0, 1, 2, 3, 4, 5].map((n) => [n, "hub"]) },
     funnel: { at: [[17, 17], [17, 50], [17, 83], [83, 17], [83, 50], [83, 83]], links: [[0, "hub"], [1, "hub"], [2, "hub"], ["hub", 3], ["hub", 4], ["hub", 5]] },
     vertical: { at: [[17, 13], [50, 13], [83, 13], [17, 87], [50, 87], [83, 87]], links: [[0, "hub"], [1, "hub"], [2, "hub"], ["hub", 3], ["hub", 4], ["hub", 5]] },
-    app: { at: [[28, 24], [72, 24], [28, 52], [72, 52], [28, 80], [72, 80]], links: [] },
+    app: { at: [[28, 24], [72, 24], [28, 52], [72, 52], [28, 80], [72, 80]], links: [[0, 2], [2, 4], [1, 3], [3, 5]] },
   };
-  let scene = 0, timers = [], auto = !calm, visible = false;
+  let scene = 0, timers = [], auto = !calm, visible = false, messageTimer;
 
   const arranged = () => layouts[scenarios[scene].vertical ? "vertical" : scenarios[scene].layout];
   function draw() {
     const { at, links } = arranged();
     const w = board.clientWidth, h = board.clientHeight;
-    const point = (id) => (id === "hub" ? [w / 2, h / 2] : [(at[id][0] / 100) * w, (at[id][1] / 100) * h]);
+    const point = (id) => (id === "hub" ? [scenarios[scene].layout === "insights" ? w * 0.5 : w / 2, h / 2] : [(at[id][0] / 100) * w, (at[id][1] / 100) * h]);
     wires.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    const lines = links.map(([a, b]) => { const [x1, y1] = point(a), [x2, y2] = point(b); return `M${x1} ${y1} L${x2} ${y2}`; });
+    const lines = links.map(([a, b, kind, label]) => {
+      const [x1, y1] = point(a), [x2, y2] = point(b);
+      const d = kind === "loop" ? `M${x1} ${y1} C${x1 - 24} ${y1 + 8} ${x2 - 60} ${y2 - 20} ${x2} ${y2}` : `M${x1} ${y1} L${x2} ${y2}`;
+      return { d, kind: kind || "", label: Number.isInteger(label) ? scenarios[scene].flowLabels[label] : "", x: (x1 + x2) / 2, y: (y1 + y2) / 2 - 7 };
+    });
     // Reuse the elements so a state change is a transition, not a fresh drawing.
     const sync = (parent, count, make) => { while (parent.children.length > count) parent.lastChild.remove(); while (parent.children.length < count) parent.append(make()); };
-    sync(wires, lines.length, () => document.createElementNS("http://www.w3.org/2000/svg", "path"));
+    const labels = lines.filter((line) => line.label);
+    sync(wires, lines.length + labels.length, () => document.createElementNS("http://www.w3.org/2000/svg", wires.children.length < lines.length ? "path" : "text"));
     sync(pulses, lines.length, () => document.createElement("i"));
-    lines.forEach((d, i) => {
+    lines.forEach(({ d, kind }, i) => {
       const path = wires.children[i], dot = pulses.children[i];
-      path.setAttribute("d", d); path.setAttribute("pathLength", "1"); path.style.setProperty("--i", i);
+      path.setAttribute("d", d); path.setAttribute("pathLength", "1"); path.dataset.kind = kind; path.style.setProperty("--i", i);
       dot.style.offsetPath = `path("${d}")`; dot.style.setProperty("--i", i);
+    });
+    labels.forEach((line, i) => {
+      const label = wires.children[lines.length + i];
+      label.textContent = line.label;
+      label.setAttribute("x", line.x); label.setAttribute("y", line.y);
+      label.setAttribute("text-anchor", "middle");
     });
   }
   function place() {
     const { at } = arranged();
     nodes.forEach((node, i) => {
-      const [sx, sy, r] = loose[(i + scene * 2) % 6];
-      Object.entries({ "--sx": sx, "--sy": sy, "--r": `${r}deg`, "--x": at[i][0], "--y": at[i][1] }).forEach(([k, v]) => node.style.setProperty(k, v));
+      const [sx, sy, r] = scattered[(i + scene * 2) % 6];
+      const clampCenter = (percent, dimension, size) => {
+        const pad = 8;
+        const min = (size / 2 + pad) / dimension * 100;
+        return Math.max(min, Math.min(100 - min, percent));
+      };
+      const boardW = board.clientWidth, boardH = board.clientHeight;
+      const nodeW = node.offsetWidth, nodeH = node.offsetHeight;
+      const reservedLeft = ["insights", "web"].includes(scenarios[scene].layout);
+      const maxCenterX = reservedLeft ? (boardW * .5 - nodeW / 2 - 8) / boardW * 100 : 100;
+      const centerX = (v) => Math.min(clampCenter(v, boardW, nodeW), maxCenterX);
+      Object.entries({ "--sx": centerX(sx), "--sy": clampCenter(sy, boardH, nodeH), "--r": `${r}deg`, "--x": centerX(at[i][0]), "--y": clampCenter(at[i][1], boardH, nodeH) }).forEach(([k, v]) => node.style.setProperty(k, v));
     });
   }
   function setState(state) {
     demo.dataset.state = state;
+    $(".insights-panel", demo).setAttribute("aria-hidden", String(state !== "after" || scenarios[scene].layout !== "insights"));
+    $(".site-preview", demo).setAttribute("aria-hidden", String(state !== "after" || scene !== 4));
     $$("[data-set]", demo).forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === state));
-    nodes.forEach((n) => n.setAttribute("aria-pressed", "false"));
-    $(".demo-text", demo).textContent = scenarios[scene][state];
+    nodes.forEach((n, i) => {
+      n.setAttribute("aria-pressed", "false");
+      n.setAttribute("aria-label", state === "after" ? scenarios[scene].pieces[i][2] : scenarios[scene].pieces[i][1]);
+    });
+    const message = $(".demo-text", demo);
+    clearTimeout(messageTimer);
+    if (calm) {
+      message.textContent = scenarios[scene][state];
+      message.classList.remove("swap-copy");
+    } else {
+      message.classList.add("swap-copy");
+      messageTimer = setTimeout(() => {
+        message.textContent = scenarios[scene][state];
+        requestAnimationFrame(() => message.classList.remove("swap-copy"));
+      }, 110);
+    }
   }
   function fill() {
     const s = scenarios[scene];
@@ -65,21 +105,25 @@ if (demo) {
     $(".demo-logos", demo).innerHTML = s.logos.map((id, i) => `<li style="--i:${i}"><img src="/assets/logos/${id}.svg" width="22" height="22" alt="${id}"></li>`).join("");
   }
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const stop = () => { timers.forEach(clearTimeout); timers = []; demo.classList.remove("playing"); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; clearTimeout(messageTimer); demo.classList.remove("playing"); };
+  const sceneDuration = (n) => n === 1 ? 12500 : scenarios[n].layout === "insights" ? 11200 : 7000;
   function show(n) {
     stop();
     const changed = n !== scene;
     scene = n;
+    demo.dataset.scene = String(n);
+    demo.style.setProperty("--scene-time", `${sceneDuration(n)}ms`);
     $$("[data-scene]", demo).forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.scene) === n));
     // Pieces scatter first, then take the new names, then come together.
     setState(calm ? "after" : "before");
     if (changed) demo.classList.add("swap");
     later(() => { if (changed) fill(); demo.classList.remove("swap"); place(); draw(); setState(calm ? "after" : "before"); }, changed && !calm ? 220 : 0);
-    if (!calm) later(() => setState("after"), changed ? 1500 : 1200);
+    const insightScene = scenarios[scene].layout === "insights";
+    if (!calm) later(() => setState("after"), changed ? (insightScene ? 4600 : 2400) : (insightScene ? 4800 : 3200));
     if (auto && visible) {
       void demo.offsetWidth;
       demo.classList.add("playing");
-      later(() => show((scene + 1) % scenarios.length), 7000);
+      later(() => show((scene + 1) % scenarios.length), sceneDuration(scene));
     }
   }
   const setAuto = (on) => { auto = on; playButton.textContent = on ? pause : play; };
@@ -91,9 +135,12 @@ if (demo) {
     hold();
     setState("after");
     n.setAttribute("aria-pressed", "true");
-    $(".demo-text", demo).textContent = n.dataset.info;
+    clearTimeout(messageTimer);
+    const message = $(".demo-text", demo);
+    message.textContent = n.dataset.info;
+    message.classList.remove("swap-copy");
   }));
-  playButton.addEventListener("click", () => { if (auto) hold(); else { setAuto(true); show((scene + 1) % scenarios.length); } });
+  playButton.addEventListener("click", () => { if (auto) hold(); else { setAuto(true); show(scene); } });
   setAuto(auto);
   place();
   draw();

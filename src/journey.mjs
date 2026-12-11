@@ -138,10 +138,10 @@ const phone = (name, caption, size = [780, 1688]) => [`/assets/shots/${name}.jpg
 
 export const media = [
   { shots: [web("camino-papel", L("Illustration of how things were recorded", "Ilustración de cómo se registraban las cosas", "Illustration: so wurde früher erfasst"))] },
-  { logos: [logo("gmail", "Gmail"), logo("googledrive", "Drive"), logo("googlecalendar", "Calendar"), logo("googlesheets", "Sheets")] },
+  { logos: [logo("gmail", "Gmail"), logo("googledrive", "Drive"), logo("googlecalendar", "Calendar"), logo("googlesheets", "Google Sheets"), logo("asana", "Asana"), logo("monday", "monday.com"), logo("trello", "Trello"), logo("google", "Google Admin Console")] },
   { logos: [logo("googlesheets", "Google Sheets")],
     shots: [web("camino-hoja", L("One of the project sheets: same columns and tabs, rebuilt with invented data", "Una de las hojas de proyectos: mismas columnas y pestañas, recreada con datos inventados", "Eine der Projekttabellen: gleiche Spalten und Reiter, mit erfundenen Daten nachgebaut"))] },
-  { logos: [logo("codecademy", "Codecademy"), logo("python", "Python")],
+  { logos: [logo("codecademy", "Codecademy"), logo("python", "Python"), logo("postgresql", "PostgreSQL")],
     shots: [web("countdown", L("Countdown, a practice project", "Countdown, un proyecto de práctica", "Countdown, ein Übungsprojekt"))] },
   { logos: [logo("antigravity", "Antigravity"), logo("claude", "Claude Code"), logo("wix", "Wix"), logo("whatsapp", "WhatsApp API")],
     shots: [web("camino-erp-v1", L("The first ERP, version 1 (sample data)", "El primer ERP, versión 1 (datos de ejemplo)", "Das erste ERP, Version 1 (Beispieldaten)")),

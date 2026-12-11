@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { email, whatsapp, profiles, taller, ui, steps, timeline, skills, languages, projects } from "./content.mjs";
+import { email, whatsapp, profiles, taller, ui, steps, timeline, skills, homeSkills, homeTools, languages, projects } from "./content.mjs";
 import { cases, caseUi } from "./cases.mjs";
 import { demoUi, scenarios, pieceIcons } from "./demo.mjs";
 import { journeyUi, chapters, data, dataTitle, media, search, leads, program, ai, compares } from "./journey.mjs";
@@ -32,9 +32,6 @@ const topicIcons = {
   shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/>',
   flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
 };
-// Every tool named along the journey, once each.
-const tools = [...new Map(media.flatMap((m) => m.logos || [])).entries()];
-
 const mains = projects.filter((p) => p.main).sort((a, b) => a.main - b.main);
 
 // view: "" (home), "projects", "journey" or "about". A project renders its own page.
@@ -133,7 +130,7 @@ function render(i, view, project) {
     </section>
     <section class="block case" style="--accent:${p.accent}">
       <div class="wrap">
-        ${text(caseUi.why, c.why)}
+        ${text(caseUi.why, c.why)}${c.metrics ? `<div class="case-metrics"><ul>${list(c.metrics, ([value, label]) => `<li><b>${t(value)}</b><span>${t(label)}</span></li>`)}</ul><p>${t(c.metricsNote)}</p></div>` : ""}
         <div class="shots${p.phone ? " phones" : ""}">${list(c.shots, figure)}</div>
         <p class="sample">${t(caseUi.sample)}</p>
         ${c.can ? items(caseUi.can, c.can) : ""}
@@ -201,7 +198,7 @@ function render(i, view, project) {
   const pictures = (x) => x?.length ? `<div class="path-shots${x[0][2] ? " phones" : x.length === 2 || x.length === 4 ? " two" : ""}">${list(x, ([src, caption, size = [1280, 800]]) => `<figure>${linked(target(src), `<img src="${src}" width="${size[0]}" height="${size[1]}" loading="lazy" alt="${t(caption)}">`)}<figcaption>${t(caption)}${target(src) ? " ↗" : ""}</figcaption></figure>`)}</div>` : "";
   const thumb = (m) => m.shots ? `<div class="thumb${m.shots[0][2] ? " tall" : ""}">${list(m.shots[0][2] ? m.shots : [m.shots[m.cover || 0]], ([src]) => `<img src="${src}" loading="lazy" alt="">`)}</div>` : `<div class="thumb marks">${list(m.logos, ([id]) => `<img src="/assets/logos/${id}.svg" width="40" height="40" alt="">`)}</div>`;
   const storyBody = () => `
-    <section class="case-top" style="--accent:#16237a">
+    <section class="case-top" style="--accent:var(--cobalt)">
       <div class="wrap">
         <h1>${t(journeyUi.title)}</h1>
         <p class="kind">${t(journeyUi.intro)}</p>
@@ -230,7 +227,7 @@ function render(i, view, project) {
     </section>`;
 
   const pageTop = (title, text, extra = "") => `
-    <section class="case-top" style="--accent:#16237a">
+    <section class="case-top" style="--accent:var(--cobalt)">
       <div class="wrap">
         <h1>${t(title)}</h1>
         <p class="kind">${t(text)}</p>${extra}
@@ -241,11 +238,12 @@ function render(i, view, project) {
   const demo = () => {
     const data = {
       play: demoUi.play[i], pause: demoUi.pause[i],
-      scenarios: scenarios.map((s) => ({ layout: s.layout, vertical: !!s.vertical, caption: s.caption[i], hub: s.hub ? s.hub[i] : "", before: s.before[i], after: s.after[i], badge: s.badge[i], logos: s.logos,
+      view: { overview: demoUi.overview[i], dataOverview: demoUi.dataOverview[i], illustrative: demoUi.illustrative[i], grouped: demoUi.grouped[i], groupedItems: demoUi.groupedItems[i], hours: demoUi.hours[i], progress: demoUi.progress[i], planned: demoUi.planned[i], actual: demoUi.actual[i], phases: demoUi.phases.map((p) => p[i]), dataSummary: demoUi.dataSummary[i], dataFields: demoUi.dataFields[i], distribution: demoUi.distribution[i], timeSeries: demoUi.timeSeries[i], dataCategories: demoUi.dataCategories.map((x) => x[i]), dataPeriods: demoUi.dataPeriods.map((x) => x[i]) },
+      scenarios: scenarios.map((s) => ({ layout: s.layout, vertical: !!s.vertical, caption: s.caption[i], flowLabels: s.flowLabels ? s.flowLabels.map((label) => label[i]) : [], hub: s.hub ? s.hub[i] : "", before: s.before[i], after: s.after[i], badge: s.badge[i], logos: s.logos,
         pieces: s.pieces.map(([icon, loose, name, info]) => [pieceIcons[icon], Array.isArray(loose) ? loose[i] : loose, Array.isArray(name) ? name[i] : name, info[i]]) })),
     };
     const first = data.scenarios[0];
-    return `<div class="demo" data-state="after" data-layout="hub">
+    return `<div class="demo" data-state="after" data-scene="0" data-layout="${esc(first.layout)}">
           <div class="demo-head">
             <h2>${t(demoUi.title)}</h2>
             <div class="switch" role="group">
@@ -260,7 +258,45 @@ function render(i, view, project) {
             <svg class="wires" aria-hidden="true"></svg>
             <div class="pulses" aria-hidden="true"></div>
             <div class="hub">${esc(first.hub)}</div>
-            ${list(first.pieces, ([icon, loose, name, info], n) => `<button type="button" class="node" style="--i:${n}" data-info="${esc(info)}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span class="n-name">${esc(name)}</span><span class="n-file">${esc(loose)}</span></button>`)}
+            <figure class="site-preview" aria-hidden="true"><div class="site-browser"><span></span><span></span><span></span><b>asolea.app</b></div><img src="/assets/shots/asolea-landing.jpg" width="1280" height="800" alt="Asolea solar website: a clear path to upload an electricity bill"></figure>
+            <section class="insights-panel" aria-label="${esc(data.view.illustrative)}" aria-hidden="false">
+              <div class="operations-dashboard">
+                <div class="insights-head"><b>${esc(data.view.overview)}</b><span>${esc(data.view.illustrative)}</span></div>
+                <p class="insight-summary"><b>${esc(data.view.grouped)}</b><span>${esc(data.view.groupedItems)}</span></p>
+                <div class="insight-chart">
+                  <div class="chart-title">${esc(data.view.hours)}</div>
+                  <div class="chart-legend"><span>${esc(data.view.planned)}</span><span>${esc(data.view.actual)}</span></div>
+                  <div class="chart-rows">${data.view.phases.map((phase, n) => `<div class="chart-row" style="--i:${n};--p:${[.78, .64, .86, .56][n]};--a:${[.62, .72, .58, .48][n]}"><small>${esc(phase)}</small><span><i class="planned"></i><i class="actual"></i></span></div>`).join("")}</div>
+                </div>
+                <div class="trend-chart">
+                  <div class="chart-title">${esc(data.view.progress)}</div>
+                  <svg viewBox="0 0 220 52" role="img" aria-label="${esc(data.view.progress)} · ${esc(data.view.illustrative)}">
+                    <path class="trend-grid" d="M4 10H216 M4 27H216 M4 44H216"/>
+                    <path class="trend-line planned" pathLength="1" d="M5 43 C34 41 45 37 69 32 S106 23 128 19 S178 9 215 5"/>
+                    <path class="trend-line actual" pathLength="1" d="M5 44 C31 43 48 41 69 38 S106 33 128 29 S179 20 215 13"/>
+                  </svg>
+                  <div class="trend-axis"><span>${esc(data.view.phases[0])}</span><span>${esc(data.view.phases[1])}</span><span>${esc(data.view.phases[3])}</span></div>
+                </div>
+              </div>
+              <div class="data-dashboard">
+                <div class="insights-head"><b>${esc(data.view.dataOverview)}</b><span>${esc(data.view.illustrative)}</span></div>
+                <p class="insight-summary"><b>${esc(data.view.dataSummary)}</b><span>${esc(data.view.dataFields)}</span></p>
+                <div class="data-distribution">
+                  <div class="chart-title">${esc(data.view.distribution)}</div>
+                  <div class="data-columns">${[.68, .84, .48, .73].map((h, n) => `<span><i style="--h:${h};--i:${n}"></i></span>`).join("")}</div>
+                  <div class="data-labels">${data.view.dataCategories.map((label) => `<span>${esc(label)}</span>`).join("")}</div>
+                </div>
+                <div class="trend-chart data-time-chart">
+                  <div class="chart-title">${esc(data.view.timeSeries)}</div>
+                  <svg viewBox="0 0 220 52" role="img" aria-label="${esc(data.view.timeSeries)} · ${esc(data.view.illustrative)}">
+                    <path class="trend-grid" d="M4 10H216 M4 27H216 M4 44H216"/>
+                    <path class="data-trend-line" pathLength="1" d="M5 40 C25 39 35 35 53 36 S82 40 104 30 S135 26 151 20 S185 24 215 7"/>
+                  </svg>
+                  <div class="trend-axis">${data.view.dataPeriods.map((period) => `<span>${esc(period)}</span>`).join("")}</div>
+                </div>
+              </div>
+            </section>
+            ${list(first.pieces, ([icon, loose, name, info], n) => `<button type="button" class="node" style="--i:${n}" data-info="${esc(info)}" data-step="${n}" aria-label="${esc(name)}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span class="n-name">${esc(name)}</span><span class="n-file">${esc(loose)}</span></button>`)}
           </div>
           <p class="demo-badge">${esc(first.badge)}</p>
           <p class="demo-text" aria-live="polite">${esc(first.after)}</p>
@@ -289,26 +325,34 @@ function render(i, view, project) {
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
+          <p class="hero-eyebrow">${t(ui.heroEyebrow)}</p>
           <h1>${t(ui.heroTitle)}</h1>
           <div class="who"><img src="/assets/pablo-profile.jpg" width="443" height="620" alt="${t(ui.portrait)}"><p>${t(ui.heroText)}</p></div>
+          <p class="language-line"><span>${t(ui.languagesTitle)}:</span> ${t(ui.languagesShort)}</p>
           <div class="actions"><a class="button gold" href="${loc.path}projects/">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}" data-count="email">${t(ui.write)}</a>${waLink("ghost")}${cvLink("ghost")}</div>
-          <p class="available">${t(ui.available)}</p>
         </div>
 
         ${demo()}
       </div>
     </section>
 
-    <section class="tools">
+    <section class="home-skills" aria-labelledby="home-skills-title">
       <div class="wrap">
-        <h2 class="tools-title">${t(ui.toolsTitle)}</h2>
-        ${logos(tools)}
+        <div class="heading"><h2 id="home-skills-title">${t(ui.homeSkillsTitle)}</h2><p>${t(ui.homeSkillsIntro)}</p></div>
+        <div class="home-skills-grid">${list(homeSkills, (group) => `<article class="home-skill"><h3>${t(group.title)}</h3><ul>${list(group.items, (item) => `<li>${t(item)}</li>`)}</ul></article>`)}</div>
+      </div>
+    </section>
+
+    <section class="home-tools" aria-labelledby="home-tools-title">
+      <div class="wrap">
+        <div class="heading"><h2 id="home-tools-title">${t(ui.toolsTitle)}</h2><p>${t(ui.homeToolsIntro)}</p></div>
+        <div class="home-tools-grid">${list(homeTools, (group) => `<article class="home-tool-group"><h3>${t(group.title)}</h3><ul>${list(group.items, ([id, name]) => `<li><img src="/assets/logos/${id}.svg" width="24" height="24" loading="lazy" alt="">${esc(name)}</li>`)}</ul></article>`)}</div>
       </div>
     </section>
 
     <section class="block" id="projects">
       <div class="wrap">
-        <div class="heading"><h2>${t(ui.projectsTitle)}</h2></div>
+        <div class="heading"><h2>${t(ui.projectsTitle)}</h2><p>${t(ui.projectsText)}</p></div>
         <div class="cards mains">${list(mains, (p) => `
           <a class="card" href="${page(p)}" style="--accent:${p.accent}">${mock(p)}<div class="card-body">${head(p)}</div></a>`)}</div>
         <a class="button solid" href="${loc.path}projects/">${t(ui.allProjects)} (${projects.length})</a>
@@ -386,7 +430,7 @@ function render(i, view, project) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16237a">
+  <meta name="theme-color" content="#183629">
   <title>${title}</title>
   <meta name="description" content="${description}">
   <meta property="og:type" content="website">
@@ -400,7 +444,7 @@ function render(i, view, project) {
   <link rel="alternate" hreflang="x-default" href="https://pablospada.com/${sub}">
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/styles.css?v=${cssV}">
   <script>document.documentElement.classList.add("js")</script>
   <script src="/script.js?v=${jsV}" defer></script>
