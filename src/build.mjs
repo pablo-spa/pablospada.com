@@ -68,18 +68,19 @@ function render(i, view, project) {
   };
   const frame = (p, src) => `<div class="mock shot${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><img src="${src}" width="${(p.shotSize || [1280, 800])[0]}" height="${(p.shotSize || [1280, 800])[1]}" loading="lazy" alt="${t(ui.shotAlt)} ${esc(p.name)}"></div>`;
   const shot = (p) => `<div class="stage${p.shot2 ? " pair" : ""}">${frame(p, p.shot)}${p.shot2 ? frame(p, p.shot2) : ""}</div>`;
-  const mock = (p) => p.shot ? shot(p) : `<div class="stage" aria-hidden="true"><div class="mock${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><div class="m-screen">${list(p.mock, block)}</div></div></div>`;
+  const combo = (p) => `<div class="stage combo">${frame({ ...p, phone: false, shotSize: null }, p.landing)}<div class="peek${p.phone ? " phone" : ""}"><img src="${p.shot}" width="${(p.shotSize || [1280, 800])[0]}" height="${(p.shotSize || [1280, 800])[1]}" loading="lazy" alt="${t(ui.shotAlt)} ${esc(p.name)}"></div></div>`;
+  const mock = (p) => p.landing ? combo(p) : p.shot ? shot(p) : `<div class="stage" aria-hidden="true"><div class="mock${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><div class="m-screen">${list(p.mock, block)}</div></div></div>`;
   const explain = (p) => `<h4>${t(ui.idea)}</h4><p>${t(p.idea)}</p><h4>${t(ui.does)}</h4><ul class="does">${list(p.does, (d) => `<li>${t(d)}</li>`)}</ul><h4>${t(ui.tech)}</h4><ul class="tech">${list(p.tech, (x) => `<li>${esc(x)}</li>`)}</ul>${p.url ? `<a class="button solid" href="${p.url}">${t(ui.visit)}</a>` : ""}`;
   const head = (p) => `<span class="status">${t(p.status)}</span><h3>${mark(p)}${esc(p.name)}</h3><p class="kind">${t(p.kind)}</p>`;
 
   const page = (p) => `${loc.path}projects/${p.id}/`;
   const featured = (p) => `
-      <article class="feature" data-cat="${p.cat.join(" ")}" style="--accent:${p.accent}">
+      <article class="feature" style="--accent:${p.accent}">
         <a class="feature-shot" href="${page(p)}" tabindex="-1" aria-hidden="true">${mock(p)}</a>
         <div class="feature-body">${head(p)}<p>${t(p.idea)}</p><ul class="does">${list(p.does.slice(0, 3), (d) => `<li>${t(d)}</li>`)}</ul><div class="row"><a class="button solid" href="${page(p)}">${t(caseUi.open)}<span class="sr"> ${esc(p.name)}</span></a>${p.url ? `<a class="button line" href="${p.url}">${t(ui.visit)}</a>` : ""}</div></div>
       </article>`;
   const card = (p) => `
-      <article class="card" data-cat="${p.cat.join(" ")}" style="--accent:${p.accent}">
+      <article class="card" style="--accent:${p.accent}">
         ${mock(p)}
         <div class="card-body">${head(p)}<button type="button" class="button line" data-open="d-${p.id}">${t(ui.details)}<span class="sr"> ${esc(p.name)}</span></button></div>
         <dialog id="d-${p.id}" aria-labelledby="h-${p.id}">
@@ -334,9 +335,16 @@ function render(i, view, project) {
   const projectsBody = () => `${pageTop(ui.projectsTitle, ui.projectsText)}
     <section class="block">
       <div class="wrap">
-        <div class="filters" role="group">${ui.filters[i].map((f, n) => `<button type="button" data-filter="${n}" aria-pressed="${n === 0}">${esc(f)}</button>`).join("")}</div>
-        <div class="features">${list(mains, featured)}</div>
-        <div class="cards">${list(projects.filter((p) => !p.main), card)}</div>
+        <div class="filters" role="group">${[ui.all, ...ui.groups].map((f, n) => `<button type="button" data-filter="${n}" aria-pressed="${n === 0}">${t(f)}</button>`).join("")}</div>
+        ${list(ui.groups, (name, n) => {
+          const own = projects.filter((p) => p.group === n + 1);
+          const big = mains.filter((p) => own.includes(p));
+          return `<section class="group" data-cat="${n + 1}">
+          <h2>${t(name)}</h2>
+          ${big.length ? `<div class="features">${list(big, featured)}</div>` : ""}
+          <div class="cards">${list(own.filter((p) => !p.main), card)}</div>
+        </section>`;
+        })}
       </div>
     </section>
 `;

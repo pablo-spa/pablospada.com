@@ -151,7 +151,7 @@ export const media = [
   { logos: [logo("stripe", "Stripe"), logo("resend", "Resend")],
     shots: [web("santiago", "Antonio Santiago"), web("milpa", "Milpa")] },
   { logos: [logo("netcup", "netcup"), logo("pocketbase", "PocketBase"), logo("apple", "Mac")],
-    shots: [phone("cuentas", "Cuentas"), phone("forma", "Forma", [390, 844]), phone("vialogo", "Vialogo"), phone("cuali", "Cuali")] },
+    shots: [phone("cuentas", "Cuentas"), phone("forma", "Forma"), phone("vialogo", "Vialogo"), phone("cuali", "Cuali")] },
   { logos: [logo("n8n", "n8n")],
     shots: [web("asolea", L("Asolea’s start page", "La página de inicio de Asolea", "Die Startseite von Asolea")), web("asolea-calculadora", L("The calculator", "La calculadora", "Der Rechner"))] },
   { shots: [web("taller", L("Taller today (sample data). Compare it with version 1 in stage 5", "Taller hoy (datos de ejemplo). Compáralo con la versión 1 de la etapa 5", "Taller heute (Beispieldaten). Zum Vergleich: Version 1 in Etappe 5")),

@@ -120,6 +120,9 @@ h1 { font-size: clamp(40px, 5.2vw, 68px); font-weight: 750; letter-spacing: -.03
 .filters button { border: 1px solid var(--line); background: var(--white); border-radius: 99px; padding: 8px 17px; font-size: 14px; font-weight: 500; transition: transform .15s var(--ease), background-color .2s, color .2s; }
 .filters button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 .filters button:active { transform: scale(.97); }
+.group + .group { margin-top: 72px; }
+.group > h2 { margin-bottom: 24px; font-size: clamp(28px, 3.5vw, 40px); }
+.group > .cards:first-of-type:last-child { margin-top: 0; }
 .features { display: grid; gap: 32px; }
 .feature { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--white); border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
 .feature:nth-child(even) .stage { order: 2; }
@@ -504,3 +507,13 @@ section[id], .side[id], .path li[id] { scroll-margin-top: 90px; }
 .go { display: block; }
 .go img { display: block; transition: transform .25s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .go:hover img { transform: translateY(-4px); } }
+
+/* landing page + a peek of the app */
+.stage.combo { position: relative; display: block; overflow: hidden; padding: 28px 0 0 28px; }
+.combo .mock.shot { max-width: none; width: 82%; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.combo .peek { position: absolute; right: 5%; bottom: 0; width: 50%; border-radius: 12px 12px 0 0; overflow: hidden; background: #fff; box-shadow: 0 -6px 40px #00000059; }
+.combo .peek img { display: block; width: 100%; height: auto; }
+.combo .peek.phone { width: 27%; right: 6%; border: 5px solid #10142a; border-bottom: 0; border-radius: 22px 22px 0 0; }
+.feature .stage.combo { min-height: 380px; padding: 36px 0 0 36px; }
+.card > .stage.combo { padding: 22px 0 0 22px; }
+@media (max-width: 760px) { .stage.combo { padding: 20px 0 0 20px; } }
