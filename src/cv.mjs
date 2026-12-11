@@ -14,13 +14,12 @@ const phone = "+49 151 75043482";
 const cv = {
   en: {
     lang: "en", file: "Pablo_Spada_CV_en.pdf",
-    role: "AI Project Manager in training · IT and data projects",
+    role: "Project manager · AI, software and data",
     contact: ["Hamburg, Germany", phone, email, "pablospada.com", "linkedin.com/in/pablospada", "github.com/pablo-spa"],
-    available: "Available from May 2027 · Hamburg or remote",
     h: { profile: "Profile", exp: "Experience", projects: "Selected projects", edu: "Education", skills: "Skills", lang: "Languages" },
-    profile: "Project manager with an engineering background. For three years I worked in a small furniture manufacturer, where I brought processes and data step by step into one shared system and used AI for data cleaning and customer enquiries. Since November 2026 I am in the full-time AI Project Manager program at neue fische. I enjoy the part between people and technology: understanding how a team really works, agreeing on what to build first, and checking whether it helps.",
+    profile: "Project manager with an engineering background focused on AI and software delivery. I led development of an operations system from process discovery and structured data through user testing and production rollout. I have built AI-enabled software for document extraction and decision support, and use data analysis to clarify priorities and performance. Currently completing the full-time AI Project Manager program at neue fische.",
     exp: [
-      { title: "Project manager", org: "Carpintería Huayapam · furniture manufacturer, Oaxaca, Mexico", when: "04/2023 – 11/2026 (remote from Hamburg since 03/2026)", bullets: [
+      { title: "Project manager", org: "Carpintería Huayapam · furniture manufacturer, Oaxaca, Mexico", when: "04/2023 – 08/2026 (reduced-hours remote handover from 03/2026)", bullets: [
         "Helped build the company’s internal system through three versions, from structured spreadsheets to a web prototype and then a database application used daily across purchasing, production, accounting and warehouse. AI-assisted development.",
         "Results (approximate): weekly payroll from 4 hours to 1, material requests from days to minutes; 6 people use the system constantly.",
         "Worked with users before and after each change: observed workflows, wrote tutorials, collected feedback. Defined and digitised the purchasing flow from request to quote, approval and order. Dropped an AI quoting helper because checking its suggestions took as long as filling in the form.",
@@ -37,7 +36,7 @@ const cv = {
     ],
     projects: [
       ["Taller Huayapam", "Operations system for a furniture workshop: quotes, projects, purchasing, production and payroll. Next.js, Postgres."],
-      ["Asolea · asolea.app", "Reads Mexican electricity bills with AI and estimates solar savings. Cloudflare, n8n, Gemini."],
+      ["Asolea · asolea.app", "AI-assisted analysis of Mexican electricity bills, with a transparent solar savings estimate. JavaScript, n8n, Gemini."],
       ["Cuali · cuali.milpa.cloud", "Food diary: describe a meal in one sentence and AI counts calories and nutrients. React, PocketBase, Gemini."],
       ["Vialogo", "German for Spanish speakers through real situations, with short lessons and exercises. React, TypeScript."],
     ],
@@ -47,21 +46,20 @@ const cv = {
       { title: "B.Eng. Mechanical Engineering, energy technology", org: "HTWG Konstanz · exchange semester at Hong Kong PolyU", when: "2016 – 2020", text: "Including machine learning basics with TensorFlow and PyTorch." },
     ],
     skills: [
-      ["Projects", "Requirements, backlog and priorities, stakeholder coordination, process improvement, user training"],
-      ["Data and AI", "LLM APIs (Claude, Gemini), prompt design, AI-assisted development (Claude Code, Codex), process automation with n8n, data cleaning and migration, Python and SQL (working knowledge), PostgreSQL / Supabase"],
-      ["Tools", "Git and GitHub, Excel (advanced), Google Workspace, Tableau, CAD and PLM"],
+      ["Project delivery", "Process discovery, requirements, backlog and scope prioritisation, stakeholder coordination, user acceptance and rollout"],
+      ["AI and software", "LLM APIs, AI-assisted development, document extraction with human review, workflow automation with n8n, Git and GitHub"],
+      ["Data analysis", "Data cleaning and migration, analysis, charts and dashboards, Excel (advanced), Google Sheets, Python and SQL (working knowledge), PostgreSQL / Supabase"],
     ],
     langs: "Spanish (native) · German (C2) · English (C2) · French (B2) · Italian (B1)",
   },
   de: {
     lang: "de", file: "Pablo_Spada_CV_de.pdf",
-    role: "KI-Projektmanager in Weiterbildung · IT- und Datenprojekte",
+    role: "Projektmanager · KI, Software und Daten",
     contact: ["Hamburg", phone, email, "pablospada.com", "linkedin.com/in/pablospada", "github.com/pablo-spa"],
-    available: "Verfügbar ab Mai 2027 · Hamburg oder remote",
     h: { profile: "Profil", exp: "Berufserfahrung", projects: "Ausgewählte Projekte", edu: "Ausbildung", skills: "Kenntnisse", lang: "Sprachen" },
-    profile: "Projektmanager mit Ingenieurstudium. Drei Jahre in einem kleinen Möbelhersteller: Abläufe und Daten Schritt für Schritt in ein gemeinsames System überführt und KI für Datenbereinigung und Kundenanfragen eingesetzt. Seit November 2026 in der Vollzeit-Weiterbildung AI Project Manager bei neue fische. Am liebsten arbeite ich zwischen Menschen und Technik: verstehen, wie ein Team wirklich arbeitet, gemeinsam festlegen, was zuerst gebaut wird, und prüfen, ob es hilft.",
+    profile: "Projektmanager mit Ingenieurstudium und Schwerpunkt auf KI und Softwareprojekten. Ich leitete die Entwicklung eines Betriebssystems von der Prozessaufnahme und strukturierten Daten bis zu Nutzertests und produktivem Einsatz. Ich habe KI-gestützte Software zur Dokumentenerfassung und Entscheidungsunterstützung entwickelt und nutze Datenanalysen, um Prioritäten und Leistung sichtbar zu machen. Zurzeit absolviere ich die Vollzeit-Weiterbildung AI Project Manager bei neue fische.",
     exp: [
-      { title: "Projektmanager", org: "Carpintería Huayapam · Möbelhersteller, Oaxaca, Mexiko", when: "04/2023 – 11/2026 (remote aus Hamburg seit 03/2026)", bullets: [
+      { title: "Projektmanager", org: "Carpintería Huayapam · Möbelhersteller, Oaxaca, Mexiko", when: "04/2023 – 08/2026 (Übergabe mit reduzierter Stundenzahl aus dem Homeoffice ab 03/2026)", bullets: [
         "Das interne System des Unternehmens in drei Versionen mitentwickelt, von strukturierten Tabellen über einen Web-Prototyp bis zur Datenbankanwendung, die täglich in Einkauf, Fertigung, Buchhaltung und Lager genutzt wird. KI-gestützte Entwicklung.",
         "Ergebnisse (geschätzt): Wochenabrechnung von 4 Stunden auf 1, Materialanfragen von Tagen auf Minuten; 6 Personen nutzen das System laufend.",
         "Mit den Nutzern vor und nach jeder Änderung gearbeitet: Abläufe beobachtet, Anleitungen geschrieben, Feedback eingeholt. Den Einkaufsprozess von Anfrage über Angebot und Freigabe bis zur Bestellung definiert und digitalisiert. Eine KI-Angebotshilfe wieder gestrichen, weil das Prüfen der Vorschläge so lange dauerte wie das Formular.",
@@ -78,7 +76,7 @@ const cv = {
     ],
     projects: [
       ["Taller Huayapam", "Betriebssystem für eine Möbelwerkstatt: Angebote, Projekte, Einkauf, Fertigung und Lohn. Next.js, Postgres."],
-      ["Asolea · asolea.app", "Liest mexikanische Stromrechnungen mit KI und schätzt die Solar-Ersparnis. Cloudflare, n8n, Gemini."],
+      ["Asolea · asolea.app", "KI-gestützte Analyse mexikanischer Stromrechnungen mit transparenter Schätzung möglicher Solarersparnisse. JavaScript, n8n, Gemini."],
       ["Cuali · cuali.milpa.cloud", "Ernährungstagebuch: Mahlzeit in einem Satz beschreiben, KI zählt Kalorien und Nährstoffe. React, PocketBase, Gemini."],
       ["Vialogo", "Deutsch für Spanischsprachige anhand echter Situationen, mit kurzen Lektionen und Übungen. React, TypeScript."],
     ],
@@ -88,9 +86,9 @@ const cv = {
       { title: "B.Eng. Maschinenbau, Energietechnik", org: "HTWG Konstanz · Auslandssemester Hong Kong PolyU", when: "2016 – 2020", text: "Mit Grundlagen des Machine Learning (TensorFlow, PyTorch)." },
     ],
     skills: [
-      ["Projekte", "Anforderungen, Backlog und Priorisierung, Stakeholder-Abstimmung, Prozessverbesserung, Nutzerschulung"],
-      ["Daten und KI", "LLM-APIs (Claude, Gemini), Prompt-Design, KI-gestützte Entwicklung (Claude Code, Codex), Prozessautomatisierung mit n8n, Datenbereinigung und -migration, Python und SQL (Arbeitskenntnisse), PostgreSQL / Supabase"],
-      ["Werkzeuge", "Git und GitHub, Excel (fortgeschritten), Google Workspace, Tableau, CAD und PLM"],
+      ["Projektarbeit", "Prozessaufnahme, Anforderungen, Backlog und Umfang priorisieren, Beteiligte koordinieren, Abnahme und Einführung"],
+      ["KI und Software", "LLM-APIs, KI-gestützte Entwicklung, Dokumentenerfassung mit menschlicher Prüfung, Workflow-Automatisierung mit n8n, Git und GitHub"],
+      ["Datenanalyse", "Datenbereinigung und Migration, Analyse, Diagramme und Dashboards, Excel (fortgeschritten), Google Sheets, Python und SQL (Arbeitskenntnisse), PostgreSQL / Supabase"],
     ],
     langs: "Spanisch (Muttersprache) · Deutsch (C2) · Englisch (C2) · Französisch (B2) · Italienisch (B1)",
   },
@@ -109,7 +107,6 @@ header { background: #16237a; color: #fff; padding: 7mm 14mm 4.5mm; }
 h1 { margin: 0; font: 800 27pt/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
 .role { margin-top: 2mm; font-size: 11pt; color: #ffc23d; font-weight: 600; }
 .contact { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 0 3.6mm; font-size: 8.2pt; color: #dbe0ff; }
-.avail { margin-top: 1.5mm; font-size: 8.3pt; color: #fff; }
 main { padding: 3.6mm 14mm 0; display: grid; gap: 2.6mm; }
 h2 { margin: 0 0 1.4mm; font: 700 10.5pt "Bricolage Grotesque", sans-serif; color: #16237a; border-bottom: 1.2px solid #16237a; padding-bottom: .6mm; }
 p { margin: 0; }
@@ -128,7 +125,6 @@ li { margin-bottom: .5mm; }
   <h1>Pablo Spada</h1>
   <div class="role">${esc(c.role)}</div>
   <div class="contact">${c.contact.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
-  <div class="avail">${esc(c.available)}</div>
 </header>
 <main>
   <section><h2>${c.h.profile}</h2><p>${esc(c.profile)}</p></section>

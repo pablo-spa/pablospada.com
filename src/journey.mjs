@@ -82,12 +82,12 @@ export const chapters = [
   { title: L("Taller grows up", "Taller madura", "Taller wird erwachsen"),
     short: L("A solid backend and shared standards", "Backend firme y estándares", "Stabiles Backend und Standards"),
     text: L(
-      "From Hamburg I kept working part-time and remotely for Huayapam, and Taller kept improving. Today it is far more organised than the first version: a much sturdier structure, a firmer backend and consistent standards across the whole system.",
-      "Desde Hamburgo seguí trabajando medio tiempo y en remoto para Huayapam, y Taller fue mejorando. Hoy está mucho más organizado que la primera versión: una estructura mucho más sólida, un backend más firme y todo mucho más estandarizado.",
-      "Von Hamburg aus habe ich in Teilzeit remote für Huayapam weitergearbeitet, und Taller wurde besser. Heute ist es weit geordneter als die erste Version: deutlich stabilere Struktur, festeres Backend und durchgängige Standards."),
+      "From March to August 2026, I supported a reduced-hours remote handover for Huayapam. During that period, Taller continued to improve: a sturdier structure, a firmer backend and consistent standards across the system.",
+      "De marzo a agosto de 2026 apoyé a Huayapam con una transición remota y de jornada reducida. Durante ese periodo, Taller siguió mejorando: una estructura más sólida, un backend más firme y estándares consistentes en todo el sistema.",
+      "Von März bis August 2026 unterstützte ich Huayapam bei einer Übergabe mit reduzierter Stundenzahl aus dem Homeoffice. In dieser Zeit wurde Taller weiter verbessert: mit einer stabileren Struktur, einem robusteren Backend und einheitlichen Standards im gesamten System."),
     learned: ["Postgres / Supabase", L("Backend and permissions", "Backend y permisos", "Backend und Rechte"), L("Project management", "Gestión de proyectos", "Projektmanagement")], links: ["taller"] },
   { title: L("Software for friends’ businesses", "Software para negocios de amigos", "Software für Betriebe von Freunden"),
-    short: L("Today: Scala, for gyms", "Hoy: Scala, para gimnasios", "Heute: Scala für Studios"),
+    short: L("Software for small businesses", "Software para pequeños negocios", "Software für kleine Betriebe"),
     text: L(
       "Now I use all of this with friends who run small businesses in Mexico, building software specialised in their work. Scala comes from that: friends who own climbing or CrossFit gyms still run much of their administration in Excel or Google Sheets.",
       "Ahora uso todo esto con amigos que tienen negocios pequeños en México, para crearles software especializado en su trabajo. De ahí sale Scala: amigos que son dueños de gimnasios de escalada o de CrossFit siguen llevando buena parte de su administración en hojas de Excel o de Google.",
@@ -138,7 +138,7 @@ const phone = (name, caption, size = [780, 1688]) => [`/assets/shots/${name}.jpg
 
 export const media = [
   { shots: [web("camino-papel", L("Illustration of how things were recorded", "Ilustración de cómo se registraban las cosas", "Illustration: so wurde früher erfasst"))] },
-  { logos: [logo("gmail", "Gmail"), logo("googledrive", "Drive"), logo("googlecalendar", "Calendar"), logo("googlesheets", "Sheets")] },
+  { logos: [logo("gmail", "Gmail"), logo("googledrive", "Drive"), logo("googlecalendar", "Calendar"), logo("googlesheets", "Google Sheets"), logo("asana", "Asana"), logo("monday", "monday.com"), logo("trello", "Trello"), logo("google", "Google Admin Console")] },
   { logos: [logo("googlesheets", "Google Sheets")],
     shots: [web("camino-hoja", L("One of the project sheets: same columns and tabs, rebuilt with invented data", "Una de las hojas de proyectos: mismas columnas y pestañas, recreada con datos inventados", "Eine der Projekttabellen: gleiche Spalten und Reiter, mit erfundenen Daten nachgebaut"))] },
   { logos: [logo("codecademy", "Codecademy"), logo("python", "Python")],
@@ -164,7 +164,7 @@ export const media = [
       web("camino-yo-1", L("March 2026: a first design of my own", "Marzo de 2026: un primer diseño propio", "März 2026: ein erstes eigenes Design")),
       web("camino-yo-2", L("September 2026: refocused on small businesses", "Septiembre de 2026: enfocada a negocios pequeños", "September 2026: auf kleine Betriebe ausgerichtet")),
       web("camino-yo-3", L("Today: the portfolio you are looking at", "Hoy: el portafolio que estás viendo", "Heute: das Portfolio, das du gerade siehst"))] },
-  { logos: [logo("python", "Python"), logo("jupyter", "Jupyter"), logo("git", "Git"), logo("github", "GitHub")] },
+  { logos: [logo("python", "Python"), logo("postgresql", "PostgreSQL"), logo("jupyter", "Jupyter"), logo("git", "Git"), logo("github", "GitHub")] },
 ];
 
 // Organic Google searches for the workshop's site (Search Console, web search). Weekly totals: [Monday, impressions].
@@ -188,9 +188,9 @@ export const search = {
 // The same processes, then and now. Shown in the first stage.
 export const processes = {
   results: [
-    [L("4 h → 1 h", "4 h → 1 h", "4 Std. → 1 Std."), L("weekly payroll", "nómina semanal", "Wochenabrechnung")],
-    [L("Days → minutes", "Días → minutos", "Tage → Minuten"), L("to approve and buy material", "aprobar y comprar material", "Material freigeben und kaufen")],
-    [L("6", "6", "6"), L("people use it all the time", "personas lo usan constantemente", "Personen nutzen es laufend")],
+    [L("3 versions", "3 versiones", "3 Versionen"), L("from spreadsheets to production software", "de hojas de cálculo a software en producción", "von Tabellen zu produktiver Software")],
+    [L("4 h → 1 h", "4 h → 1 h", "4 Std. → 1 Std."), L("weekly payroll processing (estimated)", "procesamiento semanal de nómina (estimado)", "wöchentliche Lohnabrechnung (geschätzt)")],
+    [L("Days → minutes", "Días → minutos", "Tage → Minuten"), L("material requests (estimated)", "solicitudes de material (estimado)", "Materialanfragen (geschätzt)")],
   ],
   note: L("Approximate times, estimated by me.", "Tiempos aproximados, estimados por mí.", "Ungefähre Zeiten, von mir geschätzt."),
 };

@@ -288,7 +288,6 @@ function render(i, view, project) {
           <h1>${t(ui.heroTitle)}</h1>
           <div class="who"><img src="/assets/pablo-profile.jpg" width="443" height="620" alt="${t(ui.portrait)}"><p>${t(ui.heroText)}</p></div>
           <div class="actions"><a class="button gold" href="${loc.path}projects/">${t(ui.seeProjects)}</a><a class="button ghost" href="mailto:${email}">${t(ui.write)}</a>${waLink("ghost")}${cvLink("ghost")}</div>
-          <p class="available">${t(ui.available)}</p>
         </div>
 
         ${demo()}
@@ -302,6 +301,13 @@ function render(i, view, project) {
         <p class="sample">${t(processes.note)}</p>
         <h2 class="tools-title">${t(ui.toolsTitle)}</h2>
         ${logos(tools)}
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="wrap">
+        <div class="heading"><h2>${t(ui.skillsTitle)}</h2></div>
+        <div class="ai-skills"><div>${list(skills, (group) => `<section><h4>${t(group.title)}</h4><ul>${list(group.items, (item) => `<li>${t(item)}</li>`)}</ul></section>`)}</div></div>
       </div>
     </section>
 
