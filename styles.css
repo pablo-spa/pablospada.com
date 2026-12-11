@@ -146,6 +146,8 @@ dialog.open { opacity: 1; transform: none; transition-duration: .25s; }
 dialog::backdrop { background: #0a103cb3; }
 .sheet { display: grid; grid-template-columns: 1fr 1fr; }
 .sheet-body { padding: 30px; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.project-actions .button { margin-top: 0; }
 .sheet h3 { font-size: 32px; margin: 12px 0 6px; }
 .close { float: right; border: 1px solid var(--line); background: none; border-radius: 99px; padding: 5px 14px; font-size: 13px; }
 body:has(dialog[open]) { overflow: hidden; }
