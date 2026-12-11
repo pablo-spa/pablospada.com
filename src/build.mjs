@@ -67,7 +67,7 @@ function render(i, view, project) {
   const shot = (p) => `<div class="stage${p.shot2 ? " pair" : ""}">${frame(p, p.shot)}${p.shot2 ? frame(p, p.shot2) : ""}</div>`;
   const combo = (p) => `<div class="stage combo">${frame({ ...p, phone: false, shotSize: null }, p.landing)}<div class="peek${p.phone ? " phone" : ""}"><img src="${p.shot}" width="${(p.shotSize || [1280, 800])[0]}" height="${(p.shotSize || [1280, 800])[1]}" loading="lazy" alt="${t(ui.shotAlt)} ${esc(p.name)}"></div></div>`;
   const mock = (p) => p.landing ? combo(p) : p.shot ? shot(p) : `<div class="stage" aria-hidden="true"><div class="mock${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><div class="m-screen">${list(p.mock, block)}</div></div></div>`;
-  const explain = (p) => `<h4>${t(ui.idea)}</h4><p>${t(p.idea)}</p><h4>${t(ui.does)}</h4><ul class="does">${list(p.does, (d) => `<li>${t(d)}</li>`)}</ul><h4>${t(ui.tech)}</h4><ul class="tech">${list(p.tech, (x) => `<li>${esc(x)}</li>`)}</ul>${p.url ? `<a class="button solid" href="${p.url}">${t(ui.visit)}</a>` : ""}`;
+  const explain = (p) => `<h4>${t(ui.idea)}</h4><p>${t(p.idea)}</p><h4>${t(ui.does)}</h4><ul class="does">${list(p.does, (d) => `<li>${t(d)}</li>`)}</ul><h4>${t(ui.tech)}</h4><ul class="tech">${list(p.tech, (x) => `<li>${esc(x)}</li>`)}</ul>${p.main || p.casePage || p.url ? `<div class="project-actions">${p.main || p.casePage ? `<a class="button line" href="${page(p)}">${t(caseUi.open)}</a>` : ""}${p.url ? `<a class="button solid" href="${p.url}">${t(ui.visit)}</a>` : ""}</div>` : ""}`;
   const head = (p) => `<span class="status">${t(p.status)}</span><h3>${mark(p)}${esc(p.name)}</h3><p class="kind">${t(p.kind)}</p>`;
 
   const page = (p) => `${loc.path}projects/${p.id}/`;
@@ -91,7 +91,7 @@ function render(i, view, project) {
   const caseBody = (p) => {
     const c = cases[p.id];
     const text = (title, x) => `<div class="case-text"><h2>${t(title)}</h2><p>${t(x)}</p></div>`;
-    const figure = ([src, caption]) => `<figure>${p.url ? `<a class="go" href="${p.url}">` : ""}<img src="${src}" width="${(p.shotSize || [1280, 800])[0]}" height="${(p.shotSize || [1280, 800])[1]}" loading="lazy" alt="${t(caption)}">${p.url ? "</a>" : ""}<figcaption>${t(caption)}${p.url ? " ↗" : ""}</figcaption></figure>`;
+    const figure = ([src, caption, size]) => { const [width, height] = size || p.shotSize || [1280, 800]; return `<figure>${p.url ? `<a class="go" href="${p.url}">` : ""}<img src="${src}" width="${width}" height="${height}" loading="lazy" alt="${t(caption)}">${p.url ? "</a>" : ""}<figcaption>${t(caption)}${p.url ? " ↗" : ""}</figcaption></figure>`; };
     const items = (title, x) => `<h2>${t(title)}</h2><ul class="decisions">${list(x, ([n, d]) => `<li><b>${t(n)}</b><p>${t(d)}</p></li>`)}</ul>`;
     const deep = p.id !== "taller" ? "" : `    <section class="block deep" id="taller">
       <div class="wrap">
@@ -131,8 +131,8 @@ function render(i, view, project) {
     <section class="block case" style="--accent:${p.accent}">
       <div class="wrap">
         ${text(caseUi.why, c.why)}${c.metrics ? `<div class="case-metrics"><ul>${list(c.metrics, ([value, label]) => `<li><b>${t(value)}</b><span>${t(label)}</span></li>`)}</ul><p>${t(c.metricsNote)}</p></div>` : ""}
-        <div class="shots${p.phone ? " phones" : ""}">${list(c.shots, figure)}</div>
-        <p class="sample">${t(caseUi.sample)}</p>
+        <div class="shots${(p.galleryPhone ?? p.phone) ? " phones" : ""}">${list(c.shots, figure)}</div>
+        <p class="sample">${t(c.sample || caseUi.sample)}</p>
         ${c.can ? items(caseUi.can, c.can) : ""}
         ${text(caseUi.role, c.role)}
         ${c.decisions ? items(caseUi.decisions, c.decisions) : ""}
@@ -147,7 +147,7 @@ function render(i, view, project) {
 
   const ref = (id) => {
     const p = projects.find((x) => x.id === id);
-    const href = p.main ? page(p) : p.url;
+    const href = p.main || p.casePage ? page(p) : p.url;
     return href ? `<li><a href="${href}">${mark(p)}${esc(p.name)}</a></li>` : `<li>${mark(p)}${esc(p.name)}</li>`;
   };
   const max = Math.max(...search.weeks.map((w) => w[1]));
@@ -438,7 +438,7 @@ function render(i, view, project) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="https://pablospada.com${path}">
-  <meta property="og:image" content="https://pablospada.com${project ? project.shot : "/assets/pablo-profile.jpg"}">
+  <meta property="og:image" content="https://pablospada.com${project ? project.ogImage || project.shot : "/assets/pablo-profile.jpg"}">
   <link rel="canonical" href="https://pablospada.com${path}">
   ${list(locales, (l) => `<link rel="alternate" hreflang="${l.code}" href="https://pablospada.com${l.path}${sub}">`)}
   <link rel="alternate" hreflang="x-default" href="https://pablospada.com/${sub}">
@@ -484,6 +484,6 @@ locales.forEach((l, i) => {
     writeFileSync(dir + "index.html", html);
   };
   for (const view of ["", "projects", "journey", "about"]) write(view && `${view}/`, render(i, view));
-  for (const project of mains) write(`projects/${project.id}/`, render(i, "", project));
+  for (const project of projects.filter((p) => p.main || p.casePage)) write(`projects/${project.id}/`, render(i, "", project));
 });
 console.log("Built", locales.map((l) => l.path).join(" "), "+ projects, journey, about +", mains.map((p) => p.id).join(", "));

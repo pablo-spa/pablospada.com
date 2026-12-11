@@ -106,4 +106,26 @@ export const cases = {
       ["/assets/shots/cuentas-compartido.jpg", L("Shared expenses", "Gastos compartidos", "Geteilte Ausgaben")],
     ],
   },
+  vialogo: {
+    why: L(
+      "Language learning is easier to remember when words are connected to the places, habits and small social rules where people use them. Vialogo turns everyday situations into a guided route through language and culture.",
+      "Aprender un idioma se vuelve más memorable cuando las palabras se conectan con los lugares, hábitos y pequeñas reglas sociales donde se usan. Vialogo convierte situaciones cotidianas en un recorrido guiado por el idioma y la cultura.",
+      "Sprachen lernt man leichter, wenn Wörter mit den Orten, Gewohnheiten und kleinen sozialen Regeln verbunden sind, in denen sie verwendet werden. Vialogo macht Alltagssituationen zu einem geführten Weg durch Sprache und Kultur."),
+    can: [
+      [L("Start with a scene", "Empieza con una escena", "Mit einer Szene starten"), L("Meet a familiar everyday situation and see where the language appears in context.", "Encuentra una situación cotidiana y observa cómo aparece el idioma en contexto.", "Eine vertraute Alltagssituation erleben und sehen, wie Sprache darin vorkommt.")],
+      [L("Read between the lines", "Leer entre líneas", "Zwischen den Zeilen lesen"), L("Connect useful words with customs, local meaning and the logic behind an expression.", "Conecta palabras útiles con costumbres, significados locales y la lógica de una expresión.", "Nützliche Wörter mit Gewohnheiten, lokaler Bedeutung und der Logik einer Redewendung verbinden.")],
+      [L("Follow a route", "Seguir un recorrido", "Einem Lernpfad folgen"), L("Move from language foundations towards everyday fluency and cultural nuance.", "Avanza desde los fundamentos del idioma hacia la vida cotidiana y sus matices culturales.", "Von den Grundlagen zu Alltagssprache und kulturellen Nuancen weitergehen.")],
+    ],
+    role: L("I shaped the product concept and learning structure, developed its visual identity and built the web experience with AI-assisted implementation. The landing page is online while the learning app continues in development.", "Definí el concepto y la estructura de aprendizaje, desarrollé su identidad visual y construí la experiencia web con desarrollo asistido por IA. La landing page ya está en línea y la app de aprendizaje sigue en desarrollo.", "Ich habe Produktidee und Lernstruktur ausgearbeitet, die visuelle Identität entwickelt und die Web-Erfahrung KI-gestützt umgesetzt. Die Landingpage ist online, während die Lern-App weiterentwickelt wird."),
+    decisions: [
+      [L("Context before translation", "Primero el contexto", "Kontext vor Übersetzung"), L("Begin with a real situation, then explain the language and cultural detail that help it make sense.", "Primero una situación real; después, el idioma y los detalles culturales que ayudan a entenderla.", "Zuerst eine Alltagssituation, dann Sprache und kulturelle Hinweise, die sie verständlich machen.")],
+      [L("A brand that can grow", "Una marca que puede crecer", "Eine Marke, die wachsen kann"), L("The identity is about language and culture broadly. German for Spanish speakers is the first learning route.", "La identidad abarca idiomas y culturas. Alemán para hispanohablantes es el primer recorrido.", "Die Marke steht allgemein für Sprache und Kultur. Deutsch für Spanischsprachige ist der erste Lernpfad.")],
+      [L("Short, guided steps", "Pasos breves y guiados", "Kurze, geführte Schritte"), L("A clear sequence makes it easy to pause, continue later and keep learning at your own pace.", "Una secuencia clara facilita hacer una pausa, volver después y aprender a tu propio ritmo.", "Eine klare Abfolge macht Pausen, späteres Fortsetzen und Lernen im eigenen Tempo einfach.")],
+    ],
+    status: L("The Vialogo landing page is online. The interactive learning app is still in development.", "La landing page de Vialogo está en línea. La app interactiva de aprendizaje sigue en desarrollo.", "Die Vialogo-Landingpage ist online. Die interaktive Lern-App befindet sich noch in Entwicklung."),
+    sample: L("Landing page screenshot from the live Vialogo site.", "Captura de la landing page del sitio en línea de Vialogo.", "Screenshot der Live-Landingpage von Vialogo."),
+    shots: [
+      ["/assets/shots/vialogo-landing.png", L("The live landing page introduces Vialogo’s context-first approach.", "La landing page presenta el enfoque de Vialogo, que parte del contexto.", "Die Live-Landingpage zeigt Vialogos kontextorientierten Ansatz."), [1440, 1000]],
+    ],
+  },
 };
