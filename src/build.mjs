@@ -82,7 +82,7 @@ function render(i, view, project) {
   const frame = (p, src) => `<div class="mock shot${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><img src="${src}" width="${(p.shotSize || [1280, 800])[0]}" height="${(p.shotSize || [1280, 800])[1]}" loading="lazy" alt="${t(ui.shotAlt)} ${esc(p.name)}"></div>`;
   const shot = (p) => `<div class="stage${p.shot2 ? " pair" : ""}">${frame(p, p.shot)}${p.shot2 ? frame(p, p.shot2) : ""}</div>`;
   const mock = (p) => p.shot ? shot(p) : `<div class="stage" aria-hidden="true"><div class="mock${p.phone ? " phone" : ""}"><div class="m-bar"><i></i><i></i><i></i><b>${esc(p.name)}</b></div><div class="m-screen">${list(p.mock, block)}</div></div></div>`;
-  const explain = (p) => `<h4>${t(ui.idea)}</h4><p>${t(p.idea)}</p><h4>${t(ui.does)}</h4><ul class="does">${list(p.does, (d) => `<li>${t(d)}</li>`)}</ul><h4>${t(ui.tech)}</h4><ul class="tech">${list(p.tech, (x) => `<li>${esc(x)}</li>`)}</ul>${p.url ? `<a class="button solid" href="${p.url}">${t(ui.visit)}</a>` : ""}`;
+  const explain = (p) => `<h4>${t(ui.idea)}</h4><p>${t(p.idea)}</p><h4>${t(ui.does)}</h4><ul class="does">${list(p.does, (d) => `<li>${t(d)}</li>`)}</ul><h4>${t(ui.tech)}</h4><ul class="tech">${list(p.tech, (x) => `<li>${esc(x)}</li>`)}</ul>${p.main || p.casePage ? `<a class="button line" href="${page(p)}">${t(caseUi.open)}</a>` : ""}${p.url ? `<a class="button solid" href="${p.url}">${t(ui.visit)}</a>` : ""}`;
   const head = (p) => `<span class="status">${t(p.status)}</span><h3>${mark(p)}${esc(p.name)}</h3><p class="kind">${t(p.kind)}</p>`;
 
   const page = (p) => `${loc.path}projects/${p.id}/`;
@@ -147,7 +147,7 @@ function render(i, view, project) {
       <div class="wrap">
         ${text(caseUi.why, c.why)}
         <div class="shots${p.phone ? " phones" : ""}">${list(c.shots, figure)}</div>
-        <p class="sample">${t(caseUi.sample)}</p>
+        <p class="sample">${t(c.sample || caseUi.sample)}</p>
         ${c.can ? items(caseUi.can, c.can) : ""}
         ${text(caseUi.role, c.role)}
         ${c.decisions ? items(caseUi.decisions, c.decisions) : ""}
@@ -436,6 +436,6 @@ locales.forEach((l, i) => {
     writeFileSync(dir + "index.html", html);
   };
   for (const view of ["", "projects", "journey", "about"]) write(view && `${view}/`, render(i, view));
-  for (const project of mains) write(`projects/${project.id}/`, render(i, "", project));
+  for (const project of projects.filter((p) => p.main || p.casePage)) write(`projects/${project.id}/`, render(i, "", project));
 });
 console.log("Built", locales.map((l) => l.path).join(" "), "+ projects, journey, about +", mains.map((p) => p.id).join(", "));
